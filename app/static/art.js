@@ -1,0 +1,181 @@
+// Eigene Zeichnungen. Alles fest im Code, keine Nutzerdaten.
+// Jede Szene hat zwei Ebenen: Hintergrund (füllt, darf beschnitten werden) und Motiv (immer ganz sichtbar).
+const svg = (box, body, fit, layer) =>
+  `<svg class="${layer}" viewBox="0 0 ${box}" preserveAspectRatio="${fit}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const bg = (w, h, body) => svg(`${w} ${h}`, body, 'xMidYMid slice', 'bg');
+const INK = '#14100e';
+const MID = '#3a2119';
+const SKIN = '#8a4a2a';
+const RIM = '#ff8a2a';
+
+// Deterministischer Zufall, damit die Stadt bei jedem Rendern gleich aussieht.
+function random(seed) {
+  return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+}
+
+function city(w, h, base, seed) {
+  const r = random(seed);
+  let out = '';
+  for (let x = -10; x < w; ) {
+    const bw = 18 + r() * 34, bh = 20 + r() * base;
+    out += `<rect x="${x}" y="${h - bh}" width="${bw}" height="${bh}" fill="#15100d"/>`;
+    for (let i = x + 4; i < x + bw - 5; i += 7)
+      for (let j = h - bh + 5; j < h - 4; j += 9)
+        if (r() > 0.72) out += `<rect x="${i}" y="${j}" width="2.5" height="3.5" fill="${r() > 0.3 ? '#ffb35c' : '#ff6a00'}" opacity="${0.35 + r() * 0.6}"/>`;
+    x += bw + 2;
+  }
+  return out;
+}
+
+function sparks(w, h, n, seed) {
+  const r = random(seed);
+  return Array.from({ length: n }, () =>
+    `<circle cx="${r() * w}" cy="${r() * h}" r="${0.6 + r() * 1.8}" fill="${RIM}" opacity="${0.3 + r() * 0.7}"/>`).join('');
+}
+
+function speedlines(w, h, n, seed) {
+  const r = random(seed);
+  return Array.from({ length: n }, () => {
+    const y = r() * h, len = 30 + r() * 120, x = r() * w;
+    return `<path d="M${x} ${y}l${len} ${-len * 0.28}" stroke="#f3ead9" stroke-width="${0.4 + r()}" opacity="${0.05 + r() * 0.16}"/>`;
+  }).join('');
+}
+
+const sky = (id, w, h, cx, cy, hot = '#ff6a00') =>
+  `<defs><radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".75"><stop offset="0" stop-color="${hot}" stop-opacity=".85"/>
+  <stop offset=".45" stop-color="#6b2407" stop-opacity=".6"/><stop offset="1" stop-color="#120d0a"/></radialGradient></defs>
+  <rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+
+const shape = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
+const line = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// Halbfigur: Sportler mit Trainingsjacke, gezeichnet in 300 x 300, der Oberkörper läuft darunter weiter.
+const HAIR_BACK = 'M100 172Q86 170 70 178Q84 162 84 146Q76 140 60 140Q80 126 82 112Q74 96 62 90Q84 88 94 78Q90 58 80 46Q104 52 118 46Q120 30 134 18Q140 36 154 40Q168 24 194 20Q188 36 194 48Q212 40 234 42Q216 56 218 74Q232 86 248 94Q224 98 220 112Q224 130 240 144Q224 142 216 146Q220 162 214 178Q204 164 196 160L192 112 112 112Z';
+const FACE = 'M104 108C102 140 106 160 116 178L139 201Q147 210 155 210Q162 209 170 201L190 178C200 160 204 140 202 108C200 70 182 54 153 54C124 54 106 70 104 108z';
+const NECK = 'M130 180L128 236Q152 262 180 236L176 178z';
+const TORSO = 'M24 520C28 420 30 350 38 310Q48 266 92 250L128 232 152 270 178 232 214 248Q260 262 270 312C278 350 282 420 286 520z';
+const COLLAR = 'M129 212Q112 220 98 234Q104 258 114 280L152 290Q136 252 129 212zM177 212Q196 218 212 232Q206 258 196 280L152 290Q170 252 177 212z';
+// Acht Strähnen von links nach rechts.
+const BANGS = 'M102 132C90 70 118 42 156 42C198 44 220 74 204 136Q200 112 190 96Q194 122 188 142Q182 108 166 88Q172 112 170 128Q160 100 146 86Q150 120 138 152Q136 116 130 96Q126 122 110 138Q116 114 114 100Q106 112 102 132z';
+
+const EYE = `${shape('M120 144Q130 138 141 146Q139 156 130 156Q122 155 120 144z', '#f3ead9')}
+  <ellipse cx="131.5" cy="148.5" rx="5.6" ry="6.6" fill="${INK}"/><path d="M127 151Q131.500 156 136 151Q135 155 131.500 155.500Q128 155 127 151z" fill="${RIM}"/>
+  <circle cx="129" cy="146" r="2.1" fill="#fff6e8"/><circle cx="134" cy="152" r="1" fill="#fff6e8"/>
+  ${shape('M108 137L117 138Q130 134 145 146L144 149Q130 141 119 145L113 147 114 142z', INK)}
+  ${line('M124 158Q131 159 138 156', MID, 1.5)}
+  ${shape('M108 127Q124 128 145 137L143 141Q126 135 110 133z', INK)}`;
+
+const FIGURE = `
+  <g transform="translate(3.5 -2.5)" fill="${RIM}">${[HAIR_BACK, TORSO, COLLAR].map((d) => `<path d="${d}"/>`).join('')}</g>
+  ${shape(HAIR_BACK, INK)}
+  ${shape('M98 80Q110 70 120 66L100 100zM206 70Q220 84 226 96L208 100z', MID)}
+  ${shape(NECK, SKIN)}${shape('M130 184L129 214Q154 240 177 208L176 182z', MID)}
+  ${shape(TORSO, INK)}
+  ${shape('M94 252Q62 264 54 300Q46 340 44 420Q58 340 74 310Q84 280 114 266zM214 250Q244 264 254 300Q266 350 268 440Q250 350 232 312Q220 280 192 266z', MID)}
+  ${shape('M214 248Q260 262 270 312Q276 340 278 376Q262 300 236 278Q226 262 214 256z', SKIN)}
+  ${line('M80 330Q76 390 84 470M228 326Q232 392 222 470', MID, 5)}${line('M84 318L122 336M220 318L184 336', MID, 4)}
+  ${shape('M128 232L152 272 178 232Q154 252 128 232z', SKIN)}
+  ${shape('M135 243Q154 258 171 243L152 275z', INK)}${line('M135 243Q154 258 171 243', MID, 3)}
+  ${line('M152 292V520', SKIN, 3)}${shape('M148.500 296h7l1 18h-9z', RIM)}
+  ${shape(COLLAR, MID)}${line('M129 212Q112 220 98 234Q104 258 114 280L152 290M177 212Q196 218 212 232Q206 258 196 280L152 290', INK, 3)}
+  ${line('M179 214Q196 220 209 233Q204 255 196 274', RIM, 1.8)}
+  <g transform="rotate(-4 153 190)">
+  <ellipse cx="104" cy="147" rx="6.500" ry="11" fill="${SKIN}"/><ellipse cx="202" cy="147" rx="6.500" ry="11" fill="${SKIN}"/>
+  ${line('M205 142Q209 147 204 153', MID, 2)}
+  ${line('M106 108C104 140 108 160 118 178L140 201M170 201L190 178C200 160 203 140 201 108', INK, 2)}
+  ${shape(FACE, SKIN)}
+  ${shape('M202 108C204 140 200 160 190 178L170 201Q162 209 155 210L148 207C170 196 184 178 188 154C190 136 190 118 196 100z', MID)}
+  ${shape('M104 108C106 70 124 54 153 54C182 54 200 70 202 108L202 138Q192 126 188 148Q180 128 168 134Q158 118 148 128Q142 140 137 158Q130 128 122 134L104 144z', MID)}
+  ${EYE}<g transform="matrix(-1 0 0 1 308 0)">${EYE}</g>
+  ${line('M157 157L152 173 157 175', MID, 2.2)}${line('M160 150L162 164', '#a75f38', 2)}
+  ${line('M142 188Q154 190 167 183', INK, 2.6)}${line('M148 196Q154 198 160 195', MID, 1.8)}
+  ${line('M180 164L187 171M176 169L182 175', '#c4552a', 1.6)}
+  ${shape(BANGS, INK)}
+  ${shape('M112 84Q128 54 164 50Q138 62 130 92zM170 54Q196 64 202 96Q188 72 164 66zM158 78Q170 90 171 108Q162 90 150 82z', MID)}
+  ${line('M120 74Q134 56 158 51M178 60Q196 72 201 92', SKIN, 2.4)}
+  </g>
+  ${line('M194 22Q190 36 196 48M230 43Q216 56 219 73M222 100Q224 124 236 141', RIM, 1.4)}`;
+
+const figure = () => svg('300 300', FIGURE, 'xMaxYMin meet', 'fg');
+
+export function heroArt() {
+  return bg(400, 520, `${sky('hero', 400, 520, '.62', '.4')}
+    <circle cx="250" cy="200" r="112" fill="${RIM}" opacity=".5"/><circle cx="250" cy="200" r="78" fill="#ffc178" opacity=".45"/>
+    ${city(400, 520, 170, 7)}${speedlines(400, 420, 34, 11)}${sparks(400, 520, 60, 3)}`)
+    + svg('300 300', `${FIGURE}${sparks(70, 300, 3, 9)}`, 'xMaxYMin meet', 'fg');
+}
+
+export function bannerArt() {
+  return bg(360, 210, `${sky('banner', 360, 210, '.7', '.4')}<circle cx="262" cy="90" r="74" fill="#ffc178" opacity=".3"/>
+    ${city(360, 210, 70, 52)}${speedlines(360, 210, 16, 54)}${sparks(360, 210, 26, 57)}`) + figure();
+}
+
+export const backdropArt = () =>
+  bg(360, 240, `${city(360, 240, 110, 91)}`)
+  + svg('300 300', `<g opacity=".9">${FIGURE}</g>`, 'xMaxYMin meet', 'fg');
+
+// Nahaufnahmen, gezeichnet in 200 x 150.
+const rounded = (x, y, w, h, r, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
+const rim = `stroke="${RIM}" stroke-width="1.6"`;
+
+const DETAILS = {
+  water: () => `${shape('M62 18H142L132 136Q130 144 120 144H84Q74 144 72 136z', '#0e3f55', 'stroke="#9fe0f7" stroke-width="2.5"')}
+    ${shape('M67 56Q84 46 102 56T137 54L131 135Q129 140 120 140H84Q75 140 73 135z', '#2b9cc7')}
+    ${shape('M67 56Q84 46 102 56T137 54Q120 66 102 60T67 56z', '#9fe0f7')}
+    ${shape('M76 30L84 130 92 130 86 30z', '#dff6ff', 'opacity=".55"')}
+    ${rounded(98, 72, 17, 17, 3, '#dff6ff', 'opacity=".45" transform="rotate(14 106 80)"')}${rounded(106, 100, 14, 14, 3, '#dff6ff', 'opacity=".35" transform="rotate(-18 113 107)"')}
+    ${shape('M164 34q11 16 11 23a11 11 0 01-22 0q0-7 11-23zM168 96q5 8 5 11a5 5 0 01-10 0q0-3 5-11z', '#7fd4f2')}`,
+  creatine: () => `${rounded(64, 40, 66, 104, 10, INK, rim)}${rounded(60, 24, 74, 20, 4, MID, rim)}${rounded(96, 8, 28, 18, 5, INK, rim)}
+    ${rounded(64, 74, 66, 40, 0, SKIN)}${shape('M102 78L86 97H97L92 112 110 91H99z', '#ffd9a0')}
+    ${line('M72 50V68M72 120V134', RIM, 3)}
+    ${shape('M140 112a23 19 0 0046 0z', MID, rim)}${line('M182 112L196 96', RIM, 6)}${shape('M142 112Q150 94 164 100Q178 94 184 112z', '#f3ead9')}
+    <g fill="#f3ead9"><circle cx="154" cy="84" r="2.5"/><circle cx="170" cy="78" r="1.8"/><circle cx="178" cy="90" r="2"/></g>`,
+  push: () => `${rounded(4, 68, 192, 13, 6, '#a9998a')}${line('M10 71H190', '#f3ead9', 2)}
+    ${rounded(144, 24, 20, 102, 7, INK, rim)}${rounded(167, 40, 14, 70, 5, MID, rim)}${rounded(30, 24, 20, 102, 7, INK, rim)}${rounded(13, 40, 14, 70, 5, MID, rim)}
+    ${shape('M78 150L82 98 116 96 130 150z', SKIN, rim)}${shape('M108 98L130 150H116L100 104z', MID)}
+    ${shape('M76 102Q70 92 74 82L122 82Q126 94 116 104Q98 112 76 102z', SKIN, rim)}
+    ${[72, 85, 98, 111].map((x) => rounded(x, 56, 12.5, 36, 6, SKIN, rim)).join('')}
+    ${shape('M70 88Q84 100 100 90Q104 98 94 102Q80 106 72 96z', MID, rim)}${line('M74 78H121', MID, 2)}`,
+  pull: () => `${line('M72 68Q66 18 100 18T128 68', INK, 19)}${line('M72 68Q66 18 100 18T128 68', SKIN, 3)}
+    <circle cx="100" cy="100" r="44" fill="${INK}" ${rim}/>${rounded(68, 134, 64, 11, 4, INK, rim)}
+    <circle cx="100" cy="100" r="22" fill="${MID}"/>${line('M67 87Q73 68 92 62', '#f3ead9', 4)}
+    ${line('M14 58l26 6M10 84h28M18 110l24-6M186 58l-26 6M190 84h-28M182 110l-24-6', RIM, 2.5)}`,
+  legs: () => `${shape('M62 14H106L112 72Q130 92 168 100Q188 106 188 122V128H46V104Q56 92 58 70z', INK, rim)}
+    ${shape('M46 128H188V136Q186 143 174 143H58Q46 143 46 134z', '#f3ead9')}${shape('M58 70Q80 90 76 128H46V104Q56 92 58 70z', MID)}
+    ${shape('M60 14H108L109 34H61z', SKIN, rim)}${line('M96 66L118 60M101 78L125 72M110 88L134 84', '#f3ead9', 4)}
+    ${line('M96 112Q136 118 170 104', RIM, 5)}${line('M8 96h28M14 114h22M6 132h30', RIM, 2.5)}`,
+  flame: () => `${shape('M92 142c-48-8-64-56-38-92 5 17 14 22 23 23-16-44 6-85 47-69-8 36 6 45 24 71 27 38 11 68-56 67z', INK, rim)}
+    ${shape('M97 130c-22-5-30-30-11-52 1 11 7 14 12 15-3-25 8-38 22-50-2 25 25 36 19 61-4 19-22 31-42 26z', '#ff6a00')}
+    ${shape('M101 126c-11-3-14-15-5-27 1 6 4 7 7 7-1-13 4-19 11-25-1 13 12 18 9 31-2 10-11 16-22 14z', '#ffd9a0')}`,
+};
+
+const EXTRA = { water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
+const ICON_OF = { water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
+const kindOf = (q) => (/kreatin|creatin|protein|supplement/i.test(q.name) ? 'creatine'
+  : /wasser|trink/i.test(q.name) || q.unit === 'l' ? 'water'
+  : ['flame', 'push', 'legs', 'pull'][q.id % 4]);
+
+export const questIcon = (q) => ICON_OF[kindOf(q)];
+
+export function questArt(quest) {
+  const kind = kindOf(quest);
+  const id = `q-${kind}`;
+  return bg(360, 190, `${sky(id, 360, 190, '.66', '.36', EXTRA[kind])}<circle cx="238" cy="66" r="62" fill="#ffc178" opacity=".2"/>
+    ${city(360, 190, 70, 40 + kind.length)}${speedlines(360, 190, 14, 23)}${sparks(360, 190, 20, 45)}`)
+    + svg('200 150', DETAILS[kind](), 'xMaxYMid meet', 'fg');
+}
+
+// Liniensymbole in einheitlichem Stil, die Farbe kommt aus der Klasse.
+const ICONS = {
+  flame: 'M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-2 1-4 2-5 0 2 1 3 2 3-1-4 0-7 2-9z',
+  drop: 'M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.500 3-7 6-11z',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+  dumbbell: 'M7 6v12M4 9v6M17 6v12M20 9v6M7 12h10',
+  shoe: 'M4 6h6l1 6 8 3q2 1 1 4H4zM4 16h16',
+  target: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z',
+  lock: 'M5 11h14v10H5zM8 11V8a4 4 0 018 0v3M12 15v2',
+  plus: 'M12 5v14M5 12h14',
+};
+
+export const icon = (name) =>
+  `<svg class="i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;

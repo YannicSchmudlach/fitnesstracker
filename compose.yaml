@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    pull_policy: build
+    ports:
+      - "127.0.0.1:5173:8000"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+volumes:
+  data:
