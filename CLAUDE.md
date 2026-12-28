@@ -98,6 +98,22 @@ Annahmen (von Claude, änderbar):
 - Körpergewicht: ein Wert pro Tag, auch nachträglich, im Tab Fortschritt. Es ist privat (nie in der Bestenliste),
   bringt keine XP und wird nicht bewertet (kein BMI, kein Zielgewicht). Es ist Teil von Export und Import.
 
+## Umfang Version 5: Withings
+Vom Nutzer festgelegt:
+- Die Messungen der Withings Body Scan beider Personen kommen automatisch in die App. Eintragen von Hand bleibt möglich.
+
+Annahmen (von Claude, änderbar):
+- Nur das Körpergewicht. Körperfett, Muskelmasse usw. liefert die API auch, das ist nicht eingebaut.
+- Jeder verbindet unter Fortschritt sein eigenes Withings-Konto (OAuth). Eins kann nur an einem Iron-Arc-Konto hängen.
+- Der Server fragt alle 15 Minuten nach. Kein Webhook, denn die App ist nicht öffentlich erreichbar.
+- Pro Tag zählt die erste Messung. Ein vorhandener Wert wird nie überschrieben, Handeinträge haben damit Vorrang.
+- Messungen, die Withings keiner Person sicher zuordnet, werden ausgelassen.
+- Zugangsdaten stehen als `WITHINGS_CLIENT_ID` und `WITHINGS_CLIENT_SECRET` in `.env` (nie im Git oder im Chat). Fehlen
+  sie, zeigt die App nichts davon. Tokens stehen nur in der DB, nie in API, Export oder Log.
+- Rücksprungadresse ist die Startseite der App. Das Sitzungs-Cookie (`SameSite=strict`) kommt beim Rücksprung nicht mit,
+  deshalb löst erst die geladene Seite den Code ein.
+- Tests sprechen nie mit dem echten Withings.
+
 Nicht geplant: KI-Kalorien, App-Blocker, angeleitete Meditationen (nur die Abhak-Quest), Buchzusammenfassungen, Hard Mode.
 
 ## Spielregeln

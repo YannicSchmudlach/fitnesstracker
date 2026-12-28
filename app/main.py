@@ -1,5 +1,8 @@
+import hmac
 import json
+import logging
 import os
+import sqlite3
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
@@ -10,7 +13,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app import auth, db, logic
+from app import auth, db, logic, withings
 
 MAX_BODY = 10_000_000
 COOKIE = "ironarc_session"
@@ -25,7 +28,19 @@ HEADERS = {
 @asynccontextmanager
 async def lifespan(_):
     db.init()
+    stop = withings.start()
     yield
+    stop()
+
+
+def hide_code(record: logging.LogRecord) -> bool:
+    """Der Rücksprung von Withings trägt den Code in der Adresse: nicht ins Zugriffsprotokoll."""
+    if isinstance(record.args, tuple) and len(record.args) == 5 and "code=" in str(record.args[2]):
+        record.args = (*record.args[:2], record.args[2].split("?")[0], *record.args[3:])
+    return True
+
+
+logging.getLogger("uvicorn.access").addFilter(hide_code)
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -346,8 +361,12 @@ def delete_template(user: User, template_id: logic.Id):
     delete_own("templates", user, template_id, "Vorlage nicht gefunden")
 
 
+def redirect_uri(request: Request) -> str:
+    return f"{request.url.scheme}://{request.headers.get('host')}/"
+
+
 @app.get("/api/progress")
-def get_progress(user: User, today: logic.Day):
+def get_progress(user: User, today: logic.Day, request: Request):
     with db.connect() as con:
         quests, entries, workouts = load(con, user)
         weights = db.rows(con, "weights", user)
@@ -357,7 +376,30 @@ def get_progress(user: User, today: logic.Day):
         "records": sorted(best.values(), key=lambda r: r["name"].casefold()),
         "history": history,
         "weights": weights,
+        "withings": withings.status(user, redirect_uri(request), request.cookies[COOKIE]),
     }
+
+
+@app.post("/api/withings", status_code=204)
+def connect_withings(user: User, body: logic.WithingsIn, request: Request):
+    if not withings.config():
+        raise HTTPException(404, "Withings ist nicht eingerichtet")
+    expected = withings.state(request.cookies[COOKIE])
+    if not hmac.compare_digest(body.state.encode("utf-8", "surrogatepass"), expected.encode()):
+        raise HTTPException(403, "Diese Anmeldung bei Withings gehört nicht zu deiner Sitzung. Bitte neu verbinden.")
+    try:
+        withings.connect(user, body.code, redirect_uri(request))
+    except sqlite3.IntegrityError:
+        raise HTTPException(409, "Dieses Withings-Konto hängt schon an einem anderen Iron-Arc-Konto. "
+                                 "Melde dich erst bei Withings ab und verbinde dann neu.") from None
+    except withings.WithingsError:
+        raise HTTPException(502, "Withings hat die Verbindung nicht angenommen. Bitte noch einmal verbinden.") from None
+
+
+@app.delete("/api/withings", status_code=204)
+def disconnect_withings(user: User):
+    with db.connect() as con:
+        con.execute("DELETE FROM withings WHERE user_id = ?", (user,))
 
 
 @app.put("/api/weights", status_code=204)
@@ -493,6 +535,8 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
             con.execute("DELETE FROM weights WHERE user_id = ?", (user,))
             for row in data["weights"]:
                 db.insert(con, "weights", {**row, "user_id": user})
+            # Die Datei kann ältere Gewichte haben: der nächste Abgleich holt alles und füllt fehlende Tage.
+            con.execute("UPDATE withings SET since = 0 WHERE user_id = ?", (user,))
         active = plans.get(backup.active_plan, backup.active_plan if backup.active_plan in logic.BUILTIN_PLANS else None)
         con.execute("UPDATE users SET plan = ? WHERE id = ?", (active, user))
         if backup.version >= 3:

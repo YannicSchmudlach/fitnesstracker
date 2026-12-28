@@ -335,6 +335,11 @@ class WeightIn(WeightData):
         return self
 
 
+class WithingsIn(Model):
+    code: str = Field(min_length=1, max_length=500)
+    state: str = Field(min_length=1, max_length=200)
+
+
 class BackupQuest(QuestData):
     id: Id
     created_on: Day

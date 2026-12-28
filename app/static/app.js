@@ -5,7 +5,7 @@ import { drawHero, P } from './catalog.js';
 import { showProgress } from './progress.js';
 import { leavePlans } from './plans.js';
 import { loadDraft, showTraining } from './training.js';
-import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, today, weekStart } from './ui.js';
+import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, toast, today, weekStart } from './ui.js';
 
 const view = $('#view');
 let day = null; // null = heute, damit ein offener Tab nach Mitternacht richtig bleibt
@@ -233,7 +233,20 @@ $('#hero').append(art('', 'art heroart'),
   h('p', { class: 'kanji' }, '鉄の章'),
   h('p', { class: 'headline' }, 'Mach dein Training zum ', h('em', {}, 'Game')));
 
+/** Rücksprung von Withings: erst die geladene Seite hat das Sitzungs-Cookie und löst den Code ein. */
+async function finishWithings(query) {
+  const code = query.get('code');
+  if (!code) return toast('Verbindung mit Withings abgebrochen.', true);
+  toast('Verbinde mit Withings …');
+  if (!(await attempt(() => api('/api/withings', 'POST', { code, state: query.get('state') })))) return;
+  toast('Withings verbunden.');
+  await render();
+}
+
 async function start() {
+  const query = new URLSearchParams(location.search);
+  const fromWithings = query.has('state') && (query.has('code') || query.has('error'));
+  if (fromWithings) history.replaceState(null, '', '/#fortschritt'); // Code weder in Verlauf noch Reload
   let session;
   const ok = await attempt(async () => { session = await api('/api/session'); });
   P.person = session?.user?.person;
@@ -241,7 +254,10 @@ async function start() {
   if (!ok) return view.replaceChildren(h('div', { class: 'empty' }, h('h2', {}, 'Keine Verbindung'), h('button', { class: 'btn', onclick: () => location.reload() }, 'Erneut versuchen')));
   // Anderer Tab hat das Konto gewechselt: nichts vom alten weiter anzeigen.
   addEventListener('storage', (e) => { if (e.key === 'iron-arc-session') location.reload(); });
-  if (!session.user) return showAuth(session.unclaimed);
+  if (!session.user) {
+    if (fromWithings) toast('Melde dich an und verbinde Withings dann unter Fortschritt neu.', true);
+    return showAuth(session.unclaimed);
+  }
   account = session.user;
   loadDraft(account);
   document.body.classList.remove('guest');
@@ -253,5 +269,6 @@ async function start() {
     scrollTo(0, 0);
   });
   render();
+  if (fromWithings) finishWithings(query);
 }
 start();

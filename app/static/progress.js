@@ -81,7 +81,33 @@ async function removeWeight({ date, kg }) {
   (document.querySelector('[data-key="weights"]') || document.querySelector('[data-key="wkg"]'))?.focus();
 }
 
-function weightSection(all) {
+async function disconnect() {
+  if (!(await ask('Withings trennen?', 'Deine Gewichte bleiben erhalten. Den Zugriff kannst du zusätzlich in deinem Withings-Konto entziehen.', 'Trennen'))) return;
+  if (!(await attempt(() => api('/api/withings', 'DELETE')))) return;
+  await render();
+  document.querySelector('[data-key="withings"]')?.focus();
+}
+
+function withingsBlock(link) {
+  if (!link) return null;
+  const connect = (text, key) => h('a', { class: 'btn ghost', href: link.url, 'data-key': key }, text);
+  if (!link.connected) {
+    return h('div', { class: 'withings' },
+      h('p', { class: 'hint' }, 'Deine Withings-Waage kann die Werte selbst eintragen.'),
+      connect('Mit Withings verbinden', 'withings'));
+  }
+  const last = link.synced
+    ? `Letzter Abruf ${new Date(link.synced * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
+    : 'Noch kein Abruf';
+  return h('div', { class: 'withings' },
+    h('p', { class: 'hint' }, `Withings verbunden · ${last}`),
+    link.failed && h('p', { class: 'error' }, 'Der letzte Abruf hat nicht geklappt, wir versuchen es weiter. Bleibt es dabei, verbinde neu.'),
+    h('div', { class: 'row' },
+      link.failed && connect('Neu verbinden', 'wreconnect'),
+      h('button', { class: 'btn ghost', 'data-key': 'withings', onclick: disconnect }, 'Trennen')));
+}
+
+function weightSection(all, link) {
   const field = (label, props, key) => h('label', {}, h('span', { class: 'mono' }, label),
     h('input', { ...props, 'data-key': `w${key}`, oninput: (e) => { typed[key] = e.target.value; } }));
   const days = range ?? (since(all, 91).length ? 91 : 0);
@@ -106,7 +132,8 @@ function weightSection(all) {
           h('ul', {}, all.toReversed().map((w) => h('li', {},
             h('span', {}, niceDay(w.date, SHORT_DATE)), h('strong', {}, `${kgText(w.kg)} kg`),
             h('button', { class: 'x', 'aria-label': `Eintrag vom ${niceDay(w.date, SHORT_DATE)} löschen`, onclick: () => removeWeight(w) }, '×'))))),
-      ]),
+      ],
+      withingsBlock(link)),
   ];
 }
 
@@ -165,7 +192,7 @@ export async function showProgress() {
         stat('dumbbell', 'Stärke', stats.strength, 'Sätze'),
         stat('lock', 'Disziplin', stats.discipline, 'erledigte Quests'),
         stat('flame', 'Konstanz', stats.consistency, 'längste Streak in Tagen'))),
-    ...weightSection(data.weights),
+    ...weightSection(data.weights, data.withings),
     h('h2', { class: 'label' }, 'Verlauf je Übung'),
     names.length
       ? h('section', { class: 'card' },

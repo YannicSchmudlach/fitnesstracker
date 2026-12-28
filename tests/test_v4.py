@@ -48,7 +48,7 @@ def test_migration_to_5(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 6
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 7
     reading = con.execute("SELECT user_id, created_on = date('now') FROM quests WHERE name = 'Lesen' ORDER BY user_id").fetchall()
     assert reading == ([(1, 1), (2, 1)] if version >= 3 else [])  # erst ab heute, frühere Streaks bleiben
     flags = dict(con.execute("SELECT name, supplement FROM quests"))

@@ -71,6 +71,13 @@ INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
     SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND lower(trim(q.name)) = 'lesen');
 PRAGMA user_version = 6;
 """
+# Verbindung zu Withings, eine je Konto. Die Tokens verlassen die Datenbank nur Richtung Withings.
+MIGRATION_7 = """
+CREATE TABLE withings(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  withings_id TEXT NOT NULL UNIQUE, access TEXT NOT NULL, refresh TEXT NOT NULL, expires INTEGER NOT NULL,
+  since INTEGER NOT NULL DEFAULT 0, synced INTEGER, failed INTEGER NOT NULL DEFAULT 0);
+PRAGMA user_version = 7;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -91,10 +98,10 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 6:
+        if version < 7:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
-            steps += (MIGRATION_5 if version < 5 else "") + MIGRATION_6
+            steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "") + MIGRATION_7
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

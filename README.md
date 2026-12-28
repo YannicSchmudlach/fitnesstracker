@@ -85,6 +85,28 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Ein Tag zählt für die **Streak**, wenn du trainiert oder alle Tages-Quests erledigt hast.
 - XP werden immer aus deinen Einträgen berechnet. Doppelt abhaken bringt also nichts.
 
+## Withings-Waage
+
+Optional: Die App holt dein Gewicht alle 15 Minuten selbst von Withings. Pro Tag zählt die erste Messung,
+vorhandene Werte werden nie überschrieben.
+
+1. Im [Withings-Entwicklerportal](https://developer.withings.com/dashboard/) eine App anlegen. Callback-URL ist die
+   Adresse, unter der du Iron Arc aufrufst, mit `/` am Ende, z. B. `https://<rechnername>.<tailnet>.ts.net/`.
+   Sie muss HTTPS und einen echten Namen haben (kein `localhost`, keine IP-Adresse).
+2. Client-ID und Secret in `.env` eintragen:
+
+   ```bash
+   WITHINGS_CLIENT_ID=...
+   WITHINGS_CLIENT_SECRET=...
+   ```
+
+3. `docker compose up --build -d`
+4. Jede Person meldet sich in Iron Arc an und verbindet unter *Fortschritt* ihr eigenes Withings-Konto. Am selben
+   Gerät vorher bei Withings abmelden.
+
+> [!NOTE]
+> Withings-Konten ab Mitte Oktober 2026 brauchen für diese Anbindung Withings+.
+
 ## Daten sichern
 
 Alles liegt in einer SQLite-Datenbank im Docker-Volume und übersteht Neustarts und Updates.
@@ -142,6 +164,7 @@ app/
 ├── logic.py           Spielregeln und Eingabeprüfung
 ├── db.py              SQLite und Migrationen
 ├── auth.py            Passwörter und Sitzungen
+├── withings.py        Abgleich mit der Withings-Waage
 ├── reset_password.py  Passwort neu setzen
 ├── plans.json         Übungen und Trainingspläne
 └── static/            Oberfläche: HTML, CSS, JavaScript und SVG-Zeichnungen

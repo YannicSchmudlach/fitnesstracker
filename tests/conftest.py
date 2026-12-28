@@ -11,6 +11,8 @@ PASSWORD = "testpasswort-1"
 def isolated(tmp_path, monkeypatch):
     """Nie die echte Datenbank, billiges scrypt, frische Bremse, nur die ersten drei Startquests."""
     monkeypatch.setenv("IRON_ARC_DB", str(tmp_path / "test.db"))
+    monkeypatch.delenv("WITHINGS_CLIENT_ID", raising=False)  # aus .env: Tests sprechen nie mit Withings
+    monkeypatch.delenv("WITHINGS_CLIENT_SECRET", raising=False)
     monkeypatch.setattr(auth, "SCRYPT_N", 2**4)
     monkeypatch.setattr(logic, "DEFAULT_QUESTS", logic.DEFAULT_QUESTS[:3])
     auth.ATTEMPTS.clear()
