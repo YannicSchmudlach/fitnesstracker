@@ -66,6 +66,7 @@ ENDURANCE = _check("Ausdauertraining", "week", 2)
 IRON = _check("Eisen", supplement=True)  # nur für "f"
 YOGA = _check("Yoga", "week")
 TRACTUS = _check("Tractus-Training", "week")  # nur für "m"
+FEET = _check("Plattfuß-Training", "week")
 STEPS = {"name": "Schritte", "kind": "amount", "target": 10000, "unit": "Schritte", "steps": [1000, 5000], "period": "day"}
 SUPPLEMENT_NAMES = {"kreatin", "omega 3", "vitamin d3", "vitamin b12", "eisen"}  # für Backups ohne das Merkmal
 # Jedes neue Konto startet damit.
@@ -77,6 +78,7 @@ DEFAULT_QUESTS = [
     *(_check(name, supplement=True) for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
     _check("Meditieren", "week"),
     YOGA,
+    FEET,
     STEPS,
     _check("Lesen"),
 ]
@@ -592,7 +594,7 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3, 4, 5, 6, 7, 8]
+    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9]
     weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None

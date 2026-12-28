@@ -46,6 +46,7 @@ const PICKS = {
   yoga: ['Yoga', (p) => p.type === 'yoga'],
   mobility: ['Mobility', (p) => p.type === 'mobility'],
   tractus: ['Tractus-Training', (p) => p.key === 'alle-home-roller-tractus'],
+  feet: ['Plattfuß-Training', (p) => p.type === 'feet'],
 };
 
 /** Von „Heute“ aus ein fertiges Training zur Quest wählen und sofort starten. */
@@ -67,7 +68,7 @@ export const pickTraining = once(async (quest) => {
     h('h2', {}, `${title}: Was machst du heute?`),
     P.plans.filter((p) => !p.own && fits(p)).map((plan) => [
       h('h3', { class: 'label' }, plan.name),
-      kind === 'tractus' && h('p', { class: 'hint' }, plan.summary), // mit den Warnhinweisen
+      (kind === 'tractus' || kind === 'feet') && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
       h('ul', { class: 'picklist' }, plan.days.map((d) => day(plan, d))),
     ]),
     h('button', { class: 'btn ghost wide', onclick: () => dialog.close() }, 'Abbrechen'));

@@ -111,6 +111,14 @@ UPDATE quests SET created_on = date('now', '+2 hours') WHERE deleted_on IS NULL 
   AND lower(trim(unit)) = 'schritte' AND created_on > date('now', '+2 hours');
 PRAGMA user_version = 11;
 """
+# "Plattfuß-Training" für alle Konten. lower() kennt nur ASCII, das "ß" steht deshalb schon klein da.
+MIGRATION_12 = """
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Plattfuß-Training', 'check', 1, '', '[]', '2000-01-01', id, 'week' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL
+      AND lower(trim(q.name)) IN ('plattfuß-training', 'plattfuss-training'));
+PRAGMA user_version = 12;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -131,12 +139,13 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 11:
+        if version < 12:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
             steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "")
             steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "")
-            steps += (MIGRATION_9 if version < 9 else "") + (MIGRATION_10 if version < 10 else "") + MIGRATION_11
+            steps += (MIGRATION_9 if version < 9 else "") + (MIGRATION_10 if version < 10 else "")
+            steps += (MIGRATION_11 if version < 11 else "") + MIGRATION_12
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

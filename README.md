@@ -53,9 +53,9 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 ### 🔥 Quests
 - **Täglich:** Wasser in Litern, 10.000 Schritte, Kreatin, Omega 3, Vitamin D3, Vitamin B12 und Lesen sind schon angelegt.
   Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst. Er oder Sie legst du dort einmal fest, es bestimmt deine Figur.
-- **Wöchentlich:** Mobility Training, Yoga, Ausdauertraining (2×) und Meditieren.
+- **Wöchentlich:** Mobility Training, Yoga, Plattfuß-Training, Ausdauertraining (2×) und Meditieren.
   Bei „Er“ kommt Tractus-Training dazu.
-- **Gleich loslegen:** Auf „Heute“ Yoga, Mobility oder Tractus-Training antippen und ein fertiges Training wählen.
+- **Gleich loslegen:** Auf „Heute“ Yoga, Mobility, Tractus- oder Plattfuß-Training antippen und ein fertiges Training wählen.
   Speicherst du es, ist die Quest abgehakt.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 

@@ -44,7 +44,8 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
 2. **Konten**: Registrieren und Anmelden mit Nutzername und Passwort, Abmelden. Keine E-Mail, daher Passwort-Reset nur
    per Befehl im Container. Jeder sieht und ändert nur eigene Daten. Neue Konten bekommen Kreatin, Wasser, Omega 3,
    Vitamin D3, Vitamin B12 (täglich, ohne vorgegebene Dosis) sowie Mobility und Meditieren (wöchentlich).
-   Später dazugekommen: Lesen (täglich, 20 XP) und Ausdauertraining (wöchentlich), bei „Er“ außerdem Tractus-Training (Version 8).
+   Später dazugekommen: Lesen (täglich, 20 XP) und Ausdauertraining (wöchentlich), bei „Er“ außerdem Tractus-Training (Version 8),
+   Plattfuß-Training (wöchentlich, Version 10).
    Daten aus Version 1 gehören dem **ersten** Konto, das sich registriert.
 3. **Bestenliste**: eigener Tab, „Diese Woche“ und „Gesamt“ nach XP, eigener Platz hervorgehoben. Andere sehen nur
    Nutzername, Level, XP und aktuelle Streak, nie Trainings oder Quests. Gleiche XP = gleicher Platz.
@@ -196,6 +197,7 @@ Vom Nutzer festgelegt:
   Immer Startwert und aktueller Stand. Die Startwerte kommen aus einem kleinen Quiz zur Selbsteinschätzung.
 - Tractus-Training, Yoga und Mobility Training auf „Heute“ antippen, ein fertiges Training wählen und gleich starten.
 - 10.000 Schritte am Tag als Ziel, sofort sichtbar.
+- Dasselbe wie bei Yoga und Co. für das Plattfuß-Training: Quest antippen, Training wählen, starten, abgehakt.
 
 Annahmen (von Claude, änderbar):
 - 10 Fragen, je 2 pro Wert mit 0–4 Punkten: Start = 10 + Summe × 10. Neu machen ersetzt den Start, der Fortschritt zählt
@@ -204,10 +206,11 @@ Annahmen (von Claude, änderbar):
   Punkte je Tag höchstens 1: Kraft aus Sätzen (15 = voll), Beweglichkeit aus sanften Sätzen (8 = voll) oder
   Yoga-/Mobility-/Dehn-Quest, Ausdauer aus Ausdauer-Quest, Cardio aus Schritten (0,4) und Ausdauer-Quest (0,6), Körper
   aus Kraft (0,5), Schritten (0,25) und Wasserziel (0,25). Quests werden am Namen erkannt.
-- Eine Spielwertung, keine medizinische Messung. Privat, in Export (Version 8) und Import; ältere Backups lassen das
+- Eine Spielwertung, keine medizinische Messung. Privat, in Export (Version 9) und Import; ältere Backups lassen das
   Profil stehen.
-- Die Auswahl gibt es bei Wochen-Quests mit „yoga“, „mobil“/„dehn“/„stretch“ oder „tractus“/„läuferknie“ im Namen. Das
+- Die Auswahl gibt es bei Wochen-Quests mit „yoga“, „mobil“/„dehn“/„stretch“ „tractus“/„läuferknie“ oder „plattfuß“/„fußgewölbe“/„fußtraining“ (auch mit „ss“) im Namen. Das
   Training startet für heute; Speichern hakt die Quest für das Datum des Trainings ab. Von Hand geht weiterhin.
+- „Plattfuß-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Backups vor Version 9 bekommen sie beim Import dazu.
 - Konten, deren Schritte-Quest erst später begonnen hätte, bekommen sie ab dem Tag des Updates.
 
 ## Spielregeln

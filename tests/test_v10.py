@@ -42,7 +42,7 @@ def test_migration_10_to_11(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 11
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 12
     assert con.execute("SELECT fitness FROM users").fetchone() == (None,)
     rows = dict(con.execute("SELECT name, CAST(julianday(created_on) - julianday(date('now', '+2 hours')) AS INT) "
                             "FROM quests WHERE name IN ('neu', 'alt', 'weg', 'km')"))
@@ -120,7 +120,7 @@ def test_private_and_separate(api):
 def test_backup(api):
     quiz(api)
     backup = api.get("/api/export").json()
-    assert backup["version"] == 8 and backup["fitness"] == {"date": T, "start": dict.fromkeys(logic.AXES, 50)}
+    assert backup["version"] == 9 and backup["fitness"] == {"date": T, "start": dict.fromkeys(logic.AXES, 50)}
     restore = lambda data: api.post("/api/import", params={"today": T}, json=data)
     for bad in ({"date": "2026-12-29"}, {"date": "2026-13-01"}, {"start": backup["fitness"]["start"] | {"body": 101}},
                 {"start": {"body": 1}}):
@@ -177,3 +177,35 @@ def test_points_after_rename_delete_and_new_target(api):
     points = logic.fitness_points("2026-12-01", *data)
     # gestern zählt trotz Löschen; gestern halb (altes Ziel 10.000), heute voll (neues Ziel 5.000)
     assert points["endurance"] == 1 and points["cardio"] == pytest.approx(0.6 + 0.4 * 1.5)
+
+
+def test_migration_11_to_12(tmp_path, monkeypatch):
+    path = tmp_path / "old.db"
+    con = old_database(path, 2)
+    for n in range(3, 12):
+        con.executescript(getattr(db, f"MIGRATION_{n}"))
+    con.execute("INSERT INTO users(id, name, name_key, password) VALUES(1, 'A', 'a', 'x'), (2, 'B', 'b', 'x')")
+    con.execute("INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period) VALUES"
+                "(' PLATTFUß-training ', 'check', 3, '', '[]', '2000-01-01', 2, 'week')")
+    con.commit()
+    before = con.execute("SELECT * FROM quests ORDER BY id").fetchall()
+    con.close()
+    monkeypatch.setenv("IRON_ARC_DB", str(path))
+    db.init()
+    db.init()
+    con = sqlite3.connect(path)
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 12
+    after = con.execute("SELECT * FROM quests ORDER BY id").fetchall()
+    assert after[:len(before)] == before and len(after) == len(before) + 1
+    assert con.execute("SELECT user_id, name, period, target, created_on FROM quests ORDER BY id DESC").fetchone() == (
+        1, "Plattfuß-Training", "week", 1, "2000-01-01")
+
+
+def test_version_8_backup_gets_feet(api):
+    old = api.get("/api/export").json() | {"version": 8}
+    feet = lambda: [q["created_on"] for q in api.get("/api/export").json()["quests"] if q["name"] == "Plattfuß-Training"]
+    restore = lambda data: api.post("/api/import", params={"today": T}, json=data)
+    assert restore(old).status_code == 204 and feet() == [T]
+    again = api.get("/api/export").json()
+    assert restore(again | {"version": 8}).status_code == 204 and feet() == [T]  # schon da: nichts doppelt
+    assert restore(old | {"version": 9}).status_code == 204 and feet() == []  # dort gelöscht bleibt gelöscht

@@ -275,7 +275,7 @@ def test_old_backup_still_imports(api):
     assert api.post("/api/import", params={"today": T}, json=old).status_code == 204
     result = day(api, T, T)
     assert result["quests"][0]["done"] and result["quests"][0]["xp"] == 5
-    assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Yoga", "Tractus-Training"]
+    assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Yoga", "Tractus-Training", "Plattfuß-Training"]
 
 
 def test_leaderboard(api, monkeypatch):
@@ -311,4 +311,4 @@ def test_new_accounts_get_supplements(monkeypatch):
             result = day(first, T, T)
             names = [q["name"] for q in result["quests"]]
             assert names == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12", "Schritte", "Lesen"]
-            assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren", "Yoga", "Tractus-Training"]
+            assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren", "Yoga", "Plattfuß-Training", "Tractus-Training"]

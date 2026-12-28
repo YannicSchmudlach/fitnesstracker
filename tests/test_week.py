@@ -118,7 +118,7 @@ def test_migration_9_to_10(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 11
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 12
     assert json.loads(con.execute("SELECT schedule FROM users").fetchone()[0]) == []
 
 
@@ -164,7 +164,7 @@ def test_backup_rewrites_own_plans_and_separates_accounts(api):
     key = api.post("/api/plans", json=PLAN).json()["key"]
     put(api, slot(1, key, "y"), FIXED)
     backup = export(api)
-    assert backup["version"] == 8 and len(backup["schedule"]) == 2
+    assert backup["version"] == 9 and len(backup["schedule"]) == 2
 
     other = client()
     register(other, "Zwei")

@@ -371,7 +371,7 @@ def test_migration_from_6(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 11
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 12
     assert con.execute("SELECT * FROM weights").fetchall() == [(1, T, 80.0)]
     con.execute("PRAGMA foreign_keys = ON")
     con.execute("INSERT INTO withings(user_id, withings_id, access, refresh, expires) VALUES(1, '1', 'a', 'r', 0)")

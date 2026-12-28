@@ -251,20 +251,29 @@ const DETAILS = {
     ${shape('M46 128H188V136Q186 143 174 143H58Q46 143 46 134z', '#f3ead9')}${shape('M58 70Q80 90 76 128H46V104Q56 92 58 70z', MID)}
     ${shape('M60 14H108L109 34H61z', SKIN, rim)}${line('M96 66L118 60M101 78L125 72M110 88L134 84', '#f3ead9', 4)}
     ${line('M96 112Q136 118 170 104', RIM, 5)}${line('M8 96h28M14 114h22M6 132h30', RIM, 2.5)}</g>`,
+  // Nackter Fuß von innen, das Gewölbe deutlich vom Boden gehoben. Oben rechts, damit der Titel frei liegt.
+  feet: () => `<g transform="translate(66 -4) scale(.62)">${shape('M20 137H192L202 150H10z', MID, rim)}
+    ${shape('M64 8H102C102 40 100 60 110 74C126 92 150 100 172 108C192 114 196 134 180 136H146C132 134 130 104 110 104C92 104 92 134 76 136H62C44 136 40 116 54 98C68 80 68 46 64 8z', SKIN, rim)}
+    ${shape('M64 8H78C82 50 82 84 66 104C58 114 56 126 62 136C44 136 40 116 54 98C68 80 68 46 64 8z', MID)}
+    ${line('M80 132C92 130 94 108 110 108C128 108 130 130 144 132', RIM, 5)}${line('M166 118q14 2 18 10M150 136v-8', MID, 3)}
+    <circle cx="82" cy="84" r="6" fill="none" stroke="${MID}" stroke-width="3"/>
+    ${line('M111 134V118M103 125l8-9 8 9M8 96h28M14 114h22M6 72h30', RIM, 3.5)}</g>`,
   flame: () => `${shape('M92 142c-48-8-64-56-38-92 5 17 14 22 23 23-16-44 6-85 47-69-8 36 6 45 24 71 27 38 11 68-56 67z', INK, rim)}
     ${shape('M97 130c-22-5-30-30-11-52 1 11 7 14 12 15-3-25 8-38 22-50-2 25 25 36 19 61-4 19-22 31-42 26z', '#ff6a00')}
     ${shape('M101 126c-11-3-14-15-5-27 1 6 4 7 7 7-1-13 4-19 11-25-1 13 12 18 9 31-2 10-11 16-22 14z', '#ffd9a0')}`,
 };
 
-const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
-const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', read: 'book', yoga: 'yoga', steps: 'steps', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
+const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', feet: '#2b6fc4', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
+const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', read: 'book', yoga: 'yoga', steps: 'steps', feet: 'steps', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
 const YOGA = /yoga/i;
 const TRACTUS = /tractus|läuferknie/i;
+const FEET = /plattfu(ß|ss)|fu(ß|ss)gewölbe|fu(ß|ss)training/i;
 const STRETCH = /mobil|dehn|stretch/i;
 /** Für welche Quests gibt es eine Trainingsauswahl? */
-export const trainingOf = (q) => (YOGA.test(q.name) ? 'yoga' : TRACTUS.test(q.name) ? 'tractus' : STRETCH.test(q.name) ? 'mobility' : null);
+export const trainingOf = (q) => (YOGA.test(q.name) ? 'yoga' : TRACTUS.test(q.name) ? 'tractus' : FEET.test(q.name) ? 'feet' : STRETCH.test(q.name) ? 'mobility' : null);
 const kindOf = (q) => (YOGA.test(q.name) ? 'yoga'
   : TRACTUS.test(q.name) ? 'legs' // Laufschuh, sonst hinge das Bild an der ID
+  : FEET.test(q.name) ? 'feet'
   : /schritt/i.test(q.name) || q.unit?.trim().toLowerCase() === 'schritte' ? 'steps'
   : STRETCH.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'
