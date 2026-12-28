@@ -89,7 +89,7 @@ export function todayCard(data, date) {
       open.length > 1 && line(`+ ${open.length - 1} weiteres heute`));
   }
   const upcoming = next && line(`Als Nächstes: ${when(next)} · ${next.name}`);
-  if (data.workouts.length || done) return card('', 'Heute erledigt ✓', line(done?.name ?? data.workouts.at(-1).name), upcoming);
+  if (data.workouts.length || done) return card('', 'Heute erledigt\u00a0✓', line(done?.name ?? data.workouts.at(-1).name), upcoming);
   if (planned) return card('Heute', 'Ruhetag', upcoming, button('Zum Training', toTraining, ' ghost'));
   if (active) {
     const day = active.days.find((d) => d.key === P.state[active.key].next);

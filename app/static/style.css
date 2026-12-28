@@ -10,7 +10,8 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); scroll-padding: 70px 0 90px; }
+/* Platz für den Scrollbalken bleibt immer frei, sonst rückt beim Seitenwechsel alles zur Seite. */
+html { background: var(--bg); scroll-padding: 70px 0 90px; scrollbar-gutter: stable; }
 body { margin: 0; min-height: 100vh; color: var(--text); font: 500 16px/1.4 'Archivo', system-ui, sans-serif;
   background: var(--glow); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 [hidden] { display: none !important; }
@@ -370,23 +371,21 @@ dialog .quests .quest { transform: none; }
   .top { padding-inline: max(16px, calc((100% - 1120px) / 2)); }
   .tabs { position: static; background: none; border: 0; gap: 6px; padding: 0; }
   .tabs a { flex-direction: row; gap: 8px; padding: 10px clamp(6px, 6.7vw - 53px, 14px); font-size: .875rem; }
-  .layout { max-width: 1152px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 24px; }
-  body .layout .hero { display: block; position: sticky; top: 90px; height: min(620px, calc(100vh - 114px)); margin: 0; }
+  .layout { max-width: 1152px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 24px; --hero: min(700px, calc(100vh - 114px)); }
+  body .layout .hero { display: block; position: sticky; top: 89px; height: min(620px, calc(100vh - 114px)); margin: 0; }
   .headline { font-size: 2.375rem; bottom: 22px; left: 22px; }
   .hero .art .fg { inset: 16% 0 0; width: 100%; height: 84%; }
   /* Angemeldet wie die Trainingskarte auf „Heute“: Rand, Verlauf und Höhe. */
-  body:not(.guest) .layout .hero { height: min(700px, calc(100vh - 114px)); border-color: var(--edge); }
-  body:not(.guest) .hero .art .fg { inset: 12% 0 0; height: 88%; }
+  body:not(.guest) .layout .hero { height: var(--hero); border-color: var(--edge); }
   body:not(.guest) .hero::after { background: linear-gradient(0deg, #0b0a08f2 18%, #0b0a0880 34%, transparent 55%); }
   /* „Heute“: statt der Figur steht links die Trainingskarte. Die letzte Zeile nimmt deren Höhe auf. */
   body:has(.tabs a[href="#heute"][aria-current]) .layout { grid-template-columns: minmax(0, 1fr); }
   body:has(.tabs a[href="#heute"][aria-current]) .layout .hero { display: none; }
   body:has(.tabs a[href="#heute"][aria-current]) #view { display: grid; grid-template-columns: 360px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 22px; align-items: start; }
   #view > .pastbar { grid-column: 1 / -1; margin: 0 0 16px; border-radius: 10px; }
-  #view > .today-card { grid-column: 1; grid-row: 1 / -1; margin: 0; position: sticky; top: 90px; }
+  #view > .today-card { grid-column: 1; grid-row: 1 / -1; margin: 0; position: sticky; top: 89px; }
   #view > .pastbar ~ .today-card { grid-row: 2 / -1; }
-  #view > .tcard { height: min(700px, calc(100vh - 114px)); }
-  .tcard > .art .fg { inset: 12% 0 0; width: 100%; height: 88%; }
+  #view > .tcard { height: var(--hero); }
   .tcard::after { background: linear-gradient(0deg, #0b0a08f2 18%, #0b0a0880 34%, transparent 55%); }
   .tcard h2 { max-width: none; font-size: 2.375rem; line-height: 1.2; }
   .tcard > div:last-child, .tcard > div:last-child > .btn { justify-self: stretch; }
@@ -672,7 +671,7 @@ dialog.levelup { width: 100%; height: 100vh; height: 100dvh; max-width: none; ma
   .solo .stepper .pill.ok:not([aria-current]) { background: var(--ok-deep); color: var(--text); }
   .solo .stepper .fig { display: grid; flex: none; width: 48px; height: 42px; }
   .solo .stepper .name { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .solo .focuspic { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 90px; align-self: start; height: calc(100vh - 114px); min-height: 460px; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .solo .focuspic { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 89px; align-self: start; height: calc(100vh - 114px); min-height: 460px; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
   .solo .focuspic > * { grid-area: 1 / 1; }
   .solo .focuspic > .fig.big { height: 100%; border-radius: 16px; }
   .solo .focuspic > .exhead { align-self: end; z-index: 1; padding: 40px 18px 12px; border-radius: 0 0 16px 16px; background: linear-gradient(transparent, #0b0a08f2 60%); text-shadow: 0 2px 8px #000; }
@@ -770,35 +769,38 @@ dialog.pickday[open] { display: flex; flex-direction: column; overflow: hidden; 
 @media (min-width: 900px) {
   body:has(.train) .layout { grid-template-columns: minmax(0, 1fr); }
   body:has(.train) .layout .hero { display: none; }
-  .train { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; }
-  .lead { grid-column: 1; grid-row: 1 / -1; }
+  /* Die Figur ist auf allen Seiten gleich groß und gleich hoch, egal wie hoch die Karte ist. */
+  body:not(.guest) .hero .art .fg, .tcard > .art .fg, .unithead > .art .fg, .prog > .city > .art .fg { inset: calc(var(--hero) * .12) 0 auto; width: 100%; height: calc(var(--hero) * .88); }
+  .train { display: grid; grid-template-columns: 360px minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: 24px; align-items: start; }
+  .lead, .unit { display: contents; }
+  .unithead { grid-column: 1; grid-row: 1 / -1; height: var(--hero); min-height: 440px; padding: 18px 18px 92px; overflow: hidden; border: 1px solid var(--edge); border-radius: 16px; }
+  .unithead::after { background: linear-gradient(0deg, #0b0a08f2 25%, #0b0a0880 45%, transparent 65%); }
+  .unithead h1 { font-size: 2.375rem; }
+  .startbar { grid-column: 1; grid-row: 1 / -1; z-index: 1; margin: calc(max(var(--hero), 440px) - 79px) 18px 0; }
+  .startbar .btn:first-child { padding-inline: 8px; font-size: 1rem; }
   .traintop { grid-column: 2; grid-row: 1; }
-  .side { grid-column: 2; grid-row: 2; }
-  .side > .label:first-child { margin-top: 6px; }
-  .startbar { margin-top: 12px; }
+  .unitlist { grid-column: 2; grid-row: 2; margin-top: 16px; padding: 0; }
+  .unitlist::before { content: 'Übungen'; display: block; margin-bottom: 10px; color: var(--muted); font: 700 .75rem var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+  .unitlist button { min-height: 60px; }
+  .unitlist .fig.thumb { width: 62px; height: 50px; }
+  .lead > .pill { grid-column: 2; grid-row: 3; }
+  .side { grid-column: 2; grid-row: 4; }
+  .side > .label:first-child { margin-top: 16px; }
+  .wide-only { display: block; margin-top: 0; }
   .nextlabel { display: none; }
   .badge.nextbadge { display: inline-block; }
 }
 @media (min-width: 1100px) {
-  .train { --hero: min(708px, calc(100vh - 114px)); grid-template-columns: 372px minmax(0, 1fr) 340px; grid-template-rows: auto 1fr auto; }
-  .lead, .unit { display: contents; }
-  .unithead { grid-column: 1; grid-row: 1 / span 2; height: var(--hero); min-height: 440px; padding: 18px 18px 92px; overflow: hidden; border: 1px solid var(--edge); border-radius: 16px; }
-  .unithead > .art .fg { inset: 10% 0 0; width: 100%; height: 90%; }
-  .unithead::after { background: linear-gradient(0deg, #0b0a08f2 25%, #0b0a0880 45%, transparent 65%); }
-  .unithead h1 { font-size: 2.375rem; }
-  .startbar { grid-column: 1; grid-row: 1 / span 2; z-index: 1; margin: calc(max(var(--hero), 440px) - 79px) 18px 0; }
-  .lead > .pill { grid-column: 1; grid-row: 3; }
-  .unitlist { grid-column: 2; grid-row: 1 / -1; padding: 0; }
-  .unitlist::before { content: 'Übungen'; display: block; margin-bottom: 10px; color: var(--muted); font: 700 .75rem var(--mono); text-transform: uppercase; letter-spacing: .07em; }
-  .unitlist button { min-height: 60px; }
-  .unitlist .fig.thumb { width: 62px; height: 50px; }
-  .traintop { grid-column: 3; grid-row: 1; }
+  .train { grid-template-columns: 360px minmax(0, 1fr) 340px; grid-template-rows: auto 1fr auto; }
+  .unithead, .startbar { grid-row: 1 / span 2; }
+  .lead > .pill { grid-column: 1; }
+  .unitlist { grid-row: 1 / -1; margin-top: 0; }
+  .traintop { grid-column: 3; }
   .side { grid-column: 3; grid-row: 2 / -1; }
-  .wide-only { display: block; margin-top: 0; }
-  .startbar .btn:first-child { padding-inline: 8px; font-size: 1rem; }
+  .side > .label:first-child { margin-top: 6px; }
 }
 /* „Schon heute trainieren“ bleibt einzeilig. */
-.startbar .btn.ghost:first-child { padding-inline: 4px; font-size: .875rem; white-space: nowrap; }
+.startbar .btn.ghost:first-child { padding-inline: 4px; font-size: .8rem; white-space: nowrap; }
 
 /* Listennamen: normal breit, fett, eine Größe. */
 .unitlist strong, .exrow strong, .hmonth li strong, .records strong, .other strong, .links strong, .donerow strong { font-size: 1rem; }
@@ -842,12 +844,11 @@ dialog.pickday[open] { display: flex; flex-direction: column; overflow: hidden; 
 @media (min-width: 1100px) {
   body:has(.prog) .layout { grid-template-columns: minmax(0, 1fr); }
   body:has(.prog) .layout .hero { display: none; }
-  .prog { display: grid; grid-template-columns: 330px minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .prog { display: grid; grid-template-columns: 360px minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
   .prog .switcher { display: none; }
   .prog > div { min-width: 0; display: grid; align-content: start; gap: 12px; }
-  .prog > .city { position: sticky; top: 90px; isolation: isolate; overflow: hidden; align-content: end; gap: 10px; height: calc(100vh - 114px); min-height: 620px; padding: 18px; border: 1px solid var(--edge); border-radius: 16px; }
+  .prog > .city { position: sticky; top: 89px; isolation: isolate; overflow: hidden; align-content: end; gap: 10px; height: var(--hero); min-height: 620px; padding: 18px; border: 1px solid var(--edge); border-radius: 16px; }
   .prog > .city > .art { position: absolute; inset: 0; z-index: -2; }
-  .prog > .city > .art .fg { inset: 8% 0 0; width: 100%; height: 72%; }
   .prog > .city::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0b0a08f2 32%, #0b0a0880 48%, transparent 65%); }
   .city .plaque { padding: 0; border: 0; background: none; }
   .city .plaque .row { flex-direction: column; align-items: flex-start; }

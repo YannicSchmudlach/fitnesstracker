@@ -253,6 +253,7 @@ Annahmen (von Claude, änderbar):
 Vom Nutzer festgelegt:
 - Einheitlichkeit ist sehr wichtig, der vorhandene Stil von „Heute“ und „Training“ bleibt. Die Punkte aus
   `docs/ui-probleme.md` so umsetzen, wie in den Mockups gezeigt und beschrieben, nicht nur die Fehler.
+- Die Figur links ist am Desktop auf allen Seiten gleich groß und sitzt gleich hoch (`--hero` in `style.css`).
 
 Annahmen (von Claude, änderbar):
 - Farben: Orange = jetzt dran, antippen, das bist du. Grün = erledigt, Tag zählt. Creme = ausgewählt und Tastaturfokus.
