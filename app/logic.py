@@ -1,6 +1,7 @@
 """Spielregeln und Eingabeprüfung, ohne HTTP und SQL."""
 
 import json
+import math
 import re
 import unicodedata
 from collections import Counter
@@ -452,6 +453,119 @@ class WithingsIn(Model):
     state: str = Field(min_length=1, max_length=200)
 
 
+# Fitnessprofil: die Startwerte aus dem Quiz, darüber wächst mit den Einträgen der aktuelle Stand.
+AXES = {"body": "Körper", "cardio": "Cardio", "endurance": "Ausdauer", "flexibility": "Beweglichkeit", "strength": "Kraft"}
+OFTEN = ["nie", "selten", "1× pro Woche", "2× pro Woche", "3× oder öfter"]
+QUIZ = [  # je 2 Fragen pro Wert, Antworten von 0 bis 4 Punkten
+    ("body", "Wie fit fühlst du dich gerade in deinem Körper?", ["gar nicht", "wenig", "geht so", "gut", "sehr gut"]),
+    ("body", "Wie ausgewogen isst du im Alltag?",
+     ["selten", "manchmal", "etwa die Hälfte der Tage", "meistens", "fast immer"]),
+    ("cardio", "Du gehst zügig drei Stockwerke hoch. Wie geht es dir oben?",
+     ["Ich brauche unterwegs eine Pause", "Stark außer Atem", "Außer Atem, aber schnell erholt", "Leicht außer Atem",
+      "Kaum etwas gemerkt"]),
+    ("cardio", "Wie viele Schritte gehst du an einem normalen Tag?",
+     ["unter 3.000", "3.000–5.000", "5.000–8.000", "8.000–10.000", "über 10.000"]),
+    ("endurance", "Wie lange kannst du am Stück locker joggen?",
+     ["gar nicht", "bis 5 Minuten", "bis 15 Minuten", "bis 30 Minuten", "länger als 30 Minuten"]),
+    ("endurance", "Wie oft machst du Ausdauersport wie Joggen, Radfahren oder Schwimmen?", OFTEN),
+    ("flexibility", "Vorbeuge mit gestreckten Beinen: Wie weit kommen deine Hände?",
+     ["bis zu den Knien", "bis zum Schienbein", "bis zu den Knöcheln", "Fingerspitzen am Boden", "Handflächen am Boden"]),
+    ("flexibility", "Tiefe Hocke mit den Fersen am Boden: Wie klappt das?",
+     ["gar nicht", "nur mit Festhalten", "ein paar Sekunden", "etwa eine halbe Minute", "bequem auch länger"]),
+    ("strength", "Wie viele saubere Liegestütze schaffst du am Stück?",
+     {"m": ["keinen", "1–5", "6–12", "13–25", "mehr als 25"], "f": ["keinen", "1–3", "4–8", "9–15", "mehr als 15"]}),
+    ("strength", "Wie regelmäßig hast du im letzten halben Jahr Krafttraining gemacht?", ["gar nicht", *OFTEN[1:]]),
+]
+FULL_SETS, FULL_GENTLE_SETS = 15, 8  # so viele Sätze an einem Tag geben den vollen Punkt
+GROWTH = 100  # nach so vielen Punkten sind 63 % des Wegs vom Start zu 100 geschafft
+CARDIO_STEPS, CARDIO_QUEST = 0.4, 0.6
+BODY_STRENGTH, BODY_STEPS, BODY_WATER = 0.5, 0.25, 0.25
+STRETCH_NAME = re.compile("yoga|mobil|dehn|stretch", re.I)
+ENDURANCE_NAME = re.compile(
+    r"ausdauer|cardio|kardio|jogg|radfahr|schwimm|\brad fahr|\bradtour|\b(lauf|laufen|lauftraining|dauerlauf)\b", re.I)
+GENTLE_NAMES = {e["name"].casefold() for e in CATALOG.values() if e["group"] in GENTLE}
+
+
+def quiz(person: str | None) -> list[dict]:
+    return [{"axis": axis, "question": q, "answers": a[person or "m"] if isinstance(a, dict) else a} for axis, q, a in QUIZ]
+
+
+class FitnessIn(Model):
+    answers: list[Annotated[int, Field(ge=0, le=4)]] = Field(min_length=len(QUIZ), max_length=len(QUIZ))
+    today: Day
+
+
+Score = Annotated[int, Field(ge=0, le=100)]
+
+
+class FitnessStart(Model):
+    body: Score
+    cardio: Score
+    endurance: Score
+    flexibility: Score
+    strength: Score
+
+
+class FitnessData(Model):
+    date: Day
+    start: FitnessStart
+
+
+def fitness_start(answers: list[int]) -> dict:
+    return {axis: 10 + 10 * sum(a for (of, _, _), a in zip(QUIZ, answers) if of == axis) for axis in AXES}
+
+
+def fitness_points(since: str, quests: list, entries: list, workouts: list) -> dict[str, float]:
+    """Punkte je Wert aus allen Tagen ab dem Start, je Tag höchstens 1."""
+    by_id = {q["id"]: q for q in quests}
+    days: dict[str, dict] = {}
+
+    def day(date_: str) -> dict:
+        return days.setdefault(date_, {"sets": 0, "gentle": 0, "steps": 0, "water": 0, "stretch": 0, "endurance": 0})
+
+    for w in workouts:
+        if w["date"] >= since:
+            for exercise in w["exercises"]:
+                kind = "gentle" if exercise["name"].casefold() in GENTLE_NAMES else "sets"
+                day(w["date"])[kind] += sum(1 for s in exercise["sets"] if s["reps"] > 0)
+    for e in entries:
+        q = by_id.get(e["quest_id"])
+        if not q or e["date"] < since or not is_active(q, e["date"]):
+            continue
+        d, value = day(e["date"]), e["value"]
+        done = value >= 1 if is_weekly(q) else is_done(q, value)
+        if is_steps(q):
+            d["steps"] = max(d["steps"], min(1, value / q["target"]))
+        if done and q["kind"] == "amount" and q["unit"].strip().casefold() in ("l", "liter"):
+            d["water"] = 1
+        if done and STRETCH_NAME.search(q["name"]):
+            d["stretch"] = 1
+        if done and ENDURANCE_NAME.search(q["name"]):
+            d["endurance"] = 1
+    points = dict.fromkeys(AXES, 0.0)
+    for d in days.values():
+        strength = min(1, d["sets"] / FULL_SETS)
+        points["strength"] += strength
+        points["flexibility"] += max(min(1, d["gentle"] / FULL_GENTLE_SETS), d["stretch"])
+        points["endurance"] += d["endurance"]
+        points["cardio"] += CARDIO_STEPS * d["steps"] + CARDIO_QUEST * d["endurance"]
+        points["body"] += BODY_STRENGTH * strength + BODY_STEPS * d["steps"] + BODY_WATER * d["water"]
+    return points
+
+
+def fitness_view(fitness: dict | None, quests: list, entries: list, workouts: list) -> dict | None:
+    if not fitness:
+        return None
+    points = fitness_points(fitness["date"], quests, entries, workouts)
+    axes = []
+    for key, name in AXES.items():
+        start = fitness["start"][key]
+        now = round(start + (100 - start) * (1 - math.exp(-points[key] / GROWTH)))
+        axes.append({"key": key, "name": name, "start": start, "now": now})
+    average = {k: round(sum(a[k] for a in axes) / len(axes)) for k in ("start", "now")}
+    return {"date": fitness["date"], "axes": axes, **average}
+
+
 class BackupQuest(QuestData):
     id: Id
     created_on: Day
@@ -478,12 +592,13 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3, 4, 5, 6, 7]
+    version: Literal[1, 2, 3, 4, 5, 6, 7, 8]
     weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None
     schedule: Schedule | None = None  # fehlt vor Version 7
     person: Person | None = None
+    fitness: FitnessData | None = None  # fehlt vor Version 8
     quests: list[BackupQuest] = Field(max_length=1000)
     entries: list[BackupEntry] = Field(max_length=100_000)
     workouts: list[BackupWorkout] = Field(max_length=20_000)
@@ -509,6 +624,8 @@ def check_backup(backup: Backup, today: str) -> None:
     for quest in backup.quests:
         not_future(quest.created_on, today)
         not_future(quest.deleted_on, today)
+    if backup.fitness:
+        not_future(backup.fitness.date, today)
 
 
 def utc_today() -> date:

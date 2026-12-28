@@ -48,7 +48,7 @@ def test_migration_to_5(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 10
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 11
     reading = con.execute("SELECT user_id, created_on = date('now') FROM quests WHERE name = 'Lesen' ORDER BY user_id").fetchall()
     assert reading == ([(1, 1), (2, 1)] if version >= 3 else [])  # erst ab heute, frühere Streaks bleiben
     flags = dict(con.execute("SELECT name, supplement FROM quests"))
@@ -125,10 +125,10 @@ def test_migration_from_7(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 10
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 11
     assert con.execute("SELECT person FROM users").fetchall() == [(None,), (None,)]
     assert con.execute("SELECT since, activity FROM withings").fetchall() == [(5, 0)]
-    new = con.execute("SELECT user_id, name, target, unit, steps, period, created_on = date('now', '+1 day') FROM quests "
+    new = con.execute("SELECT user_id, name, target, unit, steps, period, created_on = date('now', '+2 hours') FROM quests "
                       "WHERE name IN ('Yoga', 'Schritte') ORDER BY user_id, name").fetchall()
     assert new == [(1, "Schritte", 10000, "Schritte", "[1000, 5000]", "day", 1),
                    (1, "Yoga", 1, "", "[]", "week", 0)]  # B hat beides schon
@@ -142,7 +142,7 @@ def test_old_backup_gets_yoga_and_steps(api, version):
     added = {q["name"]: q["created_on"] for q in api.get("/api/export").json()["quests"] if q["name"] in ("Yoga", "Schritte")}
     assert added == {"Yoga": T, "Schritte": T}
     again = api.get("/api/export").json()
-    assert again["version"] == 7
+    assert again["version"] == 8
     assert restore(api, again | {"version": version}).status_code == 204  # schon da: nichts doppelt
     assert sum(q["name"] in ("Yoga", "Schritte") for q in api.get("/api/export").json()["quests"]) == 2
     empty = again | {"quests": [], "entries": []}
@@ -164,7 +164,7 @@ def test_supplement_xp_and_backup(api, monkeypatch):
     # Zieländerung legt eine neue Zeile an: das Merkmal bleibt.
     new_id = api.put(f"/api/quests/{zinc}", json=new | {"target": 2}).json()["id"]
     backup = api.get("/api/export").json()
-    assert backup["version"] == 7 and '"xp"' not in api.get("/api/export").text
+    assert backup["version"] == 8 and '"xp"' not in api.get("/api/export").text
     assert [q["supplement"] for q in backup["quests"]] == [True, False, False, False, True]
     assert day(api)["weekly"][-1]["supplement"] is True and new_id == zinc  # erst diese Woche angelegt
     assert api.put(f"/api/quests/{new_id}", json=new | {"target": 2, "supplement": False}).status_code == 200
@@ -279,7 +279,7 @@ def test_migration_to_9(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 10
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 11
     assert con.execute("SELECT user_id, name, period, target FROM quests WHERE lower(trim(name)) = 'tractus-training' "
                        "ORDER BY user_id").fetchall() == [(1, "Tractus-Training", "week", 1), (4, " tractus-TRAINING ", "week", 1)]
 

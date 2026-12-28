@@ -55,6 +55,8 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
   Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst. Er oder Sie legst du dort einmal fest, es bestimmt deine Figur.
 - **Wöchentlich:** Mobility Training, Yoga, Ausdauertraining (2×) und Meditieren.
   Bei „Er“ kommt Tractus-Training dazu.
+- **Gleich loslegen:** Auf „Heute“ Yoga, Mobility oder Tractus-Training antippen und ein fertiges Training wählen.
+  Speicherst du es, ist die Quest abgehakt.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 
 ### 🏋️ Training
@@ -70,6 +72,8 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Eigene Pläne bauen oder einen fertigen kopieren und anpassen.
 
 ### 📈 Fortschritt
+- **Fitnessprofil:** 10 kurze Fragen ergeben deinen Startwert für Körper, Cardio, Ausdauer, Beweglichkeit und Kraft.
+  Ein Fünfeck zeigt Start und heutigen Stand, deine Einträge lassen ihn wachsen. Eine Spielwertung, keine Messung.
 - Level-up mit Animation, sobald du ein neues Level erreichst.
 - Level, XP, Streak und Bestleistungen (keine bei Mobility, Yoga, Faszienrolle und Füßen).
 - Gewichtsverlauf je Übung und dein Körpergewicht als Kurve, von einem Monat bis „Alles“.

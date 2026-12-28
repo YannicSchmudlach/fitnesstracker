@@ -22565,7 +22565,7 @@
    "place": "home",
    "type": "roller",
    "days_per_week": 3,
-   "summary": "Für Läufer mit Schmerzen außen am Knie: kurz ausrollen, dann die seitliche Hüfte kräftigen. Das ist am besten untersucht. Für die Quest reicht einmal pro Woche, zum Kräftigen ist dreimal besser. Übe schmerzfrei und jogge nur so viel, wie ohne Schmerzen geht, vor allem bergab. Lass es ärztlich abklären, wenn das Knie geschwollen, warm oder rot ist, blockiert, wegknickt, in Ruhe schmerzt, du nicht normal auftreten kannst oder es nach ein paar Wochen nicht besser wird.",
+   "summary": "Für Läufer mit Schmerzen außen am Knie. Drei Trainings: rollen und kräftigen, nur kurz lockern oder die Hüfte stabil machen. Am besten untersucht ist das Kräftigen der seitlichen Hüfte. Für die Quest reicht einmal pro Woche, zum Kräftigen ist dreimal besser. Übe schmerzfrei und jogge nur so viel, wie ohne Schmerzen geht, vor allem bergab. Lass es ärztlich abklären, wenn das Knie geschwollen, warm oder rot ist, blockiert, wegknickt, in Ruhe schmerzt, du nicht normal auftreten kannst oder es nach ein paar Wochen nicht besser wird.",
    "days": [
     {
      "key": "a",
@@ -22654,6 +22654,140 @@
        "rest": 10,
        "hint": "Sanft, nur wenn es angenehm ist.",
        "optional": true,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Kurz ausrollen & lockern",
+     "minutes": 9,
+     "exercises": [
+      {
+       "exercise": "rolle-gesaess",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Langsam, auf empfindlichen Stellen kurz verweilen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-oberschenkel-vorn-einzeln",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Bis kurz über das Knie, nicht darüber.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-oberschenkel-aussen",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Wenig Druck. Die schmerzende Stelle außen am Knie auslassen. Tut es danach mehr weh, lass die Übung weg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "figur-vier",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Es zieht im Gesäß, nicht im Knie.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bein-kreuzen-liegend",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 0,
+       "hint": "Sanft, nur wenn es angenehm ist.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Hüfte stabil",
+     "minutes": 17,
+     "exercises": [
+      {
+       "exercise": "clamshells",
+       "sets": 1,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 20,
+       "hint": "Zum Aufwärmen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "fire-hydrants",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 30,
+       "hint": "Der Rücken bleibt ruhig.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz-hueftheben",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: die Knie am Boden lassen. Drückt es außen am Knie, leg ein Kissen unter.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitliche-ausfallschritte",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 45,
+       "hint": "Klein anfangen, bei Schmerz am Knie weglassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 20,
+       "hint": "Das Becken bleibt waagerecht.",
+       "optional": false,
        "alternative": null
       }
      ]

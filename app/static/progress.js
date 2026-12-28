@@ -1,6 +1,7 @@
 import { account, render, setChips, toNumber, xpBar } from './app.js';
 import { backdropArt, icon } from './art.js';
 import { bestText, P, PERSON, person } from './catalog.js';
+import { fitnessSection } from './fitness.js';
 import { detachDraft } from './training.js';
 import { api, art, ask, attempt, h, niceDay, num, once, SHORT_DATE, shiftDay, signalSession, toDate, today, toast } from './ui.js';
 
@@ -188,6 +189,7 @@ export async function showProgress() {
         h('div', { class: 'xptotal' }, h('strong', {}, num(level.xp)), h('span', { class: 'mono' }, 'XP gesamt'))),
       xpBar(level.into, level.need, 'XP bis zum nächsten Level', 28),
       h('p', { class: 'mono center' }, `${level.need - level.into} XP bis Level ${level.level + 1}`)),
+    ...fitnessSection(data.fitness, data.quiz),
     h('div', { class: 'statwrap' }, art(backdropArt(person()), 'art backdrop'),
       h('ul', { class: 'stats' },
         stat('dumbbell', 'Stärke', stats.strength, 'Sätze'),

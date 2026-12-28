@@ -466,3 +466,38 @@ dialog.levelup { width: 100%; height: 100vh; height: 100dvh; max-width: none; ma
   .lv-kana { right: 6px; top: 12px; font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .levelup * { animation: none !important; } }
+
+/* Fitnessprofil: Fünfeck und Quiz */
+.fitcard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; width: 100%; margin: 10px 0 2px; padding: 10px 14px; border-color: var(--accent); text-align: left; }
+.fitness .now, .quiz .now { display: flex; align-items: baseline; justify-content: center; gap: 12px; }
+.fitness .now strong, .quiz .now strong { font: 850 2.8rem/1 var(--wide); font-stretch: 125%; }
+.radar { display: block; width: 100%; max-width: 440px; margin: 6px auto; }
+.radar text { fill: var(--text); font: 600 15px 'Archivo', system-ui, sans-serif; }
+.radar .value { font: 850 20px var(--wide); font-stretch: 125%; }
+.radar .from { fill: var(--muted); font-size: 14px; }
+.radar .up { fill: var(--ok); }
+.radar .grid { fill: none; stroke: var(--line); }
+.radar .area { fill: #ff6a0055; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.radar .area + g { fill: var(--accent); }
+.radar .base { fill: #f3ead914; stroke: var(--text); stroke-width: 1.8; stroke-dasharray: 5 5; }
+.radar.grow .current { transform-origin: 170px 160px; animation: radar-grow .9s ease-out both; }
+@keyframes radar-grow { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .radar.grow .current { animation: none; } }
+.legend { justify-content: center; margin-bottom: 8px; }
+.legend i { display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 2px dashed var(--text); }
+.legend span + span i { border-top: 8px solid var(--accent); }
+.fitness summary { display: list-item; list-style: revert; padding: 10px 0; font-weight: 800; }
+.fitness li { padding: 3px 0; font-size: .85rem; }
+.quiz .segments { margin-bottom: 12px; }
+.quiz h2:focus { outline: none; }
+.answer { display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 10px 14px; border: 1px solid #7a6d5e; border-radius: 8px; background: #0f0d0b; text-align: left; font-weight: 700; }
+.answer[aria-pressed=true] { border: 2px solid var(--accent); }
+
+/* Trainingsauswahl auf „Heute“: die Karte ist der Knopf, ✎ und ✓ liegen darüber. */
+.quest .pick { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; border-radius: 12px; background: none; }
+.quest .pick:focus-visible { outline-offset: -4px; }
+.quest .qhead button, .quest .check { position: relative; z-index: 2; }
+.picktag { margin-top: 6px; background: var(--accent); }
+.picklist { display: grid; gap: 8px; }
+.picklist .exrow { width: 100%; padding: 10px; text-align: left; }
+.picklist .mono { letter-spacing: 0; }

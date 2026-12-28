@@ -1,7 +1,8 @@
 // Geführtes Training (eine Übung im Mittelpunkt), allein oder zu zweit an einem Gerät.
-import { careInfo, fig, howTo, isGentle, keyByName, P, PERSON, person, targetText } from './catalog.js';
+import { trainingOf } from './art.js';
+import { careInfo, fig, howTo, isGentle, keyByName, loadPlans, P, PERSON, person, targetText } from './catalog.js';
 import { draft, draftActions, emptySets, lastValues, metaRow, redraw, setRows, start } from './training.js';
-import { $, api, ask, attempt, h, modal, today, toast } from './ui.js';
+import { $, api, ask, attempt, h, modal, once, today, toast } from './ui.js';
 
 const fewer = (sets, starter) => (starter ? Math.max(1, sets - 1) : sets);
 
@@ -26,19 +27,51 @@ function sideItems(plan, day, who, starter) {
   return items;
 }
 
-/** duo: {partner} oder nichts. */
-export async function startDay(plan, dayKey, duo) {
+/** duo: {partner} oder nichts. quest: ID der Wochen-Quest, die das Speichern abhakt. */
+export async function startDay(plan, dayKey, duo, quest) {
   const day = plan.days.find((d) => d.key === dayKey);
   const { starter } = P.state[plan.key];
   const who = person();
   const started = await start({
-    date: today(), name: day.name, guided: true, step: 0, plan: plan.key, plan_day: day.key, starter,
+    date: today(), name: day.name, guided: true, step: 0, plan: plan.key, plan_day: day.key, starter, ...(quest && { quest }),
     exercises: sideItems(plan, day, who, starter),
     ...(duo && { duo: { ...duo, show: who === 'm' ? 0 : 1 }, other: sideItems(plan, day, other(who), starter) }),
   });
   // Wer ohne aktiven Plan loslegt, bekommt diesen als Plan. Sanfte Pläne nicht: ein Warm-up wäre sonst der Hauptplan.
   if (started && !P.active && !isGentle(plan) && await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) P.active = plan.key;
+  return started;
 }
+
+const PICKS = {
+  yoga: ['Yoga', (p) => p.type === 'yoga'],
+  mobility: ['Mobility', (p) => p.type === 'mobility'],
+  tractus: ['Tractus-Training', (p) => p.key === 'alle-home-roller-tractus'],
+};
+
+/** Von „Heute“ aus ein fertiges Training zur Quest wählen und sofort starten. */
+export const pickTraining = once(async (quest) => {
+  if (!(await attempt(loadPlans))) return;
+  const kind = trainingOf(quest);
+  const [title, fits] = PICKS[kind];
+  const day = (plan, d) => h('li', {}, h('button', {
+    class: 'card exrow', 'data-key': `pick-${plan.key}-${d.key}`,
+    onclick: async (e) => {
+      if (e.detail > 1) return; // zweiter Klick eines Doppelklicks auf die Karte träfe das neue Blatt
+      dialog.close();
+      if (await startDay(plan, d.key, null, quest.id)) location.hash = 'training';
+    },
+  }, fig(d.exercises[0].exercise ?? d.exercises[0].figure, person(), 'thumb'),
+  h('span', {}, h('strong', {}, d.name),
+    h('span', { class: 'mono' }, `${d.exercises.length} ${d.exercises.length === 1 ? 'Übung' : 'Übungen'} · ca. ${d.minutes} Min.`))));
+  const dialog = modal('sheet',
+    h('h2', {}, `${title}: Was machst du heute?`),
+    P.plans.filter((p) => !p.own && fits(p)).map((plan) => [
+      h('h3', { class: 'label' }, plan.name),
+      kind === 'tractus' && h('p', { class: 'hint' }, plan.summary), // mit den Warnhinweisen
+      h('ul', { class: 'picklist' }, plan.days.map((d) => day(plan, d))),
+    ]),
+    h('button', { class: 'btn ghost wide', onclick: () => dialog.close() }, 'Abbrechen'));
+});
 
 /** Fragt den Partnernamen ab. Ich bin die Figur meines Kontos, der Partner die andere. */
 export function duoStart(plan, done) {

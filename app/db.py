@@ -104,6 +104,13 @@ MIGRATION_10 = """
 ALTER TABLE users ADD COLUMN schedule TEXT NOT NULL DEFAULT '[]';
 PRAGMA user_version = 10;
 """
+# Fitnessprofil (JSON). Schritte zählen ab heute: +2 Stunden, so liegt der Tag nie vor dem deutschen Heute.
+MIGRATION_11 = """
+ALTER TABLE users ADD COLUMN fitness TEXT;
+UPDATE quests SET created_on = date('now', '+2 hours') WHERE deleted_on IS NULL AND kind = 'amount'
+  AND lower(trim(unit)) = 'schritte' AND created_on > date('now', '+2 hours');
+PRAGMA user_version = 11;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -124,12 +131,12 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 10:
+        if version < 11:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
             steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "")
             steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "")
-            steps += (MIGRATION_9 if version < 9 else "") + MIGRATION_10
+            steps += (MIGRATION_9 if version < 9 else "") + (MIGRATION_10 if version < 10 else "") + MIGRATION_11
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

@@ -129,7 +129,7 @@ Annahmen (von Claude, änderbar):
 - Ausdauergeräte (Laufband, Rad …) fehlen, weil Sätze und Wiederholungen dafür nicht passen.
 - Mobility-Pläne: 9 Stück, überall ohne Geräte machbar (Matte, Stuhl, Wand, Türrahmen), ohne Einstiegsphase.
   Ein Mobility-Tag wird nie von selbst zum aktiven Plan.
-- Die Wochen-Quest „Mobility Training“ wird weiterhin von Hand abgehakt.
+- Die Wochen-Quest „Mobility Training“ lässt sich von Hand abhaken, seit Version 10 auch durch ein Training aus der Auswahl.
 - Zeichnungen: `figure-kit.js` (Maße, Geräte, Haltungen), `poses-*.js` (je Übung eine Haltung als Funktion von u, gilt für Mann
   und Frau), `figures.js` (zeichnet und bewegt). Neue Übung = Pose in einer `poses-*.js` und Eintrag in `plans.json`, der Test
   prüft, dass beides zusammenpasst.
@@ -146,8 +146,8 @@ Vom Nutzer festgelegt:
 - Bei Mobility und Yoga gibt es keine Bewertung.
 
 Annahmen (von Claude, änderbar):
-- „Schritte“ ist eine Mengen-Quest (+1.000 / +5.000, auch von Hand). Yoga zählt 1× pro Woche und wird von Hand abgehakt.
-  Bestehende Konten bekommen beide, Schritte erst ab dem Tag nach dem Update (frühere Streaks bleiben).
+- „Schritte“ ist eine Mengen-Quest (+1.000 / +5.000, auch von Hand). Yoga zählt 1× pro Woche (Abhaken siehe Version 10).
+  Bestehende Konten bekommen beide, Schritte spätestens ab dem Tag des Updates auf Version 10 (frühere Streaks bleiben).
 - Withings füllt jede Mengen-Quest mit der Einheit „Schritte“, für die letzten 7 Tage, ohne einen höheren Wert zu
   verkleinern. Dafür braucht es das Recht `user.activity`, bestehende Verbindungen müssen einmal neu verbunden werden.
   Die Waage zählt keine Schritte: nötig sind eine Withings-Uhr oder die in der Withings-App verknüpfte Schrittzählung
@@ -163,8 +163,8 @@ Vom Nutzer festgelegt:
 - Eine wöchentliche Aufgabe für ihn gegen Schmerzen am Tractus iliotibialis beim Joggen, z. B. mit der Faszienrolle.
 
 Annahmen (von Claude, änderbar):
-- Nur Konten mit „Er“, 1× pro Woche, von Hand abgehakt, löschbar.
-- Dazu ein Plan gleichen Namens. Schwerpunkt ist die Kräftigung der seitlichen Hüfte, weil Quellen das am besten belegen;
+- Nur Konten mit „Er“, 1× pro Woche, löschbar.
+- Dazu ein Plan gleichen Namens (seit Version 10 drei Trainingstage). Schwerpunkt ist die Kräftigung der seitlichen Hüfte, weil Quellen das am besten belegen;
   Rollen und Dehnen sind umstritten.
 - Plantyp Faszienrolle, daher ohne Einstiegsphase.
 - Backups vor Version 6 bekommen die Quest beim Import dazu.
@@ -189,6 +189,26 @@ Annahmen (von Claude, änderbar):
 - Vorlagen und leeres Training stehen zugeklappt unter „Freies Training“.
 - Der Wochenplan ist in Export und Import. Ältere Backups behalten die Termine auf fertige Pläne.
 - Level-up: je Konto und Browser zählt das höchste gesehene Level, Ab- und Anhaken wiederholt nichts.
+
+## Umfang Version 10: Fitnessprofil und Trainingsauswahl
+Vom Nutzer festgelegt:
+- Netzdiagramm (Fünfeck) wie in einer Fitness-App: Körper, Cardio, Ausdauer, Beweglichkeit, Kraft, oben der Durchschnitt.
+  Immer Startwert und aktueller Stand. Die Startwerte kommen aus einem kleinen Quiz zur Selbsteinschätzung.
+- Tractus-Training, Yoga und Mobility Training auf „Heute“ antippen, ein fertiges Training wählen und gleich starten.
+- 10.000 Schritte am Tag als Ziel, sofort sichtbar.
+
+Annahmen (von Claude, änderbar):
+- 10 Fragen, je 2 pro Wert mit 0–4 Punkten: Start = 10 + Summe × 10. Neu machen ersetzt den Start, der Fortschritt zählt
+  ab dann neu.
+- Aktueller Wert = Start + (100 − Start) × (1 − e^(−Punkte/100)), nur aus Einträgen ab dem Startdatum, nie unter dem Start.
+  Punkte je Tag höchstens 1: Kraft aus Sätzen (15 = voll), Beweglichkeit aus sanften Sätzen (8 = voll) oder
+  Yoga-/Mobility-/Dehn-Quest, Ausdauer aus Ausdauer-Quest, Cardio aus Schritten (0,4) und Ausdauer-Quest (0,6), Körper
+  aus Kraft (0,5), Schritten (0,25) und Wasserziel (0,25). Quests werden am Namen erkannt.
+- Eine Spielwertung, keine medizinische Messung. Privat, in Export (Version 8) und Import; ältere Backups lassen das
+  Profil stehen.
+- Die Auswahl gibt es bei Wochen-Quests mit „yoga“, „mobil“/„dehn“/„stretch“ oder „tractus“/„läuferknie“ im Namen. Das
+  Training startet für heute; Speichern hakt die Quest für das Datum des Trainings ab. Von Hand geht weiterhin.
+- Konten, deren Schritte-Quest erst später begonnen hätte, bekommen sie ab dem Tag des Updates.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

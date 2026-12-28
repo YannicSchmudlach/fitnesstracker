@@ -188,17 +188,24 @@ def quest_or_404(con, user: int, quest_id: int) -> dict:
     raise HTTPException(404, "Quest nicht gefunden")
 
 
+def fitness_of(con, user: int) -> dict | None:
+    value = con.execute("SELECT fitness FROM users WHERE id = ?", (user,)).fetchone()[0]
+    return value and json.loads(value)
+
+
 @app.get("/api/day")
 def get_day(user: User, date: logic.Day, today: logic.Day):
     logic.not_future(date, today)
     with db.connect() as con:
         quests, entries, workouts = load(con, user)
+        profile = fitness_of(con, user)
     values = {e["quest_id"]: e["value"] for e in entries if e["date"] == date}
     week = logic.monday(date)
     ticks = [q["id"] for q, day in logic.week_ticks(quests, entries) if logic.monday(day) == week]
     active = [q for q in quests if logic.is_active(q, date)]
     return {
         **logic.summary(quests, entries, workouts, today),
+        "no_fitness": profile is None,
         "quests": [
             {**q, "xp": logic.quest_xp(q), "value": values.get(q["id"], 0), "done": logic.is_done(q, values.get(q["id"], 0))}
             for q in active
@@ -390,14 +397,30 @@ def get_progress(user: User, today: logic.Day, request: Request):
     with db.connect() as con:
         quests, entries, workouts = load(con, user)
         weights = db.rows(con, "weights", user)
+        person = con.execute("SELECT person FROM users WHERE id = ?", (user,)).fetchone()[0]
+        profile = fitness_of(con, user)
     _, best, history = logic.records(workouts)
     return {
         **logic.summary(quests, entries, workouts, today),
         "records": sorted(best.values(), key=lambda r: r["name"].casefold()),
         "history": history,
         "weights": weights,
+        "quiz": logic.quiz(person),
+        "fitness": logic.fitness_view(profile, quests, entries, workouts),
         "withings": withings.status(user, redirect_uri(request), request.cookies[COOKIE]),
     }
+
+
+@app.put("/api/fitness")
+def save_fitness(user: User, body: logic.FitnessIn):
+    """Ein neues Quiz ersetzt den Startwert, der Fortschritt zählt ab diesem Tag neu."""
+    profile = {"date": body.today, "start": logic.fitness_start(body.answers)}
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        if not con.execute("SELECT person FROM users WHERE id = ?", (user,)).fetchone()[0]:
+            raise HTTPException(409, "Lege zuerst Er oder Sie fest.")
+        con.execute("UPDATE users SET fitness = ? WHERE id = ?", (json.dumps(profile), user))
+        return logic.fitness_view(profile, *load(con, user))
 
 
 @app.post("/api/withings", status_code=204)
@@ -545,7 +568,8 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        head = {"app": "iron-arc", "version": 7, "active_plan": me["plan"], "person": me["person"]}
+        head = {"app": "iron-arc", "version": 8, "active_plan": me["plan"], "person": me["person"],
+                "fitness": fitness_of(con, user)}
         return head | {"schedule": schedule_of(con, user)} | {
             table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")
         }
@@ -593,6 +617,8 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
                 if s["plan"] in plans or not s["plan"].startswith("own-")
             ]
         save_schedule(con, user, slots)
+        if data["fitness"]:  # ohne (ältere Backups) bleibt das vorhandene Profil
+            con.execute("UPDATE users SET fitness = ? WHERE id = ?", (json.dumps(data["fitness"]), user))
         # Alte Backups kennen keine Wochen-Quests.
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])

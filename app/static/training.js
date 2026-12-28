@@ -47,6 +47,7 @@ export function detachDraft() {
   if (!draft) return;
   delete draft.id;
   delete draft.key;
+  delete draft.quest;
   if (draft.plan?.startsWith('own-')) delete draft.plan;
   store();
 }
@@ -218,18 +219,26 @@ function showError(error, button) {
 }
 
 /** Nach erfolgreichem Speichern: Entwurf weg, Rekorde feiern. */
-async function saved(result, message) {
+async function saved(result, message, date) {
+  const { quest } = draft;
   draft = null;
   store();
+  // Die Quest, aus der das Training gestartet wurde; vor dem Neuzeichnen, damit ein Level-up beides kennt.
+  let missed = null;
+  if (quest) {
+    await api('/api/entries', 'POST', { quest_id: quest, date, today: today(), delta: 1 })
+      .catch(() => { missed = 'Training gespeichert, aber die Quest ließ sich nicht abhaken. Hak sie auf „Heute“ selbst ab.'; });
+  }
   document.querySelectorAll('dialog.sheet').forEach((d) => d.close()); // Duo-Abfrage: nicht unter dem Level-up liegen lassen
   await render();
   scrollTo(0, 0);
   await levelUpShown();
-  if (!result.records.length) return toast(message);
+  if (!result.records.length) return toast(missed ?? message, !!missed);
   const dialog = modal('ask record',
     h('p', { class: 'mono gold' }, '★ 新記録 ★'),
     h('h2', {}, 'Neue Bestleistung'),
     result.records.map((r) => h('p', { class: 'big' }, `${r.name}: ${bestText(r)}`)),
+    missed && h('p', { class: 'error' }, missed),
     h('button', { class: 'btn wide', autofocus: true, onclick: () => dialog.close() }, 'Weiter so'));
 }
 
@@ -239,7 +248,7 @@ async function send(body) {
   store();
   const { id, key } = draft;
   const result = await api(id ? `/api/workouts/${id}` : '/api/workouts', id ? 'PUT' : 'POST', { ...body, key });
-  await saved(result, id ? 'Änderungen gespeichert.' : 'Training gespeichert. XP kassiert!');
+  await saved(result, id ? 'Änderungen gespeichert.' : 'Training gespeichert. XP kassiert!', body.date);
 }
 
 export const save = once(async (button) => {
@@ -273,7 +282,7 @@ function duoSave(body) {
         draft.key ??= crypto.randomUUID();
         store();
         const result = await api('/api/duo', 'POST', { ...body, key: draft.key, partner: { name: name.value.trim(), password: password.value, exercises, core: coreOf(draft.other) } });
-        await saved(result, 'Für beide gespeichert. XP für euch beide!');
+        await saved(result, 'Für beide gespeichert. XP für euch beide!', body.date);
       }
       dialog.close();
     } catch (e) {

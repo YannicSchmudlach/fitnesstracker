@@ -1,7 +1,9 @@
-import { icon, questArt, questIcon } from './art.js';
+import { icon, questArt, questIcon, trainingOf } from './art.js';
 import { showAuth } from './auth.js';
 import { showBoard } from './board.js';
 import { drawHero, P, personPills } from './catalog.js';
+import { quizCard } from './fitness.js';
+import { pickTraining } from './guided.js';
 import { showProgress } from './progress.js';
 import { checkLevel } from './levelup.js';
 import { leavePlans, onPlansPage } from './plans.js';
@@ -81,6 +83,7 @@ async function showToday() {
         h('button', { class: 'square', 'data-key': 'prev', 'aria-label': 'Vorheriger Tag', onclick: () => go(shiftDay(date, -1)) }, '‹'),
         h('button', { class: 'square', 'data-key': 'next', 'aria-label': 'Nächster Tag', disabled: date === now, onclick: () => go(shiftDay(date, 1)) }, '›'))),
     h('p', { class: 'slogan' }, slogan),
+    ...(data.no_fitness ? [quizCard()] : []),
     h('section', { class: 'levelline' },
       h('span', { class: 'mono' }, `Level ${level.level}`), xpBar(level.into, level.need, 'XP bis zum nächsten Level'),
       h('span', { class: 'mono' }, `${level.into}/${level.need} XP`)),
@@ -124,15 +127,19 @@ function questCard(quest, date) {
   if (weekly) info = `${Math.min(quest.count, quest.target)} / ${quest.target} ${span}${hint}`;
   if (amount) info = `${num(quest.value)} / ${num(quest.target)} ${quest.unit}`;
 
+  const pick = quest.deleted_on === null && weekly && trainingOf(quest);
+
   return h('li', { class: `quest${reached ? ' done' : ''}` },
     art(questArt(quest)),
+    pick && h('button', { class: 'pick', 'data-key': `q${quest.id}:pick`, 'aria-label': `${quest.name}: Training wählen`, onclick: () => busy || pickTraining(quest) }),
     h('div', { class: 'qhead' },
       h('span', { class: 'badge' }, reached ? `✓ ${xp}` : xp),
       quest.deleted_on === null && h('button', { class: 'badge', 'data-key': `q${quest.id}:edit`, 'aria-label': `${quest.name} bearbeiten`, onclick: () => busy || editQuest(quest) }, '✎')),
     h('div', { class: 'qbody' },
       h('div', { class: 'qtext' },
         h('h2', {}, art(icon(questIcon(quest)), 'ico'), ' ', quest.name),
-        h('p', { class: 'mono' }, info)),
+        h('p', { class: 'mono' }, info),
+        pick && h('span', { class: 'badge picktag', 'aria-hidden': 'true' }, '▶ Training wählen')),
       !amount && h('button', {
         class: 'check', 'data-key': `q${quest.id}:check`, 'aria-pressed': String(quest.done), 'aria-label': `${quest.name} erledigt`,
         onclick: (e) => step(quest.done ? -1 : 1, e.currentTarget),
