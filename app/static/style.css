@@ -26,7 +26,7 @@ em { color: var(--accent); font-style: normal; }
 .gold { color: var(--gold); }
 .i-flame { color: var(--accent); } .i-drop { color: #5cc8ee; } .i-bolt, .i-pill { color: var(--gold); }
 .i-dumbbell { color: #e0685a; } .i-shoe { color: #47c2b4; } .i-target, .i-lock { color: #9b86f0; } .i-stretch { color: #f06aa6; }
-.i-lotus { color: #a58bff; } .i-runner { color: #3fd0da; }
+.i-lotus { color: #a58bff; } .i-book { color: #7cc98a; } .i-runner { color: #3fd0da; }
 .swatch svg { color: inherit; }
 .center { text-align: center; }
 .slogan { font: 1.5rem/1.1 var(--slim); text-transform: uppercase; letter-spacing: .02em; }

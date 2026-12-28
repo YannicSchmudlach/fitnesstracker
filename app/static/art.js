@@ -147,6 +147,14 @@ const DETAILS = {
     <circle cx="111" cy="38" r="12" fill="${SKIN}" ${rim}/>${shape('M98 38Q98 22 114 24Q124 26 124 34Q112 30 108 36L100 46z', INK, rim)}
     ${line('M142 46q22 14 22 40M157 80l7 8 6-9M56 44Q38 58 36 82M45 74l-9 9-7-10', RIM, 2.5)}`,
   // Schneidersitz von vorn, Hände auf den Knien.
+  // Aufgeschlagenes Buch, aus dem Funken steigen.
+  read: () => `${shape('M12 58L100 74 188 58V130L100 146 12 130z', INK, rim)}
+    ${shape('M100 70Q74 44 22 48V120Q74 116 100 138z', '#f3ead9', rim)}${shape('M100 70Q126 44 178 48V120Q126 116 100 138z', '#d9c8ab', rim)}
+    ${line('M36 62Q66 60 88 74M36 76Q66 74 88 88M36 90Q66 88 88 102M36 104Q58 102 76 110', MID, 2.5)}
+    ${line('M164 62Q134 60 112 74M164 76Q134 74 112 88M164 90Q134 88 112 102', MID, 2.5)}
+    ${shape('M146 47L160 47V92L153 84 146 92z', RIM)}${line('M100 70V138', INK, 2)}
+    ${shape('M100 8L104 22 118 26 104 30 100 44 96 30 82 26 96 22z', '#ffd9a0')}
+    <g fill="${RIM}"><circle cx="70" cy="30" r="3"/><circle cx="134" cy="22" r="3.5"/><circle cx="124" cy="42" r="2"/><circle cx="78" cy="12" r="2"/></g>`,
   meditate: () => `<circle cx="100" cy="62" r="52" fill="none" stroke="#f3ead9" stroke-width="1.6" opacity=".45" stroke-dasharray="4 7"/>
     ${shape('M24 132Q100 116 176 132Q184 146 160 146H40Q16 146 24 132z', INK, rim)}
     ${limb('M88 106L46 122 104 130', 17)}${limb('M112 106L154 122 96 130', 17)}
@@ -187,10 +195,11 @@ const DETAILS = {
     ${shape('M101 126c-11-3-14-15-5-27 1 6 4 7 7 7-1-13 4-19 11-25-1 13 12 18 9 31-2 10-11 16-22 14z', '#ffd9a0')}`,
 };
 
-const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
-const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
+const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
+const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', read: 'book', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
 const kindOf = (q) => (/mobil|dehn|stretch|yoga/i.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'
+  : /(?<!\p{L})(lesen|buch|bücher)(?!\p{L})/iu.test(q.name) ? 'read'
   : /kreatin|creatin|protein|supplement/i.test(q.name) ? 'creatine'
   : q.supplement && /(?<!\p{L})eisen/iu.test(q.name) ? 'iron' // nicht "reisen" oder "Eisen stemmen"
   : /ausdauer|cardio|kardio|(?<!\p{L})(jogg|radfahr)|(?<!\p{L})(lauf|laufen|lauftraining|dauerlauf)(?!\p{L})/iu.test(q.name) ? 'endurance'
@@ -214,6 +223,7 @@ export function questArt(quest) {
 const ICONS = {
   stretch: 'M14.500 3a2 2 0 100 4 2 2 0 000-4zM13 9l-2 6 6 1v5M11 15l-4 5H3M7 4l6 5 7-1',
   runner: 'M15 3a2 2 0 100 4 2 2 0 000-4zM13 8l-4 6 5 3-1 5M9 14l-2 4H3M12 9l-5 1-1 3M13 9l3 4h4',
+  book: 'M12 6v14M12 6C9 4 6 4 3 4.500V18c3-.5 6-.5 9 2 3-2.500 6-2.500 9-2V4.500C18 4 15 4 12 6z',
   lotus: 'M12 3a2 2 0 100 4 2 2 0 000-4zM12 10v5M12 10l-5 3-2 4M12 10l5 3 2 4M7 20h10l-5-5z',
   flame: 'M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-2 1-4 2-5 0 2 1 3 2 3-1-4 0-7 2-9z',
   drop: 'M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.500 3-7 6-11z',

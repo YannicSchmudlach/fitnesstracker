@@ -110,7 +110,7 @@ def register(body: logic.Register, request: Request, response: Response):
         # Wer Daten aus Version 1 übernimmt, hat Kreatin und Wasser schon.
         defaults = logic.DEFAULT_QUESTS[2:] if db.rows(con, "quests", user) else logic.DEFAULT_QUESTS
         if body.person == "f":
-            defaults = [*defaults, logic.IRON]
+            defaults = [*defaults[:-1], logic.IRON, defaults[-1]]  # zu den Supplements, vor "Lesen"
         for quest in defaults:
             add_default(con, user, quest)
         sign_in(con, request, response, user)

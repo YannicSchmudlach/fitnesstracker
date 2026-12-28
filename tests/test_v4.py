@@ -48,7 +48,9 @@ def test_migration_to_5(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 5
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 6
+    reading = con.execute("SELECT user_id, created_on = date('now') FROM quests WHERE name = 'Lesen' ORDER BY user_id").fetchall()
+    assert reading == ([(1, 1), (2, 1)] if version >= 3 else [])  # erst ab heute, frühere Streaks bleiben
     flags = dict(con.execute("SELECT name, supplement FROM quests"))
     assert flags["Kreatin"] == 1 and flags["Eisen"] == 1 and flags["Wasser"] == 0
     assert con.execute("SELECT count(*) FROM entries").fetchone()[0] == 1
@@ -69,7 +71,7 @@ def test_first_account_takes_over_and_gets_endurance(tmp_path, monkeypatch):
     with client() as api:
         assert register(api).status_code == 201
         result = day(api)
-    assert [q["name"] for q in result["quests"]] == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12"]
+    assert [q["name"] for q in result["quests"]] == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12", "Lesen"]
     assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren"]
 
 
@@ -83,7 +85,7 @@ def test_register_person(monkeypatch, person):
         names = [q["name"] for q in quests]
         assert ("Eisen" in names) == (person == "f")
         assert [q["xp"] for q in quests if q["name"] == "Eisen"] == ([5] if person == "f" else [])
-        assert person != "f" or names[-2:] == ["Vitamin B12", "Eisen"]
+        assert person != "f" or names[-3:] == ["Vitamin B12", "Eisen", "Lesen"]
         assert api.get("/api/export").json()["person"] == person
         assert api.post("/api/register", json=body | {"name": "Zwei", "person": "x"}).status_code == 422
 

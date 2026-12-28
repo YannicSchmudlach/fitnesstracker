@@ -64,6 +64,13 @@ INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
       AND lower(trim(q.name)) = 'ausdauertraining');
 PRAGMA user_version = 5;
 """
+# "Lesen" für alle vorhandenen Konten, erst ab heute: sonst bräche die neue Tages-Quest frühere Streaks.
+MIGRATION_6 = """
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Lesen', 'check', 1, '', '[]', date('now'), id, 'day' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND lower(trim(q.name)) = 'lesen');
+PRAGMA user_version = 6;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -84,9 +91,10 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 5:
+        if version < 6:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
-            steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "") + MIGRATION_5
+            steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
+            steps += (MIGRATION_5 if version < 5 else "") + MIGRATION_6
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

@@ -69,6 +69,7 @@ DEFAULT_QUESTS = [
     ENDURANCE,
     *(_check(name, supplement=True) for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
     _check("Meditieren", "week"),
+    _check("Lesen"),
 ]
 
 
