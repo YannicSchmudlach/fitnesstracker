@@ -3,7 +3,9 @@ import json
 import logging
 import os
 import sqlite3
+from collections import Counter
 from contextlib import asynccontextmanager
+from datetime import date as Date, timedelta
 from pathlib import Path
 from typing import Annotated
 
@@ -199,6 +201,9 @@ def get_day(user: User, date: logic.Day, today: logic.Day):
     with db.connect() as con:
         quests, entries, workouts = load(con, user)
         profile = fitness_of(con, user)
+        auto_steps = con.execute("SELECT 1 FROM withings WHERE user_id = ? AND activity = 1", (user,)).fetchone()
+    counted = logic.streak_days(quests, logic.done_quests(quests, entries), workouts)
+    last7 = [(Date.fromisoformat(today) - timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
     values = {e["quest_id"]: e["value"] for e in entries if e["date"] == date}
     week = logic.monday(date)
     ticks = [q["id"] for q, day in logic.week_ticks(quests, entries) if logic.monday(day) == week]
@@ -206,16 +211,32 @@ def get_day(user: User, date: logic.Day, today: logic.Day):
     return {
         **logic.summary(quests, entries, workouts, today),
         "no_fitness": profile is None,
+        "last7": [{"date": d, "counts": d in counted} for d in last7],
+        "counts": date in counted,
+        "workouts": [{"name": w["name"], "sets": logic.set_count(w)} for w in workouts if w["date"] == date],
+        "auto_steps": bool(auto_steps),
         "quests": [
             {**q, "xp": logic.quest_xp(q), "value": values.get(q["id"], 0), "done": logic.is_done(q, values.get(q["id"], 0))}
             for q in active
             if not logic.is_weekly(q)
         ],
         "weekly": [
-            {**q, "xp": logic.quest_xp(q), "done": values.get(q["id"], 0) >= 1, "count": ticks.count(q["id"])}
+            {**q, "xp": logic.quest_xp(q), "value": values.get(q["id"], 0), "done": values.get(q["id"], 0) >= 1,
+             "count": ticks.count(q["id"])}
             for q in active
             if logic.is_weekly(q)
         ],
+    }
+
+
+@app.get("/api/month")
+def get_month(user: User, month: logic.Month, today: logic.Day):
+    with db.connect() as con:
+        quests, entries, workouts = load(con, user)
+    full = logic.full_days(quests, logic.done_quests(quests, entries))
+    return {
+        "workouts": Counter(w["date"] for w in workouts if w["date"].startswith(month)),
+        "full": sorted(d for d in full if d.startswith(month) and d <= today),
     }
 
 
@@ -264,8 +285,8 @@ def update_quest(user: User, quest_id: logic.Id, quest: logic.QuestIn):
             con.execute("UPDATE entries SET quest_id = ? WHERE quest_id = ? AND date >= ?", (new_id, quest_id, start))
             return {"id": new_id}
         con.execute(
-            "UPDATE quests SET name = ?, target = ?, unit = ?, steps = ?, supplement = ? WHERE id = ?",
-            (quest.name, quest.target, quest.unit, json.dumps(quest.steps), quest.supplement, quest_id),
+            "UPDATE quests SET name = ?, target = ?, unit = ?, steps = ?, supplement = ?, art = ? WHERE id = ?",
+            (quest.name, quest.target, quest.unit, json.dumps(quest.steps), quest.supplement, quest.art, quest_id),
         )
         return {"id": quest_id}
 
@@ -568,7 +589,7 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        head = {"app": "iron-arc", "version": 9, "active_plan": me["plan"], "person": me["person"],
+        head = {"app": "iron-arc", "version": 10, "active_plan": me["plan"], "person": me["person"],
                 "fitness": fitness_of(con, user)}
         return head | {"schedule": schedule_of(con, user)} | {
             table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")

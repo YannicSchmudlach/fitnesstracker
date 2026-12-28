@@ -4,6 +4,7 @@ import { bannerArt } from './art.js';
 import { isGentle, loadPlans, P, person } from './catalog.js';
 import { startDay } from './guided.js';
 import { dayButtons, go, newPlan, onPlansPage, planItem, startButtons, TYPES } from './plans.js';
+import { draft, fromTemplate, start } from './training.js';
 import { api, art, h, modal, niceDay, once, shiftDay, toast, today, weekStart } from './ui.js';
 
 const DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
@@ -37,13 +38,71 @@ async function saveWeek(change) {
   toast(message);
 }
 
-/** Heldenkarte: das Training, das jetzt dran ist. Hat als einzige den Hauptknopf der Seite. */
-function hero(all) {
+const occurrences = () => P.week.map((o) => ({ ...o, plan: planOf(o.plan) }));
+
+/** Was heute ansteht. Teilen sich die Heldenkarte und die Trainingskarte auf „Heute“. */
+function situation(all) {
   const now = today();
   const todays = all.filter((o) => o.date === now);
-  const open = todays.filter(isOpen);
-  const next = all.find((o) => o.date > now && isOpen(o));
   const active = planOf(P.active);
+  // Nur sanfte Termine ersetzen keinen Wochenplan für den aktiven Plan.
+  const unplanned = active && !isGentle(active) && P.schedule.every((s) => isGentle(planOf(s.plan)));
+  return {
+    open: todays.filter(isOpen), done: todays.find((o) => o.done), next: all.find((o) => o.date > now && isOpen(o)),
+    planned: P.schedule.length > 0 && !unplanned, active,
+  };
+}
+
+const count = (n) => `${n} ${n === 1 ? 'Übung' : 'Übungen'}`;
+
+/** Trainingskarte auf „Heute“; für vergangene Tage nur, was trainiert wurde. */
+export function todayCard(data, date) {
+  const toTraining = () => { location.hash = 'training'; };
+  if (date < today()) {
+    return h('section', { class: 'card today-card pastline' }, data.workouts.length
+      ? h('ul', {}, data.workouts.map((w) => h('li', {}, `✓ ${w.name} · ${w.sets} ${w.sets === 1 ? 'Satz' : 'Sätze'}`)))
+      : [h('p', {}, 'Kein Training an diesem Tag'), h('button', {
+        class: 'btn ghost', 'data-key': 'addpast',
+        onclick: async () => { if (await start({ ...fromTemplate(), date })) toTraining(); },
+      }, 'Nachtragen')]);
+  }
+  const card = (badge, title, ...rest) => h('section', { class: 'today-card tcard', 'aria-label': 'Training heute' },
+    art(bannerArt(person())),
+    h('div', {}, badge && h('span', { class: 'badge' }, badge), h('h2', {}, soft(title)), rest));
+  const line = (text) => h('p', {}, text);
+  const button = (label, onclick, style = '') => h('button', { class: `btn${style}`, 'data-key': 'start', onclick }, label);
+  if (draft && !draft.id) {
+    const filled = (e) => e?.sets.some((s) => s.reps.trim());
+    const entered = draft.exercises.filter((e, i) => filled(e) || filled(draft.other?.[i])).length;
+    return card('Läuft gerade', draft.name, draft.guided && line(`${entered} von ${count(draft.exercises.length)} eingetragen`),
+      button('Fortsetzen', toTraining));
+  }
+  const { open, done, next, planned, active } = situation(occurrences());
+  const startOrOpen = (plan, key) => (plan.for === 'duo'
+    ? button('Öffnen', toTraining)
+    : button('▶ Starten', async () => { if (await startDay(plan, key)) toTraining(); }));
+  const facts = (plan, key) => {
+    const day = plan.days.find((d) => d.key === key);
+    return line([count(day.exercises.length), day.minutes && `ca. ${day.minutes} Min.`].filter(Boolean).join(' · '));
+  };
+  if (open.length) {
+    const main = pickNow(open, nowTime());
+    return card(['Heute', main.time].filter(Boolean).join(' · '), main.name, facts(main.plan, main.day), startOrOpen(main.plan, main.day),
+      open.length > 1 && line(`+ ${open.length - 1} weiteres heute`));
+  }
+  const upcoming = next && line(`Als Nächstes: ${when(next)} · ${next.name}`);
+  if (data.workouts.length || done) return card('', 'Heute erledigt ✓', line(done?.name ?? data.workouts.at(-1).name), upcoming);
+  if (planned) return card('Heute', 'Ruhetag', upcoming, button('Zum Training', toTraining, ' ghost'));
+  if (active) {
+    const day = active.days.find((d) => d.key === P.state[active.key].next);
+    return card('Als Nächstes', day.name, facts(active, day.key), startOrOpen(active, day.key));
+  }
+  return card('', 'Wähle einen Plan', button('Pläne ansehen', toTraining));
+}
+
+/** Heldenkarte: das Training, das jetzt dran ist. Hat als einzige den Hauptknopf der Seite. */
+function hero(all) {
+  const { open, done, next, planned, active } = situation(all);
 
   const card = (badges, title, info, ...actions) => h('section', { class: 'banner hero-card' },
     h('div', { class: 'scene' }, art(bannerArt(person())),
@@ -53,7 +112,7 @@ function hero(all) {
   const line = (...parts) => h('p', { class: 'mono' }, parts.filter(Boolean).join(' · '));
   const facts = (plan, key) => {
     const day = plan.days.find((d) => d.key === key);
-    return line(plan.name, `${day.exercises.length} ${day.exercises.length === 1 ? 'Übung' : 'Übungen'}`, day.minutes && `ca. ${day.minutes} Min.`);
+    return line(plan.name, count(day.exercises.length), day.minutes && `ca. ${day.minutes} Min.`);
   };
   if (open.length) {
     const main = pickNow(open, nowTime());
@@ -62,10 +121,7 @@ function hero(all) {
       open.length > 1 && h('div', { class: 'row' }, h('span', { class: 'mono' }, 'Auch heute'), open.filter((o) => o !== main).map((o) =>
         h('button', { class: 'pill', 'data-key': `also-${o.plan.key}-${o.day}`, onclick: () => startDay(o.plan, o.day) }, [o.time, o.name].filter(Boolean).join(' ')))));
   }
-  // Nur sanfte Termine ersetzen keinen Wochenplan für den aktiven Plan.
-  const unplanned = active && !isGentle(active) && P.schedule.every((s) => isGentle(planOf(s.plan)));
-  if (P.schedule.length && !unplanned) {
-    const done = todays.some((o) => o.done);
+  if (planned) {
     return card(['Heute'], done ? 'Heute erledigt ✓' : 'Heute ist Ruhetag',
       next && line(`Als Nächstes: ${when(next)}`, next.name),
       next && h('button', { class: 'btn ghost wide', 'data-key': 'start', onclick: () => startDay(next.plan, next.day) },
@@ -262,6 +318,6 @@ function planning() {
 }
 
 export function weekSections() {
-  const all = P.week.map((o) => ({ ...o, plan: planOf(o.plan) }));
+  const all = occurrences();
   return [hero(all), ...week(all), ...planning()];
 }

@@ -117,7 +117,13 @@ def not_future(day: str | None, today: str) -> None:
         raise ValueError("Das Datum liegt in der Zukunft")
 
 
+def _month(value: str) -> str:
+    _day(f"{value}-01")
+    return value
+
+
 Day = Annotated[str, AfterValidator(_day)]
+Month = Annotated[str, AfterValidator(_month)]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
 Amount = Annotated[float, Field(gt=0, le=MAX_VALUE)]
 Id = Annotated[int, Field(ge=1, le=1_000_000_000)]
@@ -178,6 +184,7 @@ class QuestData(Model):
     steps: list[Amount] = Field(default_factory=list, max_length=2)
     period: Literal["day", "week"] = "day"
     supplement: bool = False
+    art: Literal["", "water", "creatine", "read", "meditate", "steps"] = ""  # Bild; "" = passend zum Namen
 
     @model_validator(mode="after")
     def fit_kind(self):
@@ -594,7 +601,7 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9]
+    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None
@@ -723,13 +730,17 @@ def level_info(xp: int) -> dict:
     return {"level": level, "xp": xp, "into": rest, "need": 100 * level}
 
 
-def streak_days(quests: list, done: set, workouts: list) -> set[str]:
-    days = {w["date"] for w in workouts}
+def full_days(quests: list, done: set) -> set[str]:
+    """Tage, an denen alle aktiven Tages-Quests erledigt sind (mindestens eine)."""
     quests = [q for q in quests if not is_weekly(q)]
-    for day in {d for _, d in done}:
-        if all((q["id"], day) in done for q in quests if is_active(q, day)):
-            days.add(day)
-    return days
+    return {
+        day for day in {d for _, d in done}
+        if all((q["id"], day) in done for q in quests if is_active(q, day))
+    }
+
+
+def streak_days(quests: list, done: set, workouts: list) -> set[str]:
+    return {w["date"] for w in workouts} | full_days(quests, done)
 
 
 def streaks(days: set[str], today: str) -> tuple[int, int]:

@@ -26,7 +26,7 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
 - Stil ja, fremde Inhalte nein: kein Logo, Name, Text oder Bild von Life Reset kopieren. Illustrationen sind eigene SVG/CSS.
 
 ## Umfang Version 1
-1. **Heute**: Tagesansicht mit Vor/Zurück (keine Zukunft), Streak, Level, Quest-Karten, Filter Offen/Erledigt.
+1. **Heute**: Tagesansicht mit Vor/Zurück (keine Zukunft), Streak, Level, Quest-Karten (Aufbau seit Version 11).
    - Ja/Nein-Quest (Kreatin, 5 g) und Mengen-Quest (Wasser, Ziel 3 l, Schritte +0,25 l / +0,5 l, auch wieder abziehbar).
    - Eigene Quests anlegen, bearbeiten, löschen. Löschen entfernt sie ab heute, vergangene Tage bleiben erhalten.
 2. **Training**: Workout mit Übungen und Sätzen (Gewicht frei eintippbar, auch 61,25 kg mit Komma; Wiederholungen).
@@ -212,6 +212,21 @@ Annahmen (von Claude, änderbar):
   Training startet für heute; Speichern hakt die Quest für das Datum des Trainings ab. Von Hand geht weiterhin.
 - „Plattfuß-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Backups vor Version 9 bekommen sie beim Import dazu.
 - Konten, deren Schritte-Quest erst später begonnen hätte, bekommen sie ab dem Tag des Updates.
+
+## Umfang Version 11: „Heute“ neu
+Vom Nutzer festgelegt:
+- „Heute“ nach den vom Nutzer freigegebenen Mockups neu umsetzen (Trainingskarte oben, Streak-Karte, Umschalter
+  Heute | Woche, Kalender, neues Quest-Formular).
+
+Annahmen (von Claude, änderbar):
+- Reihenfolge am Handy: Tageskopf, Trainingskarte, Quiz-Karte (nur auf dem heutigen Tag), Streak, Level, Umschalter, Quests. Erledigte Karten bleiben
+  grün an ihrem Platz. Ab 1100 px stehen Tages- und Wochen-Quests nebeneinander, ab 900 px links die Trainingskarte.
+- Tab „Heute“ und Logo springen immer zu heute. Vergangene Tage sind golden markiert und bieten „Nachtragen“.
+- Tipps ändern sofort die Karte und werden der Reihe nach gebucht; XP, Level und Streak kommen kurz danach vom Server.
+- Ab zwei täglichen Supplements eine gemeinsame Karte. Schritte aus Withings zeigen −/+ erst nach „±“.
+- Kalender: Tage mit Training und Tage mit allen Tages-Quests (`GET /api/month`).
+- Quest-Bild wählbar (`art`: Wasser, Supplement, Lesen, Meditieren, Schritte), sonst passend zum Namen, Unbekanntes als
+  Stern. In Export und Import ab Version 10.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

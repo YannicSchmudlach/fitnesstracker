@@ -50,7 +50,7 @@ const PICKS = {
 };
 
 /** Von „Heute“ aus ein fertiges Training zur Quest wählen und sofort starten. */
-export const pickTraining = once(async (quest) => {
+export const pickTraining = once(async (quest, edit) => {
   if (!(await attempt(loadPlans))) return;
   const kind = trainingOf(quest);
   const [title, fits] = PICKS[kind];
@@ -71,6 +71,7 @@ export const pickTraining = once(async (quest) => {
       (kind === 'tractus' || kind === 'feet') && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
       h('ul', { class: 'picklist' }, plan.days.map((d) => day(plan, d))),
     ]),
+    h('button', { class: 'btn ghost wide', onclick: () => { dialog.close(); edit(); } }, 'Quest bearbeiten'),
     h('button', { class: 'btn ghost wide', onclick: () => dialog.close() }, 'Abbrechen'));
 });
 

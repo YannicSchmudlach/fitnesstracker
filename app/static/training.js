@@ -78,7 +78,7 @@ export async function start(next) {
   return true;
 }
 
-const fromTemplate = (t) => ({
+export const fromTemplate = (t) => ({
   date: today(), name: t ? t.name : 'Training',
   exercises: t ? t.exercises.map((e) => newExercise(e.name, e.sets)) : [newExercise()],
 });
