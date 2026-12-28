@@ -1,0 +1,5911 @@
+{
+ "note": "Die Pläne sind allgemeine Vorschläge und keine medizinische Beratung. Bei Vorerkrankungen, Verletzungen, Schwangerschaft oder Unsicherheit vorher ärztlich abklären. Brich ab bei Brustschmerz, Atemnot, Schwindel oder stechendem Schmerz. Extremer Muskelschmerz mit dunklem Urin nach dem Training muss sofort ärztlich abgeklärt werden.",
+ "warmup": "Etwa 5 Minuten locker bewegen (gehen, Rad, auf der Stelle marschieren), dazu Arm- und Hüftkreisen. Vor der ersten schweren Übung 1-2 leichte Sätze mit etwa der Hälfte des Gewichts.",
+ "progression": "Wähle ein Gewicht, mit dem du sauber im angegebenen Bereich bleibst und noch 2-3 Wiederholungen schaffen würdest. Erreichst du in allen Sätzen die obere Zahl, nimm beim nächsten Mal den kleinsten Gewichtsschritt mehr und beginne wieder unten. Mit festen Hanteln oder ohne Gewicht: erst mehr Wiederholungen, dann 3 Sekunden absenken, dann eine schwerere Variante. Zwischen zwei Ganzkörpertagen liegt mindestens ein Tag Pause. Nach 4 Wochen Pause oder länger startet bei fertigen Plänen die Einstiegsphase automatisch neu.",
+ "exercises": {
+  "bankdruecken": {
+   "name": "Bankdrücken",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Trizeps",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Langhantel, Flachbank mit Ablage",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "inklusive Stange (meist 20 kg)",
+   "steps": [
+    "Leg dich auf die Bank, Füße fest am Boden, Schulterblätter nach hinten unten ziehen.",
+    "Greif die Stange etwas breiter als schulterbreit und hebe sie über die Brust.",
+    "Senke sie kontrolliert zur unteren Brust und drücke sie wieder hoch.",
+    "Allein nur mit eingestellten Sicherungsablagen trainieren."
+   ],
+   "mistake": "Ellbogen im rechten Winkel zur Seite abgespreizt statt leicht am Körper.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rücken flach auf der Bank, Kopf links, Knie 90°, Füße flach am Boden. Oberarme und Unterarme senkrecht nach oben, Ellbogen 180°, Stange über der Schulter.",
+    "end": "Stange berührt fast die untere Brust. Ellbogen etwa 80°, Oberarme leicht unter Rumpfhöhe, Unterarme senkrecht.",
+    "props": [
+     "bench",
+     "barbell"
+    ],
+    "moving": "Nur Arme und Stange bewegen sich auf und ab. Rumpf, Kopf und Beine bleiben still."
+   }
+  },
+  "kurzhantel-bankdruecken": {
+   "name": "Kurzhantel-Bankdrücken",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Trizeps",
+    "Schultern"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": "Zwei Kurzhanteln, Flachbank",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Leg dich mit den Hanteln auf die Bank, Füße fest am Boden.",
+    "Drücke beide Hanteln über der Brust nach oben.",
+    "Senke sie langsam neben die Brust, Ellbogen schräg am Körper."
+   ],
+   "mistake": "Die Hanteln zu schnell fallen lassen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rücken flach auf der Bank, Kopf links, Knie 90°, Füße am Boden. Arme senkrecht nach oben, Ellbogen 180°, je eine Hantel pro Hand über der Schulter.",
+    "end": "Hanteln seitlich auf Brusthöhe. Ellbogen etwa 80°, Oberarme waagerecht, Unterarme senkrecht.",
+    "props": [
+     "bench",
+     "two-dumbbells"
+    ],
+    "moving": "Nur Arme und Hanteln bewegen sich auf und ab. Rumpf und Beine bleiben still."
+   }
+  },
+  "schraegbank": {
+   "name": "Schrägbank",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Schultern",
+    "Trizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Schrägbank (etwa 30°), zwei Kurzhanteln",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Stell die Lehne auf etwa 30° und setz dich mit dem Rücken fest an.",
+    "Drücke beide Hanteln senkrecht über die obere Brust.",
+    "Senke sie kontrolliert bis neben die obere Brust."
+   ],
+   "mistake": "Lehne zu steil: dann arbeitet fast nur die Schulter.",
+   "figure": {
+    "view": "side",
+    "posture": "incline",
+    "start": "Rücken an der 30° geneigten Lehne, Kopf oben links, Hüfte etwa 150°, Knie 90°, Füße am Boden. Arme senkrecht nach oben, Ellbogen 180°, Hanteln über der Schulter.",
+    "end": "Hanteln neben der oberen Brust. Ellbogen etwa 80°, Unterarme senkrecht.",
+    "props": [
+     "bench",
+     "two-dumbbells"
+    ],
+    "moving": "Nur Arme und Hanteln bewegen sich senkrecht auf und ab. Rumpf und Beine bleiben still."
+   }
+  },
+  "butterfly": {
+   "name": "Butterfly",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Butterfly-Maschine",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige der Maschine",
+   "steps": [
+    "Stell den Sitz so ein, dass die Griffe auf Brusthöhe sind.",
+    "Führe die Arme mit leicht gebeugten Ellbogen vor der Brust zusammen.",
+    "Öffne langsam, bis du eine leichte Dehnung in der Brust spürst."
+   ],
+   "mistake": "Zu weit nach hinten öffnen und die Schultern nach vorn ziehen.",
+   "figure": {
+    "view": "front",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Rücken am Polster, Knie 90°. Arme seitlich auf Brusthöhe weit geöffnet, Ellbogen etwa 160°, Hände an den Griffen.",
+    "end": "Hände treffen sich mittig vor der Brust, Arme weiter auf Brusthöhe, Ellbogen etwa 160°.",
+    "props": [
+     "machine"
+    ],
+    "moving": "Beide Arme schwenken waagerecht um die Schulter nach innen und zurück. Ellbogenwinkel, Rumpf und Beine bleiben gleich."
+   }
+  },
+  "schulterdruecken": {
+   "name": "Schulterdrücken",
+   "group": "push",
+   "muscles": [
+    "Schultern",
+    "Trizeps"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Zwei Kurzhanteln, Bank mit Lehne oder stabiler Stuhl",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Setz dich aufrecht hin, Bauch anspannen, Hanteln auf Schulterhöhe.",
+    "Drücke beide Hanteln nach oben, bis die Arme fast gestreckt sind.",
+    "Senke sie langsam zurück auf Schulterhöhe."
+   ],
+   "mistake": "Ins Hohlkreuz ausweichen.",
+   "figure": {
+    "view": "front",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Knie und Hüfte 90°, Füße hüftbreit. Oberarme schräg nach unten außen (etwa 60° vom Rumpf), Ellbogen etwa 70°, Hanteln neben den Schultern, Unterarme senkrecht.",
+    "end": "Arme fast senkrecht über dem Kopf, Ellbogen etwa 175°, Hanteln über den Schultern.",
+    "props": [
+     "chair",
+     "two-dumbbells"
+    ],
+    "moving": "Beide Arme drücken gleichzeitig nach oben. Rumpf, Kopf und Beine bleiben still."
+   }
+  },
+  "schulterdruecken-eine-hantel": {
+   "name": "Schulterdrücken mit einer Hantel",
+   "group": "push",
+   "muscles": [
+    "Schultern",
+    "Trizeps"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, stabiler Stuhl",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Setz dich aufrecht hin und halte eine Hantel mit beiden Händen vor der oberen Brust.",
+    "Drücke sie nach oben über den Kopf.",
+    "Senke sie langsam zurück vor die Brust."
+   ],
+   "mistake": "Ins Hohlkreuz ausweichen, wenn die Kraft nachlässt.",
+   "figure": {
+    "view": "side",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Knie und Hüfte 90°. Beide Hände umfassen eine Hantel dicht vor der oberen Brust, Ellbogen etwa 40° und nach unten gerichtet.",
+    "end": "Hantel über dem Kopf, beide Arme fast senkrecht, Ellbogen etwa 170°.",
+    "props": [
+     "chair",
+     "dumbbell"
+    ],
+    "moving": "Beide Arme bewegen die eine Hantel gemeinsam auf und ab. Rumpf und Beine bleiben still."
+   }
+  },
+  "seitheben": {
+   "name": "Seitheben",
+   "group": "push",
+   "muscles": [
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Zwei leichte Kurzhanteln",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Steh hüftbreit, Hanteln seitlich am Körper, Ellbogen leicht gebeugt.",
+    "Hebe die Arme seitlich bis höchstens Schulterhöhe.",
+    "Senke sie langsam wieder ab."
+   ],
+   "mistake": "Zu schwer: Schwung aus dem Rücken und hochgezogene Schultern.",
+   "figure": {
+    "view": "front",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Füße hüftbreit, Knie fast gestreckt. Arme hängen seitlich, Ellbogen etwa 165°, Hanteln neben den Oberschenkeln.",
+    "end": "Arme seitlich waagerecht auf Schulterhöhe, Ellbogen etwa 165°.",
+    "props": [
+     "two-dumbbells"
+    ],
+    "moving": "Beide Arme schwenken um die Schulter nach außen oben. Rumpf und Beine bleiben still."
+   }
+  },
+  "trizepsdruecken": {
+   "name": "Trizepsdrücken",
+   "group": "push",
+   "muscles": [
+    "Trizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Kabelzug mit Stange oder Seil",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Kabelzug",
+   "steps": [
+    "Stell dich vor den hohen Kabelzug, Oberarme eng am Körper.",
+    "Drücke den Griff nach unten, bis die Arme gestreckt sind.",
+    "Lass ihn langsam bis auf Brusthöhe zurück."
+   ],
+   "mistake": "Die Ellbogen wandern nach vorn und der Oberkörper drückt mit.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Stand mit Blick zum Kabelzug, Oberkörper leicht vorgeneigt, Knie leicht gebeugt. Oberarme senkrecht am Rumpf, Ellbogen etwa 70°, Hände am Griff auf Brusthöhe.",
+    "end": "Oberarme unverändert, Ellbogen 180°, Griff vor den Oberschenkeln.",
+    "props": [
+     "cable"
+    ],
+    "moving": "Nur die Unterarme schwenken um den Ellbogen. Oberarme, Rumpf und Beine bleiben still."
+   }
+  },
+  "trizepsdruecken-ueber-kopf": {
+   "name": "Trizepsdrücken über Kopf",
+   "group": "push",
+   "muscles": [
+    "Trizeps"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, stabiler Stuhl",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Setz dich aufrecht hin und halte eine Hantel mit beiden Händen über dem Kopf.",
+    "Beuge nur die Ellbogen und senke die Hantel hinter den Kopf.",
+    "Strecke die Arme wieder nach oben."
+   ],
+   "mistake": "Die Ellbogen fallen weit nach außen.",
+   "figure": {
+    "view": "side",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Knie und Hüfte 90°. Oberarme senkrecht neben dem Kopf, Ellbogen 180°, beide Hände halten eine Hantel über dem Kopf.",
+    "end": "Oberarme unverändert senkrecht, Ellbogen etwa 70°, Hantel hinter dem Kopf.",
+    "props": [
+     "chair",
+     "dumbbell"
+    ],
+    "moving": "Nur die Unterarme schwenken um den Ellbogen. Oberarme, Rumpf und Beine bleiben still."
+   }
+  },
+  "liegestuetze": {
+   "name": "Liegestütze",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Trizeps",
+    "Schultern",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Hände etwas breiter als schulterbreit, Körper bildet eine gerade Linie.",
+    "Senke die Brust bis kurz über den Boden.",
+    "Drücke dich hoch, ohne in der Hüfte durchzuhängen.",
+    "Zu schwer? Hände auf eine stabile Erhöhung stellen."
+   ],
+   "mistake": "Die Hüfte hängt durch.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Liegestützposition: Arme senkrecht unter den Schultern, Ellbogen 180°, Hände am Boden. Kopf, Hüfte und Fersen in einer Linie, Knie 180°, Zehen am Boden.",
+    "end": "Brust knapp über dem Boden, Ellbogen etwa 80° und nach hinten gerichtet, Körper weiter in einer Linie.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Der gerade Körper dreht sich als Ganzes um die Zehen, die Arme beugen und strecken. Hände und Zehen bleiben am Platz."
+   }
+  },
+  "erhoehte-liegestuetze": {
+   "name": "Erhöhte Liegestütze",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Trizeps",
+    "Schultern",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stabile Erhöhung: Sofa, Bank oder Stuhl an der Wand",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stütze die Hände schulterbreit auf eine Erhöhung, die nicht wegrutscht.",
+    "Geh mit den Füßen zurück, bis der Körper eine gerade Linie bildet.",
+    "Senke die Brust zur Kante und drücke dich wieder hoch.",
+    "Je höher die Hände, desto leichter; am leichtesten ist es an der Wand."
+   ],
+   "mistake": "Die Hüfte hängt durch oder schiebt sich nach oben.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Hände auf einer etwa 45 cm hohen Kante, Arme gestreckt (Ellbogen 180°) und etwa senkrecht zum Körper. Körper gerade und schräg (etwa 30° zum Boden), Zehen am Boden.",
+    "end": "Brust knapp vor der Kante, Ellbogen etwa 80°, Körper weiter in einer Linie.",
+    "props": [
+     "bench"
+    ],
+    "moving": "Der gerade Körper dreht sich um die Zehen, die Arme beugen und strecken. Hände und Zehen bleiben am Platz."
+   }
+  },
+  "bodendruecken": {
+   "name": "Bodendrücken",
+   "group": "push",
+   "muscles": [
+    "Brust",
+    "Trizeps",
+    "Schultern"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Zwei Kurzhanteln, Matte",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Leg dich auf den Rücken, Füße aufgestellt, Hanteln über der Brust.",
+    "Senke sie in etwa 3 Sekunden, bis die Oberarme den Boden berühren.",
+    "Kurz halten, dann hochdrücken."
+   ],
+   "mistake": "Die Ellbogen auf den Boden fallen lassen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage am Boden, Kopf links, Knie etwa 90°, Füße flach am Boden. Arme senkrecht nach oben, Ellbogen 180°, je eine Hantel pro Hand über der Schulter.",
+    "end": "Oberarme liegen am Boden, Ellbogen etwa 90°, Unterarme senkrecht, Hanteln über den Ellbogen.",
+    "props": [
+     "mat",
+     "two-dumbbells"
+    ],
+    "moving": "Nur Arme und Hanteln bewegen sich auf und ab. Rumpf und Beine bleiben still."
+   }
+  },
+  "enges-bodendruecken": {
+   "name": "Enges Bodendrücken mit einer Hantel",
+   "group": "push",
+   "muscles": [
+    "Trizeps",
+    "Brust"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, Matte",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Leg dich auf den Rücken, Füße aufgestellt, eine Hantel mit beiden Händen sicher umfassen.",
+    "Halte sie mit gestreckten Armen über der Brust.",
+    "Senke sie langsam zur Brust, Ellbogen eng am Körper, und drücke sie wieder hoch."
+   ],
+   "mistake": "Die Ellbogen gehen weit nach außen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage am Boden, Kopf links, Knie etwa 90°, Füße flach. Beide Arme senkrecht nach oben, Ellbogen 180°, beide Hände umfassen eine Hantel über der Brust.",
+    "end": "Hantel knapp über der Brust, Ellbogen etwa 60°, Oberarme dicht am Rumpf und am Boden.",
+    "props": [
+     "mat",
+     "dumbbell"
+    ],
+    "moving": "Nur beide Arme mit der einen Hantel bewegen sich auf und ab. Rumpf und Beine bleiben still."
+   }
+  },
+  "rudern": {
+   "name": "Rudern",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Bizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Rudermaschine am Kabelzug, enger Griff",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Kabelzug",
+   "steps": [
+    "Setz dich aufrecht hin, Füße an die Stützen, Knie leicht gebeugt.",
+    "Zieh den engen Griff zum Bauchnabel und die Schulterblätter zusammen.",
+    "Lass den Griff langsam nach vorn, ohne den Rücken rund zu machen."
+   ],
+   "mistake": "Mit dem Oberkörper Schwung holen.",
+   "figure": {
+    "view": "side",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Oberkörper senkrecht, Hüfte etwa 90°, Knie etwa 150°, Füße an der Stütze. Arme waagerecht nach vorn gestreckt, Ellbogen 180°, Hände eng am Griff.",
+    "end": "Griff am Bauchnabel, Ellbogen etwa 75° dicht am Körper und hinter dem Rumpf. Oberkörper weiter senkrecht.",
+    "props": [
+     "cable"
+    ],
+    "moving": "Arme und Griff bewegen sich waagerecht. Rumpf und Beine bleiben still."
+   }
+  },
+  "breites-rudern": {
+   "name": "Breites Rudern",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Schultern",
+    "Bizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Rudermaschine oder Kabelzug, breiter Griff",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Gerät",
+   "steps": [
+    "Setz dich aufrecht hin und greif breiter als schulterbreit.",
+    "Zieh den Griff zur oberen Bauchhälfte, Ellbogen zeigen nach außen.",
+    "Zieh die Schulterblätter zusammen und lass langsam nach."
+   ],
+   "mistake": "Die Schultern Richtung Ohren ziehen.",
+   "figure": {
+    "view": "front",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Knie leicht gebeugt, Blick zur Betrachterin oder zum Betrachter. Arme nach vorn gestreckt (in der Frontansicht verkürzt), Hände auf Brusthöhe weiter als schulterbreit an einer breiten Stange.",
+    "end": "Stange kurz vor dem unteren Brustkorb. Oberarme etwa 60° seitlich abgespreizt, Ellbogen etwa 90° und hinter dem Rumpf, Hände breit.",
+    "props": [
+     "cable"
+    ],
+    "moving": "Arme und breite Stange bewegen sich zum Körper, die Ellbogen wandern nach außen hinten. Rumpf und Beine bleiben still."
+   }
+  },
+  "latzug": {
+   "name": "Latzug",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Bizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Latzugmaschine",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Gerät",
+   "steps": [
+    "Klemm die Oberschenkel unter das Polster und greif etwas breiter als schulterbreit.",
+    "Zieh die Stange vor dem Gesicht zur oberen Brust.",
+    "Lass sie langsam nach oben, bis die Arme gestreckt sind."
+   ],
+   "mistake": "Die Stange in den Nacken ziehen oder stark nach hinten lehnen.",
+   "figure": {
+    "view": "front",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Knie 90° unter dem Polster. Arme schräg nach oben gestreckt (etwa 30° von der Senkrechten nach außen), Ellbogen 180°, Hände an der breiten Stange über dem Kopf.",
+    "end": "Stange auf Höhe der oberen Brust, Oberarme schräg nach unten neben dem Rumpf, Ellbogen etwa 60°.",
+    "props": [
+     "machine",
+     "cable"
+    ],
+    "moving": "Arme und Stange bewegen sich senkrecht nach unten und oben. Rumpf und Beine bleiben still."
+   }
+  },
+  "klimmzuege": {
+   "name": "Klimmzüge",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Bizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Klimmzugstange",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Greif die Stange etwas breiter als schulterbreit und häng dich mit gestreckten Armen aus.",
+    "Zieh die Schulterblätter nach unten und dann das Kinn über die Stange.",
+    "Lass dich langsam ab. Nur machen, solange es ohne Schwung klappt."
+   ],
+   "mistake": "Mit Schwung ziehen und sich unten fallen lassen.",
+   "figure": {
+    "view": "front",
+    "posture": "hanging",
+    "start": "Hang an der Stange, Arme fast senkrecht und leicht nach außen, Ellbogen 180°. Körper gerade, Beine gestreckt, Füße frei über dem Boden.",
+    "end": "Kinn über der Stange, Ellbogen etwa 50° und nach unten neben den Rumpf gezogen. Beine unverändert gestreckt.",
+    "props": [
+     "pullup-bar"
+    ],
+    "moving": "Der ganze Körper bewegt sich senkrecht nach oben. Hände bleiben fest an der Stange, Rumpf und Beine bleiben gerade."
+   }
+  },
+  "bizepscurls": {
+   "name": "Bizepscurls",
+   "group": "pull",
+   "muscles": [
+    "Bizeps"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Zwei Kurzhanteln",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Steh aufrecht, Oberarme am Körper, Handflächen nach vorn.",
+    "Beuge die Ellbogen und hebe die Hanteln Richtung Schulter.",
+    "Senke sie langsam, bis die Arme gestreckt sind."
+   ],
+   "mistake": "Schwung aus der Hüfte.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Knie leicht gebeugt. Oberarme senkrecht am Rumpf, Ellbogen etwa 175°, Hanteln vor den Oberschenkeln.",
+    "end": "Oberarme unverändert, Ellbogen etwa 45°, Hanteln vor den Schultern.",
+    "props": [
+     "two-dumbbells"
+    ],
+    "moving": "Nur die Unterarme schwenken um den Ellbogen, beide gleichzeitig. Oberarme, Rumpf und Beine bleiben still."
+   }
+  },
+  "bizepscurl-beidhaendig": {
+   "name": "Bizepscurl mit einer Hantel",
+   "group": "pull",
+   "muscles": [
+    "Bizeps"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Steh aufrecht und umfasse eine Hantel mit beiden Händen vor dem Becken.",
+    "Beuge die Ellbogen und hebe die Hantel zur Brust, Oberarme bleiben am Körper.",
+    "Senke sie langsam wieder ab."
+   ],
+   "mistake": "Den Oberkörper zurücklehnen.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Knie leicht gebeugt. Oberarme senkrecht am Rumpf, Ellbogen etwa 170°, beide Hände halten eine Hantel mittig vor dem Becken.",
+    "end": "Oberarme unverändert, Ellbogen etwa 50°, Hantel vor der oberen Brust.",
+    "props": [
+     "dumbbell"
+    ],
+    "moving": "Nur die Unterarme schwenken um den Ellbogen, beide gemeinsam mit der einen Hantel. Rumpf und Beine bleiben still."
+   }
+  },
+  "einarmiges-rudern": {
+   "name": "Einarmiges Rudern",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Bizeps"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, Stuhl oder Bank zum Abstützen",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Stütze eine Hand auf einen stabilen Stuhl und beuge dich mit geradem Rücken vor.",
+    "Zieh die Hantel mit der anderen Hand Richtung Hüfte.",
+    "Senke sie langsam, bis der Arm gestreckt ist. Danach die Seite wechseln."
+   ],
+   "mistake": "Den Oberkörper beim Ziehen aufdrehen.",
+   "figure": {
+    "view": "side",
+    "posture": "bent-over",
+    "start": "Stand, Oberkörper etwa 20° über der Waagerechten, Rücken gerade, Knie etwa 155°. Der hintere Arm stützt gestreckt auf der Sitzfläche des Stuhls. Der vordere Arm hängt senkrecht, Ellbogen 180°, mit Hantel.",
+    "end": "Hantel neben der Hüfte, Ellbogen etwa 80° und oberhalb des Rückens. Alles andere unverändert.",
+    "props": [
+     "chair",
+     "dumbbell"
+    ],
+    "moving": "Nur der Arm mit der Hantel bewegt sich. Stützarm, Rumpf und Beine bleiben still."
+   }
+  },
+  "vorgebeugtes-rudern": {
+   "name": "Vorgebeugtes Rudern",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Bizeps",
+    "Schultern"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Zwei Kurzhanteln",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Beuge die Knie leicht und neige den Oberkörper mit geradem Rücken nach vorn.",
+    "Zieh beide Hanteln zu den unteren Rippen und halte oben eine Sekunde.",
+    "Senke sie in etwa 3 Sekunden."
+   ],
+   "mistake": "Runder Rücken oder Aufrichten beim Ziehen.",
+   "figure": {
+    "view": "side",
+    "posture": "bent-over",
+    "start": "Stand, Knie etwa 150°, Oberkörper etwa 30° über der Waagerechten, Rücken gerade, Kopf in Verlängerung. Arme hängen senkrecht, Ellbogen 180°, je eine Hantel pro Hand.",
+    "end": "Hanteln an den unteren Rippen, Ellbogen etwa 80° und über dem Rücken.",
+    "props": [
+     "two-dumbbells"
+    ],
+    "moving": "Beide Arme ziehen gleichzeitig. Rumpf und Beine bleiben still."
+   }
+  },
+  "ueberzuege": {
+   "name": "Überzüge am Boden",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Brust"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, Matte",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Leg dich auf den Rücken, Füße aufgestellt, eine Hantel mit beiden Händen über der Brust.",
+    "Führe sie mit fast gestreckten Armen langsam hinter den Kopf.",
+    "Zieh sie über den gleichen Bogen zurück, unterer Rücken bleibt am Boden."
+   ],
+   "mistake": "Ins Hohlkreuz gehen, um weiter nach hinten zu kommen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage am Boden, Kopf links, Knie etwa 90°, Füße flach. Beide Arme senkrecht nach oben, Ellbogen etwa 165°, eine Hantel über der Brust.",
+    "end": "Arme hinter dem Kopf knapp über dem Boden, fast waagerecht nach links, Ellbogen etwa 165°.",
+    "props": [
+     "mat",
+     "dumbbell"
+    ],
+    "moving": "Beide Arme schwenken als Einheit um die Schulter. Rumpf und Beine bleiben still."
+   }
+  },
+  "w-heben": {
+   "name": "W-Heben in Bauchlage",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Schultern"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Bauch, Arme seitlich gebeugt wie ein W, Blick zum Boden.",
+    "Hebe Brust und Arme wenige Zentimeter an und zieh die Schulterblätter zusammen.",
+    "Halte zwei Sekunden und senke langsam ab."
+   ],
+   "mistake": "Den Kopf in den Nacken nehmen.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Bauchlage, Beine gestreckt am Boden, Stirn knapp über der Matte. Oberarme seitlich, Ellbogen etwa 80°, Hände neben dem Kopf am Boden.",
+    "end": "Brustkorb etwa 15° angehoben, Hände und Ellbogen auf Höhe des Rückens in der Luft, Blick weiter zum Boden.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Oberkörper und Arme heben sich gemeinsam wenig an. Becken und Beine bleiben am Boden."
+   }
+  },
+  "face-pulls": {
+   "name": "Face Pulls",
+   "group": "pull",
+   "muscles": [
+    "Schultern",
+    "Rücken"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": "Kabelzug mit Seil",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Kabelzug",
+   "steps": [
+    "Stell den Kabelzug auf Gesichtshöhe und greif beide Seilenden.",
+    "Zieh das Seil zur Stirn, Ellbogen hoch und nach außen.",
+    "Führe es langsam zurück."
+   ],
+   "mistake": "Zu schwer: der Oberkörper lehnt sich nach hinten.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand mit Blick zum Kabelzug, Knie leicht gebeugt. Arme waagerecht nach vorn gestreckt auf Gesichtshöhe, Ellbogen 180°, Hände am Seil.",
+    "end": "Hände neben den Schläfen, Ellbogen etwa 80° auf Schulterhöhe und hinter dem Rumpf.",
+    "props": [
+     "cable"
+    ],
+    "moving": "Nur die Arme ziehen das Seil waagerecht zum Gesicht. Rumpf und Beine bleiben still."
+   }
+  },
+  "squats": {
+   "name": "Squats",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Langhantel, Kniebeugenständer mit Ablagen",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "inklusive Stange (meist 20 kg)",
+   "steps": [
+    "Leg die Stange auf den oberen Rücken, Füße etwa schulterbreit.",
+    "Geh kontrolliert in die Hocke, Knie zeigen in Richtung der Zehen.",
+    "Geh so tief, wie der Rücken gerade bleibt, und drücke dich hoch.",
+    "Sicherungsablagen knapp unter der tiefsten Position einstellen."
+   ],
+   "mistake": "Die Knie fallen nach innen oder die Fersen heben ab.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Knie und Hüfte fast 180°, Füße flach. Stange auf dem oberen Rücken, Hände an der Stange, Ellbogen etwa 50° nach unten.",
+    "end": "Hocke: Knie etwa 85°, Hüfte etwa 70°, Oberschenkel waagerecht, Oberkörper etwa 35° vorgeneigt, Stange über der Fußmitte.",
+    "props": [
+     "barbell"
+    ],
+    "moving": "Knie und Hüfte beugen gemeinsam, die Stange bewegt sich senkrecht. Füße und Armhaltung bleiben gleich."
+   }
+  },
+  "beinpresse": {
+   "name": "Beinpresse",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Beinpresse",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Gerät, je nach Modell ohne Schlitten",
+   "steps": [
+    "Setz dich mit dem ganzen Rücken ans Polster, Füße schulterbreit auf die Platte.",
+    "Beuge die Knie, bis sie etwa im rechten Winkel stehen.",
+    "Drücke die Platte weg, ohne die Knie ganz durchzustrecken."
+   ],
+   "mistake": "Das Becken rollt unten vom Polster ab.",
+   "figure": {
+    "view": "side",
+    "posture": "seated",
+    "start": "Sitzend, Rücken an der etwa 45° nach hinten geneigten Lehne. Beine nach vorn oben zur Platte, Knie etwa 165°, Füße flach auf der Platte, Hände an den Griffen neben der Hüfte.",
+    "end": "Knie etwa 90° und nah an der Brust, Hüfte etwa 70°, Platte näher am Körper.",
+    "props": [
+     "machine"
+    ],
+    "moving": "Beine und Platte bewegen sich auf einer schrägen Linie. Rücken, Kopf und Arme bleiben still."
+   }
+  },
+  "beinbeuger": {
+   "name": "Beinbeuger",
+   "group": "legs",
+   "muscles": [
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Beinbeuger-Maschine (sitzend)",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Gerät",
+   "steps": [
+    "Stell die Maschine so ein, dass das Kniegelenk auf Höhe der Drehachse liegt.",
+    "Zieh das Polster mit den Fersen nach unten hinten.",
+    "Lass langsam nach, bis die Beine fast gestreckt sind."
+   ],
+   "mistake": "Das Gewicht zurückschnellen lassen.",
+   "figure": {
+    "view": "side",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Rücken am Polster, Hüfte etwa 95°, Oberschenkel waagerecht. Unterschenkel nach vorn gestreckt, Knie etwa 165°, Polster hinter den Knöcheln.",
+    "end": "Knie etwa 80°, Unterschenkel unter dem Sitz, Oberschenkel unverändert.",
+    "props": [
+     "machine"
+    ],
+    "moving": "Nur die Unterschenkel schwenken um das Knie nach unten hinten. Rumpf, Arme und Oberschenkel bleiben still."
+   }
+  },
+  "beinstrecker": {
+   "name": "Beinstrecker",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps"
+   ],
+   "places": [
+    "gym",
+    "office"
+   ],
+   "equipment": "Beinstrecker-Maschine",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Anzeige am Gerät",
+   "steps": [
+    "Stell die Maschine so ein, dass das Kniegelenk auf Höhe der Drehachse liegt.",
+    "Strecke die Beine kontrolliert nach oben.",
+    "Senke das Gewicht in 2 bis 3 Sekunden ab."
+   ],
+   "mistake": "Mit Schwung nach oben reißen.",
+   "figure": {
+    "view": "side",
+    "posture": "seated",
+    "start": "Aufrecht sitzend, Rücken am Polster, Oberschenkel waagerecht, Knie etwa 85°, Polster vorn an den Knöcheln, Hände an den Griffen.",
+    "end": "Knie etwa 170°, Unterschenkel fast waagerecht nach vorn, Oberschenkel unverändert.",
+    "props": [
+     "machine"
+    ],
+    "moving": "Nur die Unterschenkel schwenken um das Knie nach vorn oben. Rumpf, Arme und Oberschenkel bleiben still."
+   }
+  },
+  "goblet-squat": {
+   "name": "Goblet Squat",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Halte eine Hantel senkrecht mit beiden Händen vor der Brust.",
+    "Geh in die Hocke, Oberkörper aufrecht, Fersen am Boden.",
+    "Drücke dich über den ganzen Fuß wieder hoch."
+   ],
+   "mistake": "Die Fersen heben ab oder die Knie fallen nach innen.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Füße schulterbreit, Knie und Hüfte fast 180°. Beide Hände halten eine Hantel dicht vor der Brust, Ellbogen etwa 45° nach unten.",
+    "end": "Hocke: Knie etwa 80°, Hüfte etwa 75°, Oberkörper etwa 20° vorgeneigt, Hantel weiter dicht vor der Brust.",
+    "props": [
+     "dumbbell"
+    ],
+    "moving": "Knie und Hüfte beugen gemeinsam. Füße, Arme und Hantel bleiben relativ zum Oberkörper gleich."
+   }
+  },
+  "rumaenisches-kreuzheben-kurzhanteln": {
+   "name": "Rumänisches Kreuzheben (Kurzhanteln)",
+   "group": "legs",
+   "muscles": [
+    "Beinbeuger",
+    "Po",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Zwei Kurzhanteln",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel",
+   "steps": [
+    "Steh hüftbreit, Hanteln vor den Oberschenkeln, Knie leicht gebeugt.",
+    "Schieb die Hüfte nach hinten und führe die Hanteln nah an den Beinen nach unten.",
+    "Stopp, wenn die Beinrückseite spannt, und richte dich über die Hüfte auf."
+   ],
+   "mistake": "Runder Rücken oder eine Kniebeuge daraus machen.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Knie etwa 165°, Hüfte 180°. Arme hängen senkrecht, Ellbogen 180°, Hanteln vor den Oberschenkeln.",
+    "end": "Oberkörper gerade und etwa 30° über der Waagerechten, Hüfte etwa 80° und weit hinten, Knie etwa 155°. Arme senkrecht, Hanteln knapp unter den Knien dicht am Bein.",
+    "props": [
+     "two-dumbbells"
+    ],
+    "moving": "Der Oberkörper kippt um die Hüfte, die Hüfte wandert nach hinten. Knie, Rücken und Arme behalten ihre Form, Füße bleiben stehen."
+   }
+  },
+  "einbeiniges-kreuzheben": {
+   "name": "Einbeiniges Kreuzheben",
+   "group": "legs",
+   "muscles": [
+    "Beinbeuger",
+    "Po",
+    "Rücken"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, Wand zum Abstützen",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Steh neben einer Wand, eine Hand zum Ausbalancieren an die Wand, Hantel in die andere.",
+    "Neige den Oberkörper nach vorn und strecke das freie Bein nach hinten.",
+    "Richte dich langsam auf. Danach die Seite wechseln."
+   ],
+   "mistake": "Das Becken dreht sich zur Seite auf.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Stand auf einem Bein, Standknie etwa 165°, freies Bein direkt daneben. Ein Arm hängt senkrecht mit der Hantel, die andere Hand berührt auf Hüfthöhe die Wand hinter der Figur (in der Bildtiefe).",
+    "end": "Oberkörper und freies Bein bilden eine fast waagerechte Linie, Standknie etwa 155°, Hantel hängt senkrecht auf Höhe der Schienbeinmitte.",
+    "props": [
+     "dumbbell",
+     "wall"
+    ],
+    "moving": "Oberkörper und freies Bein kippen gemeinsam um die Hüfte des Standbeins. Standfuß bleibt fest."
+   }
+  },
+  "ausfallschritte": {
+   "name": "Ausfallschritte rückwärts",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Ohne Gewicht oder zwei Kurzhanteln",
+   "load": "optional",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "pro Hantel, leer lassen ohne Gewicht",
+   "steps": [
+    "Steh aufrecht und mach einen großen Schritt nach hinten.",
+    "Senke das hintere Knie bis kurz über den Boden.",
+    "Drücke dich über das vordere Bein zurück in den Stand. Erst eine Seite, dann die andere."
+   ],
+   "mistake": "Der Schritt ist zu kurz und das vordere Knie knickt nach innen.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Füße nebeneinander, Knie 180°, Arme hängen seitlich.",
+    "end": "Ein Bein weit hinten: beide Knie etwa 90°, hinteres Knie knapp über dem Boden, vorderer Fuß flach, hinterer auf den Zehen. Oberkörper aufrecht.",
+    "props": [
+     "two-dumbbells"
+    ],
+    "moving": "Ein Bein schreitet nach hinten, der Körper senkt sich senkrecht. Vorderer Fuß bleibt stehen, Oberkörper bleibt aufrecht."
+   }
+  },
+  "bulgarische-split-squats": {
+   "name": "Bulgarische Split Squats",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Sofa oder Stuhl an der Wand, optional zwei Kurzhanteln",
+   "load": "optional",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "pro Hantel, leer lassen ohne Gewicht",
+   "steps": [
+    "Leg den Spann des hinteren Fußes auf eine stabile Sitzfläche.",
+    "Senke dich in etwa 3 Sekunden, bis der vordere Oberschenkel fast waagerecht ist.",
+    "Drücke dich über den vorderen Fuß hoch. Danach die Seite wechseln."
+   ],
+   "mistake": "Der vordere Fuß steht zu nah am Stuhl.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Vorderes Bein fast gestreckt (Knie etwa 165°), Fuß flach. Hinterer Fuß mit dem Spann auf der Sitzfläche hinter dem Körper, hinteres Knie etwa 110°. Arme hängen senkrecht mit je einer Hantel.",
+    "end": "Vorderes Knie etwa 85°, Oberschenkel fast waagerecht, hinteres Knie knapp über dem Boden (etwa 75°), Oberkörper leicht vorgeneigt.",
+    "props": [
+     "chair",
+     "two-dumbbells"
+    ],
+    "moving": "Der Körper senkt und hebt sich senkrecht. Vorderer Fuß, Auflage des hinteren Fußes und Arme bleiben gleich."
+   }
+  },
+  "glute-bridge": {
+   "name": "Glute Bridge",
+   "group": "legs",
+   "muscles": [
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Füße hüftbreit aufgestellt.",
+    "Hebe das Becken, bis Knie, Hüfte und Schultern eine Linie bilden.",
+    "Halte oben zwei Sekunden und senke langsam ab."
+   ],
+   "mistake": "Oben ins Hohlkreuz drücken.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage, Kopf links, Knie etwa 80°, Füße flach am Boden, Arme gestreckt neben dem Körper am Boden, Becken am Boden.",
+    "end": "Becken angehoben, Hüfte 180°, Linie von Schulter über Hüfte zum Knie, Knie etwa 90°.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Das Becken hebt und senkt sich. Schultern, Kopf, Arme und Füße bleiben am Boden."
+   }
+  },
+  "einbeinige-glute-bridge": {
+   "name": "Einbeinige Glute Bridge",
+   "group": "legs",
+   "muscles": [
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, ein Fuß aufgestellt, das andere Bein gestreckt anheben.",
+    "Hebe das Becken über das aufgestellte Bein.",
+    "Halte kurz und senke langsam ab. Danach die Seite wechseln."
+   ],
+   "mistake": "Das Becken kippt zur Seite.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage, Kopf links, ein Knie etwa 80° mit flachem Fuß, das andere Bein gestreckt parallel zum aufgestellten Oberschenkel. Arme neben dem Körper, Becken am Boden.",
+    "end": "Becken angehoben, Schulter, Hüfte und gestrecktes Bein in einer Linie, aufgestelltes Knie etwa 90°.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Becken und gestrecktes Bein heben sich gemeinsam. Schultern, Arme und aufgestellter Fuß bleiben am Boden."
+   }
+  },
+  "hueftheben": {
+   "name": "Hüftheben",
+   "group": "legs",
+   "muscles": [
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Eine Kurzhantel, Bank oder Sofa",
+   "load": "kg",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "Gewicht der einen Hantel",
+   "steps": [
+    "Lehne den oberen Rücken an die Kante von Bank oder Sofa, Hantel auf die Hüfte legen und festhalten.",
+    "Drücke die Hüfte nach oben, bis der Oberkörper waagerecht ist.",
+    "Halte oben eine Sekunde und senke langsam ab.",
+    "Sofa oder Bank muss rutschfest stehen."
+   ],
+   "mistake": "Oben ins Hohlkreuz gehen statt den Po anzuspannen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Schulterblätter an der Kante der Bank, Becken knapp über dem Boden, Hüfte etwa 100°, Knie etwa 80°, Füße flach. Hantel liegt auf dem Becken, beide Hände halten sie.",
+    "end": "Oberkörper und Oberschenkel in einer waagerechten Linie, Hüfte 180°, Knie 90°, Unterschenkel senkrecht.",
+    "props": [
+     "bench",
+     "dumbbell"
+    ],
+    "moving": "Das Becken mit der Hantel hebt sich, der Oberkörper dreht um die Bankkante. Füße bleiben stehen."
+   }
+  },
+  "beinbeuger-handtuch": {
+   "name": "Beinbeuger mit Handtuch",
+   "group": "legs",
+   "muscles": [
+    "Beinbeuger",
+    "Po"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Handtuch auf glattem Boden",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Fersen auf ein Handtuch, Becken anheben.",
+    "Schieb die Fersen langsam nach vorn, bis die Beine fast gestreckt sind.",
+    "Zieh sie wieder heran. Zu schwer? Becken ablegen und erst dann heranziehen."
+   ],
+   "mistake": "Das Becken sackt beim Ausschieben sofort ab.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage, Kopf links, Becken angehoben, Hüfte etwa 175°, Knie etwa 80°, Fersen am Boden auf dem Handtuch, Arme neben dem Körper am Boden.",
+    "end": "Beine fast gestreckt (Knie etwa 160°), Fersen weit vorn, Becken weiter knapp über dem Boden.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Die Fersen gleiten am Boden vor und zurück, das Becken bleibt in der Luft. Schultern und Arme bleiben am Boden."
+   }
+  },
+  "wadenheben": {
+   "name": "Wadenheben",
+   "group": "legs",
+   "muscles": [
+    "Waden"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Ohne Gewicht oder zwei Kurzhanteln",
+   "load": "optional",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "pro Hantel, leer lassen ohne Gewicht",
+   "steps": [
+    "Steh hüftbreit, bei Bedarf mit einer Hand an der Wand.",
+    "Drücke dich langsam auf die Zehenspitzen und halte eine Sekunde.",
+    "Senke die Fersen kontrolliert ab."
+   ],
+   "mistake": "Schnelles Wippen statt voller Bewegung.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Knie 180°, Füße flach am Boden, Arme hängen seitlich mit je einer Hantel.",
+    "end": "Fersen hoch, Gewicht auf den Fußballen, Sprunggelenk gestreckt, Körper weiter gerade.",
+    "props": [
+     "two-dumbbells"
+    ],
+    "moving": "Nur die Fersen heben sich, der gerade Körper steigt senkrecht. Fußballen bleiben am Boden."
+   }
+  },
+  "einbeiniges-wadenheben": {
+   "name": "Einbeiniges Wadenheben",
+   "group": "legs",
+   "muscles": [
+    "Waden"
+   ],
+   "places": [
+    "home",
+    "office"
+   ],
+   "equipment": "Wand zum Abstützen",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Steh auf einem Bein, eine Hand leicht an der Wand.",
+    "Drücke dich auf die Zehenspitze und halte eine Sekunde.",
+    "Senke die Ferse in 2 bis 3 Sekunden. Danach die Seite wechseln."
+   ],
+   "mistake": "Das Standknie beugt sich und hilft mit.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Stand auf einem Bein, Knie 180°, Fuß flach. Freies Knie etwa 90° mit dem Unterschenkel nach hinten. Ein Arm nach vorn, Hand auf Brusthöhe an der Wand.",
+    "end": "Ferse des Standbeins hoch, Gewicht auf dem Fußballen, Körper weiter gerade.",
+    "props": [
+     "wall"
+    ],
+    "moving": "Nur die Ferse des Standbeins hebt sich, der Körper steigt senkrecht. Fußballen und Hand bleiben am Platz."
+   }
+  },
+  "wandsitz": {
+   "name": "Wandsitz",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Lehne den Rücken an die Wand und rutsche nach unten.",
+    "Halte die Position mit den Knien über den Knöcheln und atme weiter.",
+    "Zu schwer? Etwas höher sitzen."
+   ],
+   "mistake": "Die Hände auf die Oberschenkel stützen.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand mit dem Rücken an der Wand, Füße etwa zwei Fußlängen vor der Wand, Knie etwa 170°.",
+    "end": "Halteposition: Rücken flach an der Wand, Hüfte 90°, Knie 90°, Oberschenkel waagerecht, Arme locker an der Wand.",
+    "props": [
+     "wall"
+    ],
+    "moving": "Einmal nach unten rutschen, dann Endposition halten (nur leichtes Atmen zeigen)."
+   }
+  },
+  "plank": {
+   "name": "Plank",
+   "group": "core",
+   "muscles": [
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stütze dich auf Unterarme und Zehen, Ellbogen unter den Schultern.",
+    "Spanne Bauch und Po an, der Körper bildet eine Linie.",
+    "Atme ruhig weiter. Zu schwer? Knie ablegen."
+   ],
+   "mistake": "Die Hüfte hängt durch.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Unterarme und Knie am Boden, Ellbogen 90° unter den Schultern, Linie von Kopf bis Knie gerade.",
+    "end": "Halteposition: Knie angehoben und 180°, Zehen am Boden, gerade Linie von Kopf über Hüfte bis Ferse.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Einmal die Knie anheben, dann Endposition halten (nur leichtes Atmen zeigen)."
+   }
+  },
+  "seitstuetz": {
+   "name": "Seitstütz",
+   "group": "core",
+   "muscles": [
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf die Seite, Ellbogen unter der Schulter, Beine gestreckt.",
+    "Hebe die Hüfte, bis der Körper eine Linie bildet, und halte.",
+    "Zu schwer? Untere Knie gebeugt am Boden lassen. Danach die Seite wechseln."
+   ],
+   "mistake": "Die Hüfte sinkt ab oder kippt nach hinten.",
+   "figure": {
+    "view": "front",
+    "posture": "side-lying",
+    "start": "Seitlage mit Blick nach vorn, Unterarm am Boden, Ellbogen 90° unter der Schulter, Beine gestreckt übereinander, Hüfte am Boden, obere Hand auf der Hüfte.",
+    "end": "Halteposition: Hüfte angehoben, gerade schräge Linie von Kopf bis Füße.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Die Hüfte hebt sich einmal, dann Endposition halten. Unterarm und Füße bleiben am Boden."
+   }
+  },
+  "dead-bug": {
+   "name": "Dead Bug",
+   "group": "core",
+   "muscles": [
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Arme zur Decke, Knie über der Hüfte im rechten Winkel.",
+    "Senke langsam einen Arm nach hinten und das gegenüberliegende Bein nach vorn.",
+    "Komm zurück und wechsle die Seite. Der untere Rücken bleibt am Boden."
+   ],
+   "mistake": "Der untere Rücken hebt vom Boden ab.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage, Kopf links, beide Arme senkrecht nach oben, Ellbogen 180°. Hüfte 90°, Knie 90°, Unterschenkel waagerecht in der Luft.",
+    "end": "Ein Arm knapp über dem Boden hinter dem Kopf, das gegenüberliegende Bein gestreckt knapp über dem Boden. Anderer Arm und anderes Bein unverändert.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Ein Arm und das gegenüberliegende Bein senken sich gleichzeitig, danach die andere Diagonale. Rumpf und Kopf bleiben liegen."
+   }
+  },
+  "bird-dog": {
+   "name": "Bird Dog",
+   "group": "core",
+   "muscles": [
+    "Bauch",
+    "Rücken",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.",
+    "Strecke einen Arm nach vorn und das gegenüberliegende Bein nach hinten.",
+    "Halte zwei Sekunden, komm zurück und wechsle die Seite."
+   ],
+   "mistake": "Das Bein zu hoch heben und ins Hohlkreuz fallen.",
+   "figure": {
+    "view": "side",
+    "posture": "quadruped",
+    "start": "Vierfüßlerstand: Arme senkrecht, Ellbogen 180°, Hüfte 90°, Knie 90°, Rücken waagerecht, Blick zum Boden.",
+    "end": "Ein Arm waagerecht nach vorn, das gegenüberliegende Bein waagerecht nach hinten gestreckt. Rücken weiter waagerecht.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Ein Arm und das gegenüberliegende Bein strecken sich gleichzeitig, danach die andere Diagonale. Rumpf bleibt still."
+   }
+  },
+  "crunches": {
+   "name": "Crunches",
+   "group": "core",
+   "muscles": [
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Füße aufgestellt, Hände leicht an die Schläfen.",
+    "Rolle die Schulterblätter vom Boden ab, unterer Rücken bleibt liegen.",
+    "Senke langsam ab, ohne den Kopf abzulegen."
+   ],
+   "mistake": "Mit den Händen am Kopf ziehen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage, Kopf links am Boden, Knie etwa 90°, Füße flach. Hände an den Schläfen, Ellbogen etwa 45°.",
+    "end": "Kopf und Schulterblätter angehoben, Oberkörper etwa 30° aufgerollt, unterer Rücken am Boden, Beine unverändert.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Nur Kopf und oberer Rücken rollen auf. Becken, Beine und Füße bleiben still."
+   }
+  },
+  "reverse-crunches": {
+   "name": "Reverse Crunches",
+   "group": "core",
+   "muscles": [
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Arme neben dem Körper, Knie über der Hüfte.",
+    "Rolle das Becken langsam vom Boden und zieh die Knie Richtung Brust.",
+    "Senke das Becken kontrolliert ab."
+   ],
+   "mistake": "Mit den Beinen Schwung holen.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage, Kopf links, Arme am Boden neben dem Körper. Hüfte 90°, Knie 90°, Unterschenkel waagerecht in der Luft, Becken am Boden.",
+    "end": "Knie über der Brust, Hüfte etwa 50°, Knie weiter 90°, Becken etwa 10 cm angehoben.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Becken und Beine rollen gemeinsam Richtung Brust. Kopf, Schultern und Arme bleiben am Boden."
+   }
+  },
+  "mountain-climbers": {
+   "name": "Mountain Climbers",
+   "group": "core",
+   "muscles": [
+    "Bauch",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh in die Liegestützposition, Hände unter den Schultern.",
+    "Zieh abwechselnd ein Knie Richtung Brust.",
+    "Arbeite in ruhigem Tempo und halte die Hüfte tief."
+   ],
+   "mistake": "Der Po wandert nach oben.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Liegestützposition mit gestreckten Armen, ein Knie unter der Brust (Hüfte etwa 70°, Knie etwa 80°), das andere Bein nach hinten gestreckt.",
+    "end": "Beine getauscht: das andere Knie unter der Brust, das erste Bein gestreckt nach hinten.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Die Beine wechseln laufend vor und zurück. Arme, Schultern und Rumpf bleiben still."
+   }
+  }
+ },
+ "plans": [
+  {
+   "key": "mann-gym-ganzkoerper",
+   "name": "Ganzkörper Gym",
+   "for": "m",
+   "place": "gym",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Jede große Muskelgruppe kommt zwei- bis dreimal pro Woche dran, ohne lange Einheiten. Für den Wiedereinstieg die beste Wahl.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ganzkörper A",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 150,
+       "hint": "Vorsichtiger Start: nur die Stange (20 kg), dann langsam mehr. Mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 20-30 kg. Allein nur mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "kurzhantel-bankdruecken"
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 6-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Ganzkörper B",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 40-60 kg, je nach Gerät.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 8-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-14 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 3-5 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 5-8 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Ganzkörper C",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 10-14 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg, je nach Maschine.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 20-30 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "latzug",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mann-gym-split",
+   "name": "3er-Split Gym",
+   "for": "m",
+   "place": "gym",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Klassisch Push, Pull und Beine. Jeder Muskel bekommt an einem Tag viel Arbeit und dann eine Woche Pause; Ganzkörper trifft ihn öfter.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Push",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 20-30 kg. Allein nur mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "kurzhantel-bankdruecken"
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 8-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg, je nach Maschine.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 6-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 3-5 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Pull",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 20-30 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 7,5-12,5 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 5-8 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Beine",
+     "minutes": 55,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 150,
+       "hint": "Vorsichtiger Start: nur die Stange (20 kg), dann langsam mehr. Mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 10-14 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinpresse",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 40-60 kg, je nach Gerät.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 2,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: ohne Gewicht, dann 8-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "frau-gym-ganzkoerper",
+   "name": "Ganzkörper Gym",
+   "for": "f",
+   "place": "gym",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Einfache Übungen an Maschinen und mit leichten Hanteln, jede große Muskelgruppe zwei- bis dreimal pro Woche. Guter Einstieg, auch ohne Erfahrung.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ganzkörper A",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 5-8 kg.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "kurzhantel-bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 4-6 kg pro Hantel.",
+       "optional": false,
+       "alternative": "butterfly"
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 8-12 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 1-2 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Ganzkörper B",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 15-30 kg, je nach Gerät.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 2-4 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 5-8 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 2,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "Hände auf eine Bank. Zu schwer: höher greifen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Ganzkörper C",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "ausfallschritte",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 75,
+       "hint": "Zuerst ohne Gewicht.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 5-10 kg, je nach Maschine.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 5-10 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 5-7,5 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 2-4 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "frau-gym-split",
+   "name": "3er-Split Gym",
+   "for": "f",
+   "place": "gym",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Unterkörper, Oberkörper und ein gemischter Tag. So kommen Beine, Rücken und Brust trotz Split zweimal pro Woche dran.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "unterkoerper",
+     "name": "Beine & Po",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 15-30 kg, je nach Gerät.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 8-12 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 5-10 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 5-10 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 2,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "Zuerst ohne Gewicht.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "oberkoerper",
+     "name": "Oberkörper",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kurzhantel-bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 4-6 kg pro Hantel.",
+       "optional": false,
+       "alternative": "butterfly"
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 2-4 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 1-2 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 5-7,5 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 2-4 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "ganzkoerper",
+     "name": "Ganzkörper-Mix",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 5-8 kg.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 5-8 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 5-10 kg, je nach Maschine.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "ausfallschritte",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 75,
+       "hint": "Zuerst ohne Gewicht.",
+       "optional": false,
+       "alternative": "beinstrecker"
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mann-home-ganzkoerper",
+   "name": "Ganzkörper Zuhause",
+   "for": "m",
+   "place": "home",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Zwei 10-kg-Hanteln reichen, weil einbeinige Übungen, langsames Tempo und mehr Wiederholungen den Reiz erhöhen.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ganzkörper A",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "Erst ohne Hanteln. Mit 10 kg pro Hand, wenn 12 saubere Wiederholungen klappen.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Hände erhöht. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        15,
+        20
+       ],
+       "rest": 60,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "10 kg pro Hand. Mit 2-3 Wiederholungen in Reserve aufhören.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Ganzkörper B",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "ausfallschritte",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "Erst ohne Hanteln, dann mit 10 kg pro Hand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bodendruecken",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 75,
+       "hint": "3 Sekunden absenken, dann bis 2-3 Wiederholungen in Reserve.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "vorgebeugtes-rudern",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 75,
+       "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger-handtuch",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 75,
+       "hint": "Am Anfang nur das Ausschieben, Becken danach ablegen.",
+       "optional": false,
+       "alternative": "einbeinige-glute-bridge"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "10 kg pro Hand. Unter 6 sauberen Wiederholungen: eine Hantel mit beiden Händen curlen.",
+       "optional": false,
+       "alternative": "bizepscurl-beidhaendig"
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Ganzkörper C",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "einbeiniges-kreuzheben",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Balance zuerst, dann 10 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Hände erhöht. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "Erst ohne Hanteln. Mit 10 kg pro Hand, wenn 12 saubere Wiederholungen klappen.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "Eine 10-kg-Hantel in beiden Händen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mann-home-split",
+   "name": "3er-Split Zuhause",
+   "for": "m",
+   "place": "home",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Push, Pull und Beine nur mit zwei 10-kg-Hanteln und dem eigenen Körper. Jeder Tag hat einen klaren Schwerpunkt.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Push",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Hände erhöht. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "bodendruecken",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 75,
+       "hint": "3 Sekunden absenken, dann bis 2-3 Wiederholungen in Reserve.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "10 kg pro Hand. Mit 2-3 Wiederholungen in Reserve aufhören.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "Eine 10-kg-Hantel in beiden Händen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Zum Abschluss, langsam und sauber.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "mountain-climbers",
+       "sets": 3,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Pull",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "vorgebeugtes-rudern",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 75,
+       "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "ueberzuege",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "Langsam, unterer Rücken bleibt am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "10 kg pro Hand. Unter 6 sauberen Wiederholungen: eine Hantel mit beiden Händen curlen.",
+       "optional": false,
+       "alternative": "bizepscurl-beidhaendig"
+      },
+      {
+       "exercise": "crunches",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Beine",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "Erst ohne Hanteln. Mit 10 kg pro Hand, wenn 12 saubere Wiederholungen klappen.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "einbeiniges-kreuzheben",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Balance zuerst, dann 10 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        15,
+        20
+       ],
+       "rest": 75,
+       "hint": "3 Sekunden absenken, unten 1 Sekunde halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger-handtuch",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 75,
+       "hint": "Am Anfang nur das Ausschieben, Becken danach ablegen.",
+       "optional": false,
+       "alternative": "einbeinige-glute-bridge"
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "frau-home-ganzkoerper",
+   "name": "Ganzkörper Zuhause",
+   "for": "f",
+   "place": "home",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Für zwei feste 10-kg-Hanteln geplant: Beine und Rücken mit Hantel, Schultern und Arme mit einer Hantel in beiden Händen.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ganzkörper A",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "10 kg. Zu schwer: erst ohne Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 90,
+       "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Eine 10-kg-Hantel auf der Hüfte.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurl-beidhaendig",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Eine 10-kg-Hantel in beiden Händen, das sind etwa 5 kg pro Arm.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Ganzkörper B",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "10 kg pro Hand. Erst mit einer Hantel in beiden Händen üben.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "schulterdruecken-eine-hantel",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 90,
+       "hint": "Anspruchsvoll. Unter 5 sauberen Wiederholungen besser Erhöhte Liegestütze.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "ausfallschritte",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "Ohne Hanteln, bei Bedarf an der Wand abstützen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "glute-bridge",
+       "sets": 2,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Ganzkörper C",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "10 kg. Zu schwer: erst ohne Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "enges-bodendruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Eine 10-kg-Hantel in beiden Händen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Eine 10-kg-Hantel auf der Hüfte.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 2,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 90,
+       "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "frau-home-split",
+   "name": "3er-Split Zuhause",
+   "for": "f",
+   "place": "home",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Beine und Po, Oberkörper und ein gemischter Tag. Jede große Muskelgruppe kommt so zweimal pro Woche dran.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "unterkoerper",
+     "name": "Beine & Po",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "10 kg. Zu schwer: erst ohne Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "10 kg pro Hand. Erst mit einer Hantel in beiden Händen üben.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "ausfallschritte",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "Ohne Hanteln, bei Bedarf an der Wand abstützen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "glute-bridge",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 2,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "Ohne Hanteln.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "oberkoerper",
+     "name": "Oberkörper",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 90,
+       "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken-eine-hantel",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 90,
+       "hint": "Anspruchsvoll. Unter 5 sauberen Wiederholungen besser Erhöhte Liegestütze.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "enges-bodendruecken",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Eine 10-kg-Hantel in beiden Händen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurl-beidhaendig",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Eine 10-kg-Hantel in beiden Händen, das sind etwa 5 kg pro Arm.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "ganzkoerper",
+     "name": "Ganzkörper-Mix",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Eine 10-kg-Hantel auf der Hüfte.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 90,
+       "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "10 kg. Zu schwer: erst ohne Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mann-buero-split",
+   "name": "3er-Split Büro",
+   "for": "m",
+   "place": "office",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Push, Pull und Beine genau mit den Geräten im Büro. Klimmzüge sind freiwillig, Latzug ist der Ersatz.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Push",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 20-30 kg. Allein nur mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 8-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg, je nach Maschine.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 6-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 3-5 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Pull",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "klimmzuege",
+       "sets": 2,
+       "reps": [
+        3,
+        8
+       ],
+       "rest": 120,
+       "hint": "Nur wenn sie sauber und ohne Schwung klappen. Sonst Latzug.",
+       "optional": true,
+       "alternative": "latzug"
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 20-30 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 5-8 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Beine",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 150,
+       "hint": "Vorsichtiger Start: nur die Stange (20 kg), dann langsam mehr. Mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "crunches",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "mann-buero-ganzkoerper",
+   "name": "Ganzkörper Büro",
+   "for": "m",
+   "place": "office",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Dieselben Bürogeräte, aber jede große Muskelgruppe zwei- bis dreimal pro Woche. Praktisch, wenn mal ein Tag ausfällt.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ganzkörper A",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 150,
+       "hint": "Vorsichtiger Start: nur die Stange (20 kg), dann langsam mehr. Mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 20-30 kg. Allein nur mit Sicherungsablagen.",
+       "optional": false,
+       "alternative": "butterfly"
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 3-5 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Ganzkörper B",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Vorsichtiger Start: 40-60 kg, je nach Gerät.",
+       "optional": false,
+       "alternative": "squats"
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 25-35 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 6-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg, je nach Maschine.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 5-8 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Ganzkörper C",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "klimmzuege",
+       "sets": 2,
+       "reps": [
+        3,
+        8
+       ],
+       "rest": 120,
+       "hint": "Nur wenn sie sauber und ohne Schwung klappen. Sonst Latzug.",
+       "optional": true,
+       "alternative": "latzug"
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 8-10 kg pro Hantel.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Vorsichtiger Start: 20-30 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Vorsichtiger Start: 15-25 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorsichtiger Start: 10-15 kg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "duo-gym-ganzkoerper",
+   "name": "Duo Ganzkörper Gym",
+   "for": "duo",
+   "place": "gym",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Gleiche Bewegung, eigenes Gewicht: Eine Person macht ihren Satz, die andere erholt sich und passt auf.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve. Beide steigern unabhängig voneinander.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Duo A",
+     "minutes": 45,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "beinpresse",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 40-60 kg, je nach Gerät."
+       },
+       "f": {
+        "exercise": "beinpresse",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 15-30 kg, je nach Gerät."
+       },
+       "rest": 60
+      },
+      {
+       "m": {
+        "exercise": "bankdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 20-30 kg. Allein nur mit Sicherungsablagen.",
+        "alternative": "kurzhantel-bankdruecken"
+       },
+       "f": {
+        "exercise": "kurzhantel-bankdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 4-6 kg pro Hantel.",
+        "alternative": "butterfly"
+       },
+       "rest": 60
+      },
+      {
+       "m": {
+        "exercise": "rudern",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 25-35 kg.",
+        "alternative": "einarmiges-rudern"
+       },
+       "f": {
+        "exercise": "rudern",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-14 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 5-8 kg pro Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "f": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Duo B",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "squats",
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": "Vorsichtiger Start: nur die Stange (20 kg), dann langsam mehr. Mit Sicherungsablagen.",
+        "alternative": "beinpresse"
+       },
+       "f": {
+        "exercise": "goblet-squat",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 5-8 kg.",
+        "alternative": "beinpresse"
+       },
+       "rest": 60
+      },
+      {
+       "m": {
+        "exercise": "latzug",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 25-35 kg."
+       },
+       "f": {
+        "exercise": "latzug",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "schulterdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 6-10 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "schulterdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 2-4 kg pro Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "beinbeuger",
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 15-25 kg."
+       },
+       "f": {
+        "exercise": "beinbeuger",
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-10 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "seitheben",
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 3-5 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "seitheben",
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 1-2 kg pro Hantel."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Duo C",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "breites-rudern",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 20-30 kg."
+       },
+       "f": {
+        "exercise": "breites-rudern",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "butterfly",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 15-25 kg, je nach Maschine."
+       },
+       "f": {
+        "exercise": "butterfly",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-10 kg, je nach Maschine."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "beinbeuger",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 15-25 kg."
+       },
+       "f": {
+        "exercise": "beinbeuger",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-10 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "beinstrecker",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 15-25 kg."
+       },
+       "f": {
+        "exercise": "beinstrecker",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-10 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "bizepscurls",
+        "sets": 2,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 5-8 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "bizepscurls",
+        "sets": 2,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 2-4 kg pro Hantel."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "trizepsdruecken",
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "f": {
+        "exercise": "trizepsdruecken",
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-7,5 kg."
+       },
+       "rest": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "duo-gym-split",
+   "name": "Duo 3er-Split Gym",
+   "for": "duo",
+   "place": "gym",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Push, Pull und Beine zu zweit an denselben Geräten. Beim Wechsel nur das Gewicht umstellen.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve. Beide steigern unabhängig voneinander.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Duo Push",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "bankdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 20-30 kg. Allein nur mit Sicherungsablagen.",
+        "alternative": "kurzhantel-bankdruecken"
+       },
+       "f": {
+        "exercise": "kurzhantel-bankdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 4-6 kg pro Hantel.",
+        "alternative": "butterfly"
+       },
+       "rest": 60
+      },
+      {
+       "m": {
+        "exercise": "schraegbank",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 8-10 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "schraegbank",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 3-5 kg pro Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "butterfly",
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 15-25 kg, je nach Maschine."
+       },
+       "f": {
+        "exercise": "butterfly",
+        "sets": 2,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-10 kg, je nach Maschine."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "schulterdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 6-10 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "schulterdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 2-4 kg pro Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "seitheben",
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 3-5 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "seitheben",
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 1-2 kg pro Hantel."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "trizepsdruecken",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "f": {
+        "exercise": "trizepsdruecken",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-7,5 kg."
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Duo Pull",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "latzug",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 25-35 kg."
+       },
+       "f": {
+        "exercise": "latzug",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "rudern",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 25-35 kg.",
+        "alternative": "einarmiges-rudern"
+       },
+       "f": {
+        "exercise": "rudern",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "breites-rudern",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 20-30 kg."
+       },
+       "f": {
+        "exercise": "breites-rudern",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-15 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "face-pulls",
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 7,5-12,5 kg."
+       },
+       "f": {
+        "exercise": "face-pulls",
+        "sets": 2,
+        "reps": [
+         12,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 2,5-5 kg."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "bizepscurls",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 5-8 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "bizepscurls",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 2-4 kg pro Hantel."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Duo Beine",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "squats",
+        "sets": 3,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": "Vorsichtiger Start: nur die Stange (20 kg), dann langsam mehr. Mit Sicherungsablagen.",
+        "alternative": "beinpresse"
+       },
+       "f": {
+        "exercise": "goblet-squat",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 5-8 kg.",
+        "alternative": "beinpresse"
+       },
+       "rest": 60
+      },
+      {
+       "m": {
+        "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 10-14 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 5-8 kg pro Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "beinpresse",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 40-60 kg, je nach Gerät."
+       },
+       "f": {
+        "exercise": "beinpresse",
+        "sets": 3,
+        "reps": [
+         10,
+         12
+        ],
+        "hint": "Vorsichtiger Start: 15-30 kg, je nach Gerät."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "beinbeuger",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 15-25 kg."
+       },
+       "f": {
+        "exercise": "beinbeuger",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Vorsichtiger Start: 5-10 kg."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "wadenheben",
+        "sets": 2,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "Vorsichtiger Start: ohne Gewicht, dann 8-10 kg pro Hantel."
+       },
+       "f": {
+        "exercise": "wadenheben",
+        "sets": 2,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "Zuerst ohne Gewicht."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "f": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "rest": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "duo-home-ganzkoerper",
+   "name": "Duo Ganzkörper Zuhause",
+   "for": "duo",
+   "place": "home",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Immer trainiert nur eine Person, dann werden die zwei Hanteln übergeben. So reichen sie für beide.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve. Beide steigern unabhängig voneinander.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Duo A",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "ausfallschritte",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Erst ohne Hanteln, dann mit 10 kg pro Hand."
+       },
+       "f": {
+        "exercise": "ausfallschritte",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "Ohne Hanteln, bei Bedarf an der Wand abstützen."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "liegestuetze",
+        "sets": 3,
+        "reps": [
+         6,
+         15
+        ],
+        "hint": "Zu schwer: Hände erhöht. Zu leicht: 3 Sekunden absenken.",
+        "alternative": "erhoehte-liegestuetze"
+       },
+       "f": {
+        "exercise": "erhoehte-liegestuetze",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "einarmiges-rudern",
+        "sets": 3,
+        "reps": [
+         10,
+         20
+        ],
+        "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken."
+       },
+       "f": {
+        "exercise": "einarmiges-rudern",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "hueftheben",
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "hint": "Oben 2 Sekunden halten."
+       },
+       "f": {
+        "exercise": "hueftheben",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": "Eine 10-kg-Hantel auf der Hüfte."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "f": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Duo B",
+     "minutes": 55,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "goblet-squat",
+        "sets": 3,
+        "reps": [
+         15,
+         20
+        ],
+        "hint": "3 Sekunden absenken, unten 1 Sekunde halten."
+       },
+       "f": {
+        "exercise": "goblet-squat",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "10 kg. Zu schwer: erst ohne Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "bodendruecken",
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "3 Sekunden absenken, dann bis 2-3 Wiederholungen in Reserve."
+       },
+       "f": {
+        "exercise": "enges-bodendruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Eine 10-kg-Hantel in beiden Händen."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "vorgebeugtes-rudern",
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken."
+       },
+       "f": {
+        "exercise": "einarmiges-rudern",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "einbeiniges-kreuzheben",
+        "sets": 2,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Balance zuerst, dann 10 kg."
+       },
+       "f": {
+        "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "10 kg pro Hand. Erst mit einer Hantel in beiden Händen üben.",
+        "alternative": "hueftheben"
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "bizepscurls",
+        "sets": 2,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "10 kg pro Hand. Unter 6 sauberen Wiederholungen: eine Hantel mit beiden Händen curlen.",
+        "alternative": "bizepscurl-beidhaendig"
+       },
+       "f": {
+        "exercise": "bizepscurl-beidhaendig",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Eine 10-kg-Hantel in beiden Händen, das sind etwa 5 kg pro Arm."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Duo C",
+     "minutes": 55,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "bulgarische-split-squats",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Erst ohne Hanteln. Mit 10 kg pro Hand, wenn 12 saubere Wiederholungen klappen.",
+        "alternative": "ausfallschritte"
+       },
+       "f": {
+        "exercise": "ausfallschritte",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "Ohne Hanteln, bei Bedarf an der Wand abstützen."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "schulterdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "10 kg pro Hand. Mit 2-3 Wiederholungen in Reserve aufhören."
+       },
+       "f": {
+        "exercise": "schulterdruecken-eine-hantel",
+        "sets": 3,
+        "reps": [
+         5,
+         10
+        ],
+        "hint": "Anspruchsvoll. Unter 5 sauberen Wiederholungen besser Erhöhte Liegestütze.",
+        "alternative": "erhoehte-liegestuetze"
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "w-heben",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "w-heben",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "beinbeuger-handtuch",
+        "sets": 3,
+        "reps": [
+         5,
+         10
+        ],
+        "hint": "Am Anfang nur das Ausschieben, Becken danach ablegen.",
+        "alternative": "einbeinige-glute-bridge"
+       },
+       "f": {
+        "exercise": "glute-bridge",
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "liegestuetze",
+        "sets": 2,
+        "reps": [
+         6,
+         15
+        ],
+        "hint": "Zu schwer: Hände erhöht. Zu leicht: 3 Sekunden absenken.",
+        "alternative": "erhoehte-liegestuetze"
+       },
+       "f": {
+        "exercise": "erhoehte-liegestuetze",
+        "sets": 2,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "seitstuetz",
+        "sets": 2,
+        "reps": [
+         15,
+         30
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "seitstuetz",
+        "sets": 2,
+        "reps": [
+         15,
+         30
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "duo-home-split",
+   "name": "Duo 3er-Split Zuhause",
+   "for": "duo",
+   "place": "home",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Push, Pull und Beine zu zweit. Immer trainiert nur eine Person, dann werden die zwei Hanteln übergeben. So reichen sie für beide.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve. Beide steigern unabhängig voneinander.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Duo Push",
+     "minutes": 45,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "liegestuetze",
+        "sets": 3,
+        "reps": [
+         6,
+         15
+        ],
+        "hint": "Zu schwer: Hände erhöht. Zu leicht: 3 Sekunden absenken.",
+        "alternative": "erhoehte-liegestuetze"
+       },
+       "f": {
+        "exercise": "erhoehte-liegestuetze",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "Hände aufs Sofa. Zu schwer: Hände an die Wand."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "bodendruecken",
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "3 Sekunden absenken, dann bis 2-3 Wiederholungen in Reserve."
+       },
+       "f": {
+        "exercise": "enges-bodendruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Eine 10-kg-Hantel in beiden Händen."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "schulterdruecken",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "10 kg pro Hand. Mit 2-3 Wiederholungen in Reserve aufhören."
+       },
+       "f": {
+        "exercise": "schulterdruecken-eine-hantel",
+        "sets": 3,
+        "reps": [
+         5,
+         10
+        ],
+        "hint": "Anspruchsvoll. Unter 5 sauberen Wiederholungen besser Erhöhte Liegestütze.",
+        "alternative": "erhoehte-liegestuetze"
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "trizepsdruecken-ueber-kopf",
+        "sets": 2,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Eine 10-kg-Hantel in beiden Händen."
+       },
+       "f": {
+        "exercise": "dead-bug",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "erhoehte-liegestuetze",
+        "sets": 2,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Zum Abschluss, langsam und sauber."
+       },
+       "f": {
+        "exercise": "mountain-climbers",
+        "sets": 2,
+        "reps": [
+         20,
+         40
+        ],
+        "hint": ""
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "f": {
+        "exercise": "plank",
+        "sets": 2,
+        "reps": [
+         20,
+         45
+        ],
+        "hint": "Zu schwer: Knie ablegen."
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Duo Pull",
+     "minutes": 50,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "einarmiges-rudern",
+        "sets": 3,
+        "reps": [
+         10,
+         20
+        ],
+        "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken."
+       },
+       "f": {
+        "exercise": "einarmiges-rudern",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "10 kg. Lieber weniger saubere Wiederholungen als Schwung."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "vorgebeugtes-rudern",
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "Oben 1 Sekunde halten, 3 Sekunden absenken."
+       },
+       "f": {
+        "exercise": "ueberzuege",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Nur so weit absenken, wie der Rücken am Boden bleibt."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "w-heben",
+        "sets": 3,
+        "reps": [
+         10,
+         15
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "w-heben",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "bizepscurls",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "10 kg pro Hand. Unter 6 sauberen Wiederholungen: eine Hantel mit beiden Händen curlen.",
+        "alternative": "bizepscurl-beidhaendig"
+       },
+       "f": {
+        "exercise": "bizepscurl-beidhaendig",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "Eine 10-kg-Hantel in beiden Händen, das sind etwa 5 kg pro Arm."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "bird-dog",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "bird-dog",
+        "sets": 2,
+        "reps": [
+         6,
+         10
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Duo Beine",
+     "minutes": 55,
+     "exercises": [
+      {
+       "m": {
+        "exercise": "bulgarische-split-squats",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Erst ohne Hanteln. Mit 10 kg pro Hand, wenn 12 saubere Wiederholungen klappen.",
+        "alternative": "ausfallschritte"
+       },
+       "f": {
+        "exercise": "ausfallschritte",
+        "sets": 3,
+        "reps": [
+         6,
+         12
+        ],
+        "hint": "Ohne Hanteln, bei Bedarf an der Wand abstützen."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "einbeiniges-kreuzheben",
+        "sets": 3,
+        "reps": [
+         8,
+         15
+        ],
+        "hint": "Balance zuerst, dann 10 kg."
+       },
+       "f": {
+        "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "10 kg pro Hand. Erst mit einer Hantel in beiden Händen üben.",
+        "alternative": "hueftheben"
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "goblet-squat",
+        "sets": 2,
+        "reps": [
+         15,
+         20
+        ],
+        "hint": "3 Sekunden absenken, unten 1 Sekunde halten."
+       },
+       "f": {
+        "exercise": "goblet-squat",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ],
+        "hint": "10 kg. Zu schwer: erst ohne Hantel."
+       },
+       "rest": 45
+      },
+      {
+       "m": {
+        "exercise": "beinbeuger-handtuch",
+        "sets": 3,
+        "reps": [
+         5,
+         10
+        ],
+        "hint": "Am Anfang nur das Ausschieben, Becken danach ablegen.",
+        "alternative": "einbeinige-glute-bridge"
+       },
+       "f": {
+        "exercise": "glute-bridge",
+        "sets": 3,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "einbeiniges-wadenheben",
+        "sets": 2,
+        "reps": [
+         10,
+         20
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "wadenheben",
+        "sets": 2,
+        "reps": [
+         12,
+         20
+        ],
+        "hint": "Ohne Hanteln."
+       },
+       "rest": 30
+      },
+      {
+       "m": {
+        "exercise": "crunches",
+        "sets": 2,
+        "reps": [
+         10,
+         20
+        ],
+        "hint": ""
+       },
+       "f": {
+        "exercise": "crunches",
+        "sets": 2,
+        "reps": [
+         10,
+         20
+        ],
+        "hint": ""
+       },
+       "rest": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "core-kurz",
+   "name": "Core ohne Geräte",
+   "for": "all",
+   "place": "any",
+   "type": "core",
+   "days_per_week": 3,
+   "summary": "Zwei bis drei kurze Einheiten pro Woche für Bauch und Rumpf. Allein oder direkt nach einem anderen Training.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und die untere Grenze anpeilen. Ab Woche 3 die volle Satzzahl.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Core A",
+     "minutes": 15,
+     "exercises": [
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 3,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "crunches",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Core B",
+     "minutes": 15,
+     "exercises": [
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "reverse-crunches",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Core C",
+     "minutes": 15,
+     "exercises": [
+      {
+       "exercise": "mountain-climbers",
+       "sets": 3,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

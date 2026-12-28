@@ -119,18 +119,26 @@ def add_default(con, user: int, quest: dict) -> None:
     db.insert(con, "quests", {**quest, "user_id": user, "created_on": "2000-01-01", "deleted_on": None})
 
 
-@app.post("/api/login", status_code=204)
-def login(body: logic.Login, request: Request, response: Response):
-    key = logic.name_key(body.name)
+def check_password(request: Request, name: str, password: str) -> int | None:
+    """ID des Kontos, wenn Name und Passwort stimmen. Mit Bremse gegen Durchprobieren."""
+    key = logic.name_key(name)
     attempt = (request.client.host if request.client else "", key)
     auth.throttle(attempt)
     with db.connect() as con:
         user = con.execute("SELECT id, password FROM users WHERE name_key = ?", (key,)).fetchone()
-    if not auth.verify_password(body.password, user["password"] if user else None):
-        raise HTTPException(401, "Name oder Passwort ist falsch")
+    if not auth.verify_password(password, user["password"] if user else None):
+        return None
     auth.ATTEMPTS.pop(attempt, None)
+    return user["id"]
+
+
+@app.post("/api/login", status_code=204)
+def login(body: logic.Login, request: Request, response: Response):
+    user = check_password(request, body.name, body.password)
+    if user is None:
+        raise HTTPException(401, "Name oder Passwort ist falsch")
     with db.connect() as con:
-        sign_in(con, request, response, user["id"])
+        sign_in(con, request, response, user)
 
 
 @app.post("/api/logout", status_code=204)
@@ -250,27 +258,36 @@ def get_workouts(user: User):
     }
 
 
+def own_plans(con, user: int) -> set[str]:
+    return {f"own-{p['id']}" for p in db.rows(con, "plans", user)}
+
+
+def write_workout(con, user: int, row: dict, key: str | None, workout_id: int | None = None) -> dict:
+    """Innerhalb einer offenen Schreib-Transaktion."""
+    row = logic.clean_refs(row, own_plans(con, user))
+    if workout_id is None and key:
+        # Schon angekommen (Antwort ging verloren): dasselbe Workout mit dem neuesten Stand speichern.
+        known = con.execute("SELECT id FROM workouts WHERE user_id = ? AND client_key = ?", (user, key)).fetchone()
+        workout_id = known["id"] if known else None
+    if workout_id is None:
+        workout_id = db.insert(con, "workouts", {**row, "client_key": key, "user_id": user})
+    else:
+        changed = con.execute(
+            "UPDATE workouts SET date = ?, name = ?, exercises = ?, plan = ?, plan_day = ?, core = ? "
+            "WHERE id = ? AND user_id = ?",
+            (row["date"], row["name"], json.dumps(row["exercises"]), row["plan"], row["plan_day"], row["core"],
+             workout_id, user),
+        ).rowcount
+        if not changed:
+            raise HTTPException(404, "Workout nicht gefunden")
+    fresh, _, _ = logic.records(db.rows(con, "workouts", user))
+    return {"id": workout_id, "records": fresh[workout_id]}
+
+
 def save_workout(user: int, workout: logic.WorkoutIn, workout_id: int | None):
-    row = workout.model_dump(exclude={"today", "key"})
     with db.connect() as con:
         con.execute("BEGIN IMMEDIATE")  # Schlüssel prüfen und anlegen in einem Schritt
-        if workout_id is None and workout.key:
-            # Schon angekommen (Antwort ging verloren): dasselbe Workout mit dem neuesten Stand speichern.
-            known = con.execute(
-                "SELECT id FROM workouts WHERE user_id = ? AND client_key = ?", (user, workout.key)
-            ).fetchone()
-            workout_id = known["id"] if known else None
-        if workout_id is None:
-            workout_id = db.insert(con, "workouts", {**row, "client_key": workout.key, "user_id": user})
-        else:
-            changed = con.execute(
-                "UPDATE workouts SET date = ?, name = ?, exercises = ? WHERE id = ? AND user_id = ?",
-                (workout.date, workout.name, json.dumps(row["exercises"]), workout_id, user),
-            ).rowcount
-            if not changed:
-                raise HTTPException(404, "Workout nicht gefunden")
-        fresh, _, _ = logic.records(db.rows(con, "workouts", user))
-    return {"id": workout_id, "records": fresh[workout_id]}
+        return write_workout(con, user, logic.workout_row(workout), workout.key, workout_id)
 
 
 @app.post("/api/workouts", status_code=201)
@@ -281,6 +298,25 @@ def create_workout(user: User, workout: logic.WorkoutIn):
 @app.put("/api/workouts/{workout_id}")
 def update_workout(user: User, workout_id: logic.Id, workout: logic.WorkoutIn):
     return save_workout(user, workout, workout_id)
+
+
+@app.post("/api/duo", status_code=201)
+def save_duo(user: User, duo: logic.DuoIn, request: Request):
+    """Beide Trainings oder keines. Der Partner bekommt keine Sitzung, die Antwort nichts über sein Konto."""
+    with db.connect() as con:
+        mine = con.execute("SELECT name_key FROM users WHERE id = ?", (user,)).fetchone()["name_key"]
+    if logic.name_key(duo.partner.name) == mine:
+        raise HTTPException(422, "Als Partner brauchst du ein anderes Konto.")
+    partner = check_password(request, duo.partner.name, duo.partner.password)
+    if partner is None:  # nicht 401: das hieße für den Browser, die eigene Sitzung sei abgelaufen
+        raise HTTPException(403, "Name oder Passwort deines Partners ist falsch.")
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        result = write_workout(con, user, logic.workout_row(duo), duo.key)
+        theirs = logic.workout_row(duo, duo.partner.exercises) | {"core": duo.partner.core}
+        theirs = logic.clean_refs(theirs, set())  # eigene Pläne bleiben privat
+        write_workout(con, partner, theirs, duo.key)
+    return result
 
 
 def delete_own(table: str, user: int, row_id: int, missing: str) -> None:
@@ -333,11 +369,78 @@ def get_leaderboard(user: User, today: logic.Day):
     )
 
 
+@app.get("/api/plans")
+def get_plans(user: User, today: logic.Day):
+    with db.connect() as con:
+        own = db.rows(con, "plans", user)
+        workouts = db.rows(con, "workouts", user)
+        me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
+    plans = logic.PLANS["plans"] + [
+        {"key": f"own-{p['id']}", "id": p["id"], "own": True, "name": p["name"], "for": p["person"], "days": p["days"]}
+        for p in own
+    ]
+    return {
+        **{k: logic.PLANS[k] for k in ("note", "warmup", "progression")},
+        "exercises": {k: {f: v for f, v in e.items() if f != "figure"} for k, e in logic.CATALOG.items()},
+        "plans": plans,
+        "state": {p["key"]: logic.plan_state(p, workouts, today) for p in plans},
+        "core": logic.CORE["key"],
+        "active": me["plan"],
+        "person": me["person"],
+    }
+
+
+@app.put("/api/settings", status_code=204)
+def update_settings(user: User, settings: logic.Settings):
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        values = settings.model_dump(exclude_unset=True)
+        if values.get("plan") and values["plan"] not in logic.BUILTIN_PLANS.keys() | own_plans(con, user):
+            raise HTTPException(404, "Plan nicht gefunden")
+        for column, value in values.items():  # nur die Feldnamen des Modells
+            con.execute(f"UPDATE users SET {column} = ? WHERE id = ?", (value, user))
+
+
+@app.post("/api/plans", status_code=201)
+def create_plan(user: User, plan: logic.PlanData):
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        if len(own_plans(con, user)) >= 50:
+            raise HTTPException(422, "Höchstens 50 eigene Pläne")
+        return {"key": f"own-{db.insert(con, 'plans', {**plan.model_dump(), 'user_id': user})}"}
+
+
+@app.put("/api/plans/{plan_id}")
+def update_plan(user: User, plan_id: logic.Id, plan: logic.PlanData):
+    data = plan.model_dump()
+    with db.connect() as con:
+        changed = con.execute(
+            "UPDATE plans SET name = ?, person = ?, days = ? WHERE id = ? AND user_id = ?",
+            (plan.name, plan.person, json.dumps(data["days"]), plan_id, user),
+        ).rowcount
+        if not changed:
+            raise HTTPException(404, "Plan nicht gefunden")
+    return {"key": f"own-{plan_id}"}
+
+
+@app.delete("/api/plans/{plan_id}", status_code=204)
+def delete_plan(user: User, plan_id: logic.Id):
+    with db.connect() as con:
+        if not con.execute("DELETE FROM plans WHERE id = ? AND user_id = ?", (plan_id, user)).rowcount:
+            raise HTTPException(404, "Plan nicht gefunden")
+        # SQLite vergibt die höchste ID neu: keine Verweise stehen lassen.
+        con.execute("UPDATE workouts SET plan = NULL, plan_day = NULL WHERE user_id = ? AND plan = ?", (user, f"own-{plan_id}"))
+        con.execute("UPDATE users SET plan = NULL WHERE id = ? AND plan = ?", (user, f"own-{plan_id}"))
+
+
 @app.get("/api/export")
 def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
-        return {"app": "iron-arc", "version": 2} | {table: db.rows(con, table, user) for table in db.USER_TABLES}
+        me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
+        return {"app": "iron-arc", "version": 3, "active_plan": me["plan"], "person": me["person"]} | {
+            table: db.rows(con, table, user) for table in db.USER_TABLES
+        }
 
 
 @app.post("/api/import", status_code=204)
@@ -345,7 +448,7 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
     logic.check_backup(backup, today)
     data = backup.model_dump()
     with db.connect() as con:
-        for table in ("entries", "quests", "workouts", "templates"):
+        for table in ("entries", "quests", "workouts", "templates", "plans"):
             con.execute(f"DELETE FROM {table} WHERE user_id = ?", (user,))
         # IDs aus der Datei könnten anderen Konten gehören: neu vergeben und Verweise umschreiben.
         ids = {}
@@ -354,10 +457,19 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
             ids[old] = db.insert(con, "quests", {**quest, "sort": sort, "user_id": user})
         for entry in data["entries"]:
             db.insert(con, "entries", {**entry, "quest_id": ids[entry["quest_id"]], "user_id": user})
-        for table in ("workouts", "templates"):
-            for row in data[table]:
-                del row["id"]
-                db.insert(con, table, {**row, "user_id": user})
+        plans = {f"own-{p.pop('id')}": f"own-{db.insert(con, 'plans', {**p, 'user_id': user})}" for p in data["plans"]}
+        for workout, row in zip(backup.workouts, data["workouts"]):
+            row.update(logic.workout_row(workout))
+            del row["id"]
+            row["plan"] = plans.get(row["plan"], None if str(row["plan"]).startswith("own-") else row["plan"])
+            db.insert(con, "workouts", {**logic.clean_refs(row, set(plans.values())), "user_id": user})
+        for row in data["templates"]:
+            del row["id"]
+            db.insert(con, "templates", {**row, "user_id": user})
+        active = plans.get(backup.active_plan, backup.active_plan if backup.active_plan in logic.BUILTIN_PLANS else None)
+        con.execute("UPDATE users SET plan = ? WHERE id = ?", (active, user))
+        if backup.version >= 3:
+            con.execute("UPDATE users SET person = ? WHERE id = ?", (backup.person, user))
         # Alte Backups kennen keine Wochen-Quests.
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])

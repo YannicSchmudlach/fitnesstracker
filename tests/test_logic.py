@@ -48,6 +48,6 @@ def test_records():
         workout(3, "2026-01-03", (62.5, 8)),
     ])
     assert fresh[1] == [] and fresh[3] == []
-    assert fresh[2] == [{"name": "bankdrücken", "weight": 62.5}]
-    assert best["bankdrücken"]["weight"] == 62.5
-    assert len(next(iter(history.values()))) == 3
+    assert fresh[2] == [{"name": "bankdrücken", "weight": 62.5, "reps": 3, "unit": "reps"}]
+    assert best["bankdrücken", "reps"]["weight"] == 62.5
+    assert len(next(iter(history.values()))["points"]) == 3

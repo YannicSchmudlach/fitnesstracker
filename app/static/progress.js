@@ -1,13 +1,17 @@
 import { account, render, setChips, xpBar } from './app.js';
 import { backdropArt, icon } from './art.js';
+import { bestText } from './catalog.js';
 import { detachDraft } from './training.js';
 import { api, art, ask, attempt, h, niceDay, num, SHORT_DATE, signalSession, toDate, today, toast } from './ui.js';
 
 let selected = null;
 
-function chart(points, name) {
+const UNITS = { kg: ['kg', 'Höchstes Gewicht'], reps: ['Wdh.', 'Meiste Wiederholungen'], seconds: ['s', 'Längste Zeit'] };
+
+function chart({ kind, points }, name) {
+  const [unitText, title] = UNITS[kind];
   const [W, H, L, R, T, B] = [340, 180, 42, 12, 12, 24];
-  const weights = points.map((p) => p.weight);
+  const weights = points.map((p) => p.value);
   let [min, max] = [Math.min(...weights), Math.max(...weights)];
   // Achse auf runde Werte: Schrittweite 1, 2, 2,5 oder 5 mal Zehnerpotenz.
   const raw = (max - min || 10) / 3;
@@ -24,17 +28,17 @@ function chart(points, name) {
     if (text !== undefined) node.textContent = text;
     return node;
   };
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `Höchstgewicht ${name}: ${points.map((p) => `${niceDay(p.date)} ${num(p.weight)} kg`).join(', ')}` });
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `${title} ${name}: ${points.map((p) => `${niceDay(p.date)} ${num(p.value)} ${unitText}`).join(', ')}` });
   for (let i = 0; i <= Math.round((max - min) / step); i++) {
     const v = min + i * step;
     svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }),
       el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, num(v)));
   }
-  const line = points.map((p, i) => `${x(i)},${y(p.weight)}`).join(' ');
+  const line = points.map((p, i) => `${x(i)},${y(p.value)}`).join(' ');
   svg.append(el('polygon', { points: `${x(0)},${H - B} ${line} ${x(points.length - 1)},${H - B}`, class: 'area' }), el('polyline', { points: line, class: 'line' }));
   points.forEach((p, i) => {
-    const dot = el('circle', { cx: x(i), cy: y(p.weight), r: points.length > 40 ? 1.5 : 3.5 });
-    dot.append(el('title', {}, `${niceDay(p.date)}: ${num(p.weight)} kg`));
+    const dot = el('circle', { cx: x(i), cy: y(p.value), r: points.length > 40 ? 1.5 : 3.5 });
+    dot.append(el('title', {}, `${niceDay(p.date)}: ${num(p.value)} ${unitText}`));
     svg.append(dot);
   });
   svg.append(el('text', { x: L, y: H - 6 }, niceDay(points[0].date, SHORT_DATE)));
@@ -95,20 +99,20 @@ export async function showProgress() {
         stat('dumbbell', 'Stärke', stats.strength, 'Sätze'),
         stat('lock', 'Disziplin', stats.discipline, 'erledigte Quests'),
         stat('flame', 'Konstanz', stats.consistency, 'längste Streak in Tagen'))),
-    h('h2', { class: 'label' }, 'Gewichtsverlauf'),
+    h('h2', { class: 'label' }, 'Verlauf je Übung'),
     names.length
       ? h('section', { class: 'card' },
         h('select', { 'aria-label': 'Übung', 'data-key': 'exercise', onchange: (e) => { selected = e.target.value; render(); } },
           names.map((n) => h('option', { value: n, selected: n === selected }, n))),
         chart(history[selected], selected),
-        h('p', { class: 'hint' }, 'Höchstes Gewicht pro Trainingstag in kg.'))
+        h('p', { class: 'hint' }, `${UNITS[history[selected].kind][1]} pro Trainingstag in ${UNITS[history[selected].kind][0]}`))
       : h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Daten'), h('p', {}, 'Speichere ein Training, dann siehst du hier deine Kurve.')),
     h('h2', { class: 'label' }, 'Bestleistungen'),
     records.length
       ? h('ul', { class: 'records' }, records.map((r) => h('li', {},
         h('span', { class: 'gold', 'aria-hidden': 'true' }, '★'),
-        h('span', {}, h('strong', {}, r.name), h('span', { class: 'mono' }, `${niceDay(r.date, SHORT_DATE)} · ${r.reps} Wdh.`)),
-        h('b', {}, `${num(r.weight)} kg`))))
+        h('span', {}, h('strong', {}, r.name), h('span', { class: 'mono' }, r.weight > 0 ? `${niceDay(r.date, SHORT_DATE)} · ${r.reps} ${r.unit === 'seconds' ? 's' : 'Wdh.'}` : niceDay(r.date, SHORT_DATE))),
+        h('b', {}, bestText(r)))))
       : h('p', { class: 'hint' }, 'Noch keine Bestleistungen.'),
     h('h2', { class: 'label' }, 'Backup'),
     h('section', { class: 'card' },

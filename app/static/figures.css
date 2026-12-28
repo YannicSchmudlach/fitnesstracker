@@ -1,0 +1,2 @@
+/* Übungsbilder: füllen die Breite ihres Behälters, von der 64-px-Kachel bis zur ganzen Karte. */
+.exfig { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; }

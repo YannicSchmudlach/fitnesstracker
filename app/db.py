@@ -22,7 +22,7 @@ ALTER TABLE quests ADD COLUMN sort INTEGER;
 PRAGMA user_version = 2;
 """
 # Konten. Daten aus Version 1 haben user_id NULL, bis das erste Konto sie übernimmt.
-USER_TABLES = ("quests", "entries", "workouts", "templates")
+USER_TABLES = ("quests", "entries", "workouts", "templates", "plans")
 MIGRATION_3 = """
 CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, name_key TEXT NOT NULL UNIQUE, password TEXT NOT NULL);
 CREATE TABLE sessions(token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -39,7 +39,19 @@ CREATE INDEX entries_user ON entries(user_id);
 CREATE INDEX templates_user ON templates(user_id);
 PRAGMA user_version = 3;
 """
-JSON_COLUMNS = ("steps", "exercises")
+# Trainingspläne. plan ist ein Schlüssel aus plans.json oder "own-<id>".
+MIGRATION_4 = """
+CREATE TABLE plans(id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id), name TEXT NOT NULL, person TEXT,
+  days TEXT NOT NULL);
+CREATE INDEX plans_user ON plans(user_id);
+ALTER TABLE workouts ADD COLUMN plan TEXT;
+ALTER TABLE workouts ADD COLUMN plan_day TEXT;
+ALTER TABLE workouts ADD COLUMN core TEXT;
+ALTER TABLE users ADD COLUMN plan TEXT;
+ALTER TABLE users ADD COLUMN person TEXT;
+PRAGMA user_version = 4;
+"""
+JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
 
@@ -59,8 +71,9 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 3:
-            steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "") + MIGRATION_3
+        if version < 4:
+            steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
+            steps += (MIGRATION_3 if version < 3 else "") + MIGRATION_4
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

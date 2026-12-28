@@ -1,9 +1,11 @@
 """Spielregeln und Eingabeprüfung, ohne HTTP und SQL."""
 
+import json
 import re
 import unicodedata
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
@@ -21,6 +23,37 @@ BUILTIN_TEMPLATES = [
 ]
 
 
+PLANS = json.loads(Path(__file__).with_name("plans.json").read_text("utf-8"))
+CATALOG = PLANS["exercises"]
+BUILTIN_PLANS = {p["key"]: p for p in PLANS["plans"]}
+CORE = next(p for p in PLANS["plans"] if p["type"] == "core")
+CORE_DAYS = {d["key"] for d in CORE["days"]}
+START_DAYS = 14  # Einstiegsphase: Woche 1 und 2 ab dem ersten gespeicherten Training mit dem Plan
+PAUSE_DAYS = 28  # nach so langer Pause beginnt sie neu
+
+
+def plan_state(plan: dict, workouts: list, today: str) -> dict:
+    """Nächster Tag (nach dem zuletzt trainierten) und ob die Einstiegsphase noch läuft."""
+    uses = [(w["date"], w["id"], w.get("plan_day")) for w in workouts if w.get("plan") == plan["key"]]
+    if plan["key"] == CORE["key"]:  # auch an ein anderes Training angehängt
+        uses += [(w["date"], w["id"], w["core"]) for w in workouts if w.get("core")]
+    uses.sort(key=lambda u: u[:2])
+    days = [d["key"] for d in plan["days"]]
+    last = uses[-1][2] if uses else None
+    now = date.fromisoformat(today)
+    begin = previous = None
+    for used, *_ in uses:
+        used = date.fromisoformat(used)
+        if previous is None or (used - previous).days >= PAUSE_DAYS:
+            begin = used
+        previous = used
+    starter = previous is None or (now - previous).days >= PAUSE_DAYS or (now - begin).days < START_DAYS
+    return {
+        "next": days[(days.index(last) + 1) % len(days)] if last in days else days[0],
+        "starter": starter and not plan.get("own"),
+    }
+
+
 # Jedes neue Konto startet damit.
 DEFAULT_QUESTS = [
     {"name": "Kreatin", "kind": "check", "target": 1, "unit": "5 g", "steps": [], "period": "day"},
@@ -28,6 +61,7 @@ DEFAULT_QUESTS = [
     {"name": "Mobility Training", "kind": "check", "target": 1, "unit": "", "steps": [], "period": "week"},
     *({"name": name, "kind": "check", "target": 1, "unit": "", "steps": [], "period": "day"}
       for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
+    {"name": "Meditieren", "kind": "check", "target": 1, "unit": "", "steps": [], "period": "week"},
 ]
 
 
@@ -82,17 +116,28 @@ class Set(Model):
 class Exercise(Model):
     name: Name
     sets: list[Set] = Field(min_length=1, max_length=50)
+    unit: Literal["reps", "seconds"] = "reps"  # "seconds": reps sind Sekunden
+
+
+def _some_reps(exercises: list[Exercise]) -> None:
+    if not any(s.reps for e in exercises for s in e.sets):
+        raise ValueError("Mindestens ein Satz braucht Wiederholungen")
+
+
+Key = Annotated[str, Field(min_length=1, max_length=40)]
 
 
 class WorkoutData(Model):
     date: Day
     name: Name
     exercises: list[Exercise] = Field(min_length=1, max_length=40)
+    plan: Key | None = None
+    plan_day: Key | None = None
+    core: Key | None = None  # angehängter Core-Tag
 
     @model_validator(mode="after")
     def some_reps(self):
-        if not any(s.reps for e in self.exercises for s in e.sets):
-            raise ValueError("Mindestens ein Satz braucht Wiederholungen")
+        _some_reps(self.exercises)
         return self
 
 
@@ -154,6 +199,96 @@ class WorkoutIn(WorkoutData):
         return self
 
 
+class Partner(Model):
+    name: str = Field(max_length=100)
+    password: str = Field(min_length=1, max_length=128)
+    exercises: list[Exercise] = Field(min_length=1, max_length=40)
+    core: Key | None = None  # je Person: nur wer den Core-Tag trainiert hat
+
+    @model_validator(mode="after")
+    def some_reps(self):
+        _some_reps(self.exercises)
+        return self
+
+
+class DuoIn(WorkoutIn):
+    key: str = Field(min_length=1, max_length=64)  # ohne ihn legte ein zweiter Versuch doppelt an
+    partner: Partner
+
+
+def _catalog_key(value: str) -> str:
+    if value not in CATALOG:
+        raise ValueError("Unbekannte Übung")
+    return value
+
+
+CatalogKey = Annotated[str, AfterValidator(_catalog_key)]
+Person = Literal["m", "f"]
+
+
+class PlanExercise(Model):
+    exercise: CatalogKey | None = None  # aus dem Katalog, sonst frei benannt
+    name: str = Field("", max_length=60)
+    figure: CatalogKey | None = None  # Bild für eine frei benannte Übung
+    sets: int = Field(ge=1, le=20)
+    reps: list[Annotated[int, Field(ge=1, le=1000)]] = Field(min_length=2, max_length=2)
+    rest: int = Field(ge=0, le=900)
+    hint: str = Field("", max_length=300)
+    optional: bool = False
+    alternative: CatalogKey | None = None
+
+    @model_validator(mode="after")
+    def fits(self):
+        if not (self.exercise or self.name.strip()):
+            raise ValueError("Eine Übung hat noch keinen Namen")
+        if self.reps[0] > self.reps[1]:
+            raise ValueError("Wiederholungen: die erste Zahl darf nicht größer sein als die zweite")
+        return self
+
+
+class PlanDay(Model):
+    key: Key
+    name: Name
+    exercises: list[PlanExercise] = Field(min_length=1, max_length=40)
+
+
+class PlanData(Model):
+    name: Name
+    person: Person | None = None
+    days: list[PlanDay] = Field(min_length=1, max_length=7)
+
+    @model_validator(mode="after")
+    def unique_days(self):
+        if len({d.key for d in self.days}) != len(self.days):
+            raise ValueError("Jeder Tag braucht einen eigenen Schlüssel")
+        return self
+
+
+class Settings(Model):
+    plan: Key | None = None
+    person: Person | None = None
+
+
+def workout_row(workout: WorkoutData, exercises: list[Exercise] | None = None) -> dict:
+    """Spalten eines Trainings. Die Einheit wird nur gespeichert, wenn sie von Wiederholungen abweicht."""
+    row = workout.model_dump(include={"date", "name", "exercises", "plan", "plan_day", "core"})
+    if exercises is not None:
+        row["exercises"] = [e.model_dump() for e in exercises]
+    for exercise in row["exercises"]:
+        if exercise["unit"] == "reps":
+            del exercise["unit"]
+    return row
+
+
+def clean_refs(row: dict, own: set[str]) -> dict:
+    """Verweise auf unbekannte oder fremde Pläne fallen weg."""
+    if row["plan"] not in BUILTIN_PLANS and row["plan"] not in own:
+        row["plan"] = row["plan_day"] = None
+    if row["core"] not in CORE_DAYS:
+        row["core"] = None
+    return row
+
+
 class QuestIn(QuestData):
     today: Day
 
@@ -190,9 +325,16 @@ class BackupTemplate(TemplateData):
     id: Id
 
 
+class BackupPlan(PlanData):
+    id: Id
+
+
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2]
+    version: Literal[1, 2, 3]
+    plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
+    active_plan: Key | None = None
+    person: Person | None = None
     quests: list[BackupQuest] = Field(max_length=1000)
     entries: list[BackupEntry] = Field(max_length=100_000)
     workouts: list[BackupWorkout] = Field(max_length=20_000)
@@ -201,7 +343,8 @@ class Backup(Model):
 
 def check_backup(backup: Backup, today: str) -> None:
     """Prüft, was das Schema nicht kann: eindeutige IDs, Verweise, keine Zukunft."""
-    for label, rows in (("Quest", backup.quests), ("Workout", backup.workouts), ("Vorlage", backup.templates)):
+    for label, rows in (("Quest", backup.quests), ("Workout", backup.workouts), ("Vorlage", backup.templates),
+                        ("Plan", backup.plans)):
         if len({r.id for r in rows}) != len(rows):
             raise ValueError(f"{label}-ID doppelt vorhanden")
     keys = {(e.quest_id, e.date) for e in backup.entries}
@@ -314,25 +457,38 @@ def streaks(days: set[str], today: str) -> tuple[int, int]:
 
 
 def records(workouts: list) -> tuple[dict, dict, dict]:
-    """(neue Rekorde je Workout-ID, Bestleistung je Übung, Gewichtsverlauf je Übung)."""
-    fresh, best, history = {}, {}, {}
+    """(neue Rekorde je Workout-ID, Bestleistung je Übung, Verlauf je Übung).
+
+    Mit Gewicht zählt das höchste Gewicht, ohne Gewicht die meisten Wiederholungen bzw. Sekunden.
+    """
+    fresh, best, days = {}, {}, {}
     for w in sorted(workouts, key=lambda w: (w["date"], w["id"])):
-        tops: dict[str, tuple] = {}
+        tops: dict[tuple, tuple] = {}
         for exercise in w["exercises"]:
+            key = exercise["name"].casefold(), exercise.get("unit", "reps")
             for s in exercise["sets"]:
-                key = exercise["name"].casefold()
                 if s["reps"] > 0 and (key not in tops or (s["weight"], s["reps"]) > tops[key][:2]):
                     tops[key] = (s["weight"], s["reps"], exercise["name"])
         fresh[w["id"]] = []
         for key, (weight, reps, name) in tops.items():
-            if key in best and weight > best[key]["weight"]:
-                fresh[w["id"]].append({"name": name, "weight": weight})
-            if key not in best or weight > best[key]["weight"]:
-                best[key] = {"name": name, "weight": weight, "reps": reps, "date": w["date"]}
-            points = history.setdefault(key, {})
-            points[w["date"]] = max(weight, points.get(w["date"], 0))
-    named = {best[k]["name"]: [{"date": d, "weight": v} for d, v in p.items()] for k, p in history.items()}
-    return fresh, best, named
+            old = best.get(key)
+            new = old and (weight > old["weight"] or (weight == old["weight"] == 0 and reps > old["reps"]))
+            if new:
+                fresh[w["id"]].append({"name": name, "weight": weight, "reps": reps, "unit": key[1]})
+            if not old or new:
+                best[key] = {"name": name, "weight": weight, "reps": reps, "date": w["date"], "unit": key[1]}
+            points = days.setdefault(key, {})
+            points[w["date"]] = max((weight, reps), points.get(w["date"], (0, 0)))
+    history = {}
+    for key, points in days.items():
+        weighted, label = best[key]["weight"] > 0, best[key]["name"]
+        if label in history:  # derselbe Name einmal auf Zeit, einmal mit Wiederholungen
+            label += " (Sekunden)" if key[1] == "seconds" else " (Wdh.)"
+        history[label] = {
+            "kind": "kg" if weighted else key[1],
+            "points": [{"date": d, "value": v[0] if weighted else v[1]} for d, v in points.items()],
+        }
+    return fresh, best, history
 
 
 def summary(quests: list, entries: list, workouts: list, today: str) -> dict:

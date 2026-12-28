@@ -35,19 +35,47 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
 
 ## Umfang Version 2
 1. **Wochen-Quests**: Quests gelten täglich oder wöchentlich (Montag bis Sonntag). Wöchentliche sind immer Abhak-Quests
-   mit Ziel „n-mal pro Woche“ (1–7, höchstens ein Haken pro Tag). Vorgabe für alle: „Mobility Training“, 1× pro Woche.
+   mit Ziel „n-mal pro Woche“ (1–7, höchstens ein Haken pro Tag). Vorgabe für alle: „Mobility Training“ und
+   „Meditieren“, je 1× pro Woche.
    Auf „Heute“ stehen sie in einem eigenen Abschnitt mit Wochenfortschritt. Wird das Ziel geändert, gilt es für die ganze
    laufende Woche, gesetzte Haken zählen weiter, frühere Wochen bleiben unverändert.
 2. **Konten**: Registrieren und Anmelden mit Nutzername und Passwort, Abmelden. Keine E-Mail, daher Passwort-Reset nur
    per Befehl im Container. Jeder sieht und ändert nur eigene Daten. Neue Konten bekommen Kreatin, Wasser, Omega 3,
-   Vitamin D3, Vitamin B12 (täglich, ohne vorgegebene Dosis) und Mobility.
+   Vitamin D3, Vitamin B12 (täglich, ohne vorgegebene Dosis) sowie Mobility und Meditieren (wöchentlich).
    Daten aus Version 1 gehören dem **ersten** Konto, das sich registriert.
 3. **Bestenliste**: eigener Tab, „Diese Woche“ und „Gesamt“ nach XP, eigener Platz hervorgehoben. Andere sehen nur
    Nutzername, Level, XP und aktuelle Streak, nie Trainings oder Quests. Gleiche XP = gleicher Platz.
 
 Bewusst nicht dabei: Freunde/Gruppen, Ligen, Saisons, Profilbilder, Rollen/Admin, Schutz gegen Schummeln.
 
-Nicht geplant: KI-Kalorien, App-Blocker, Meditation, Buchzusammenfassungen, Hard Mode.
+## Umfang Version 3: Trainingspläne
+Vom Nutzer festgelegt:
+- Mehrere fertige Pläne, sowohl 3er-Split als auch Ganzkörper. Fertigen Plan nutzen **oder** eigenen erstellen.
+- Zielpersonen: Mann (185 cm, 76 kg, Rückkehrer nach sehr langer Pause) und Frau (152 cm, 45 kg).
+- Orte: Gym; Zuhause mit zwei Hanteln à 10 kg; Büro (nur Mann) mit genau diesen Übungen:
+  Push: Bankdrücken, Butterfly, Schrägbank, Trizepsdrücken, Schulterdrücken, Seitheben.
+  Pull: Rudern, Latzug, breites Rudern, Bizepscurls, manchmal Klimmzüge. Beine: Beinbeuger, Beinstrecker, Squats/Beinpresse.
+- Dazu Übungen ohne Gewicht, z. B. für den Bauch.
+- Duo-Workout: Mann und Frau trainieren zusammen.
+- Zu **jeder** Übung ein Beispielbild im Anime-Stil, die anstehende Übung wird gezeigt, am besten animiert.
+- Opus erstellt die Pläne, Sonnet baut sie ein, ein weiterer Opus prüft.
+
+Annahmen (von Claude, änderbar):
+- Erfahrung der Frau ist unbekannt, geplant wird wie für Einsteiger/Rückkehrer. Die Hanteln sind nicht verstellbar.
+- Pläne und Übungskatalog stehen als Daten in `app/plans.json`, nicht im Code. Körpermaße werden nicht gespeichert.
+- Ein Plan hat Trainingstage. Der aktive Plan schlägt den nächsten Tag vor (der nach dem zuletzt gespeicherten).
+- Einstiegsphase: Bei fertigen Plänen ist in den ersten 14 Tagen jede Übung einen Satz kürzer (mindestens 1). Sie beginnt
+  mit dem ersten Training des Plans und nach 28 oder mehr Tagen Pause erneut. Eigene Pläne haben keine Einstiegsphase.
+- Eigener Plan: leer beginnen oder einen fertigen kopieren und anpassen. Vorlagen aus Version 1 bleiben.
+- Geführtes Training: eine Übung nach der anderen mit Bild, Ziel (Sätze, Wiederholungen, Pause) und nächster Übung.
+- Duo an **einem** Gerät: beide wechseln sich satzweise ab, jeder mit eigenen Gewichten und ggf. eigener Variante.
+  Gespeichert wird in beide Konten, der Partner bestätigt dafür mit Name und Passwort. Als Gast wird nur das eigene gespeichert.
+- Übungen auf Zeit (Plank) zählen Sekunden statt Wiederholungen, Übungen ohne Gewicht brauchen keine kg-Angabe.
+- Übungsbilder sind eigene SVG-Zeichnungen (Mann und Frau), Start- und Endposition, bei `prefers-reduced-motion` ohne Bewegung.
+- Eigene Übungen ohne Katalogeintrag bekommen ein neutrales Bild oder eines, das man aus dem Katalog auswählt.
+- Die Pläne sind allgemeine Vorschläge, keine medizinische Beratung; ein kurzer Hinweis steht in der App.
+
+Nicht geplant: KI-Kalorien, App-Blocker, angeleitete Meditationen (nur die Abhak-Quest), Buchzusammenfassungen, Hard Mode.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

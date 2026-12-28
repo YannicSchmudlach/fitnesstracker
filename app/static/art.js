@@ -137,6 +137,17 @@ const DETAILS = {
     ${limb('M92 92Q90 72 101 54', 24)}${limb('M100 56Q90 36 92 12', 8)}${limb('M106 58Q126 40 122 12', 8)}
     <circle cx="111" cy="38" r="12" fill="${SKIN}" ${rim}/>${shape('M98 38Q98 22 114 24Q124 26 124 34Q112 30 108 36L100 46z', INK, rim)}
     ${line('M142 46q22 14 22 40M157 80l7 8 6-9M56 44Q38 58 36 82M45 74l-9 9-7-10', RIM, 2.5)}`,
+  // Schneidersitz von vorn, Hände auf den Knien.
+  meditate: () => `<circle cx="100" cy="62" r="52" fill="none" stroke="#f3ead9" stroke-width="1.6" opacity=".45" stroke-dasharray="4 7"/>
+    ${shape('M24 132Q100 116 176 132Q184 146 160 146H40Q16 146 24 132z', INK, rim)}
+    ${limb('M88 106L46 122 104 130', 17)}${limb('M112 106L154 122 96 130', 17)}
+    ${limb('M82 66L62 92 52 113', 9)}${limb('M118 66L138 92 148 113', 9)}
+    ${shape('M80 58Q100 50 120 58L115 86 118 112H82L85 86z', MID, rim)}${line('M92 57Q100 66 108 57', SKIN, 3)}
+    <circle cx="52" cy="114" r="5" fill="${SKIN}" ${rim}/><circle cx="148" cy="114" r="5" fill="${SKIN}" ${rim}/>
+    ${rounded(95, 44, 10, 13, 3, SKIN)}<circle cx="100" cy="8" r="8" fill="${INK}" ${rim}/>
+    <ellipse cx="100" cy="33" rx="14" ry="16" fill="${SKIN}" ${rim}/>${shape('M84 38Q80 14 100 13Q120 14 116 38Q112 26 101 23Q90 26 84 38z', INK, rim)}
+    ${line('M91 35q3 3 6 0M103 35q3 3 6 0M97 43q3 2 6 0', INK, 1.8)}
+    ${line('M22 70q8-7 0-14t0-14M178 70q-8-7 0-14t0-14', RIM, 2.5)}`,
   water: () => `${shape('M62 18H142L132 136Q130 144 120 144H84Q74 144 72 136z', '#0e3f55', 'stroke="#9fe0f7" stroke-width="2.5"')}
     ${shape('M67 56Q84 46 102 56T137 54L131 135Q129 140 120 140H84Q75 140 73 135z', '#2b9cc7')}
     ${shape('M67 56Q84 46 102 56T137 54Q120 66 102 60T67 56z', '#9fe0f7')}
@@ -167,9 +178,10 @@ const DETAILS = {
     ${shape('M101 126c-11-3-14-15-5-27 1 6 4 7 7 7-1-13 4-19 11-25-1 13 12 18 9 31-2 10-11 16-22 14z', '#ffd9a0')}`,
 };
 
-const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', mobility: '#c2417a', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
-const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', mobility: 'stretch', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
+const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', mobility: '#c2417a', meditate: '#6a4fc4', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
+const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', mobility: 'stretch', meditate: 'lotus', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
 const kindOf = (q) => (/mobil|dehn|stretch|yoga/i.test(q.name) ? 'mobility'
+  : /medit|achtsam/i.test(q.name) ? 'meditate'
   : /kreatin|creatin|protein|supplement/i.test(q.name) ? 'creatine'
   : /omega/i.test(q.name) ? 'omega'
   : /b12/i.test(q.name) ? 'b12'
@@ -190,6 +202,7 @@ export function questArt(quest) {
 // Liniensymbole in einheitlichem Stil, die Farbe kommt aus der Klasse.
 const ICONS = {
   stretch: 'M14.500 3a2 2 0 100 4 2 2 0 000-4zM13 9l-2 6 6 1v5M11 15l-4 5H3M7 4l6 5 7-1',
+  lotus: 'M12 3a2 2 0 100 4 2 2 0 000-4zM12 10v5M12 10l-5 3-2 4M12 10l5 3 2 4M7 20h10l-5-5z',
   flame: 'M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-2 1-4 2-5 0 2 1 3 2 3-1-4 0-7 2-9z',
   drop: 'M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.500 3-7 6-11z',
   bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',

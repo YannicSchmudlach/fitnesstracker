@@ -2,6 +2,7 @@ import { heroArt, icon, questArt, questIcon } from './art.js';
 import { showAuth } from './auth.js';
 import { showBoard } from './board.js';
 import { showProgress } from './progress.js';
+import { leavePlans } from './plans.js';
 import { loadDraft, showTraining } from './training.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, today, weekStart } from './ui.js';
 
@@ -240,6 +241,11 @@ async function start() {
   document.body.classList.remove('guest');
   addEventListener('hashchange', () => { document.querySelectorAll('dialog').forEach((d) => d.close()); render(); scrollTo(0, 0); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !location.hash.startsWith('#training')) render(); });
+  $('.tabs a[href="#training"]').addEventListener('click', () => {
+    if (location.hash !== '#training' || !leavePlans()) return;
+    render();
+    scrollTo(0, 0);
+  });
   render();
 }
 start();

@@ -225,7 +225,7 @@ def test_every_data_route_needs_a_session(api):
         path = getattr(route, "path", "")
         if path.startswith("/api/") and path not in public:
             for method in route.methods:
-                url = path.replace("{quest_id}", "1").replace("{workout_id}", "1").replace("{template_id}", "1")
+                url = path.replace("{quest_id}", "1").replace("{workout_id}", "1").replace("{template_id}", "1").replace("{plan_id}", "1")
                 response = anonymous.request(method, url, headers=JSON, content="{}")
                 assert response.status_code == 401, (method, path)
                 checked += 1
@@ -310,4 +310,4 @@ def test_new_accounts_get_supplements(monkeypatch):
             result = day(first, T, T)
             names = [q["name"] for q in result["quests"]]
             assert names == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12"]
-            assert [q["name"] for q in result["weekly"]] == ["Mobility Training"]
+            assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Meditieren"]
