@@ -319,11 +319,29 @@ dialog .push-left { grid-column: 1 / -1; order: 1; margin: 6px 0 0; }
 .numbers input { text-align: center; padding-inline: 4px; }
 .end2 { justify-content: flex-end; }
 .dayname { flex-wrap: nowrap; margin-bottom: 10px; }
-.picker input { margin-bottom: 8px; }
-.picker ul { max-height: 46vh; overflow-y: auto; display: grid; gap: 6px; }
-.picker ul .exrow { width: 100%; padding: 6px; background: none; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
-.picker .custom { flex-wrap: nowrap; }
-.picker .custom input { margin: 0; }
+/* Auswahl: feste Höhe, nur die Liste scrollt. */
+.picker[open] { display: flex; flex-direction: column; height: 94vh; height: 94dvh; max-height: none; }
+.picker > * { flex: none; }
+.picker input { margin-bottom: 6px; }
+.picker h2 { margin-bottom: 8px; }
+.picker .row { margin: 0 0 6px; }
+.picker .groups { flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin-inline: -4px; }
+.picker .groups .pill { flex: none; }
+.picker .muscles { flex-wrap: nowrap; }
+.picker .muscles select { flex: 1; margin: 0; }
+.picker .muscles .mono { white-space: nowrap; }
+.picker ul { flex: 1 1 0; min-height: 150px; overflow-y: auto; display: grid; align-content: start; gap: 6px; padding: 3px; }
+.picker li { display: flex; align-items: center; gap: 6px; }
+.picker ul .exrow { flex: 1; min-width: 0; padding: 6px; background: none; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.picker .custom input { margin-bottom: 0; }
+/* Schmal am Handy: „Lendenwirbelsäule“ soll nicht mitten im Wort brechen. */
+.picker li .fig.thumb { width: 64px; height: 64px; }
+.picker li strong { hyphens: auto; }
+.picker li .mono { font-size: .65rem; letter-spacing: 0; }
+.howto .fig { margin-bottom: 8px; }
+.howto .row.end { position: sticky; bottom: -18px; margin: 6px 0 -18px; padding: 10px 0 18px; background: var(--card); }
+@media (min-width: 700px) { .picker .groups { flex-wrap: wrap; } }
+.picker .custom { flex-wrap: nowrap; margin-top: 6px; }
 .stepper { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
 .stepper .pill { min-width: 44px; min-height: 44px; padding-inline: 6px; }
 .stepper .pill.ok { border-color: var(--ok); color: var(--ok); }

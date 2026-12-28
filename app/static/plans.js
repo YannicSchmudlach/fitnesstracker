@@ -1,6 +1,6 @@
 // Pläne im Tab Training: ansehen, nutzen, eigene bauen.
 import { render } from './app.js';
-import { fig, P, PERSON, person, personPills, setPerson, span, targetText } from './catalog.js';
+import { careInfo, fig, howTo, P, PERSON, person, personPills, setPerson, targetText } from './catalog.js';
 import { duoStart, startDay } from './guided.js';
 import { $, api, ask, attempt, h, modal, once, toast } from './ui.js';
 
@@ -39,7 +39,7 @@ const go = async (next) => { showPlansPage(next); await render(); scrollTo(0, 0)
 
 const PLACES = { gym: 'Gym', home: 'Zuhause', office: 'Büro', any: 'Überall' };
 const WHO = { all: 'Für alle', m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
-const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch' };
+const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility' };
 const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
   [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.active === plan.key && '✓ Aktiv']
@@ -156,8 +156,7 @@ function detail(plan) {
       }, 'Löschen'))),
     (duo || !plan.for || plan.for === 'all') && personPills(who, async (p) => { await attempt(() => setPerson(p)); render(); }, duo ? 'Allein trainiere ich als' : 'Figur'),
     plan.start_phase && h('p', { class: 'notice' }, h('strong', {}, state.starter ? 'Einstiegsphase läuft. ' : 'Einstieg: '), plan.start_phase),
-    h('details', { class: 'card info' }, h('summary', {}, 'Aufwärmen & Steigerung'),
-      h('div', {}, h('p', {}, h('strong', {}, 'Aufwärmen: '), P.warmup), h('p', {}, h('strong', {}, 'Steigerung: '), P.progression))),
+    careInfo(plan),
     plan.days.map((d) => h('section', { class: 'planday' },
       h('h2', {}, d.name),
       h('p', { class: 'mono' }, [d.minutes && `ca. ${d.minutes} Min.`, `${d.exercises.length} ${d.exercises.length === 1 ? 'Übung' : 'Übungen'}`, plan.days.length > 1 && state.next === d.key && 'Als Nächstes dran'].filter(Boolean).join(' · ')),
@@ -174,7 +173,7 @@ function detail(plan) {
 
 const newKey = () => crypto.randomUUID().slice(0, 8);
 const newDay = (n) => ({ key: newKey(), name: `Tag ${n}`, exercises: [] });
-const blank = (exercise, name = '') => ({ exercise, name, figure: null, sets: 3, reps: P.exercises[exercise]?.unit === 'seconds' ? [20, 45] : [8, 12], rest: 90, hint: '', optional: false, alternative: null });
+const blank = (exercise, name = '') => ({ exercise, name, figure: null, sets: P.exercises[exercise]?.group === 'mobility' ? 2 : 3, reps: P.exercises[exercise]?.unit === 'seconds' ? [20, 45] : [8, 12], rest: P.exercises[exercise]?.group === 'mobility' ? 30 : 90, hint: '', optional: false, alternative: null });
 
 /** Ein fertiger Plan als eigener; aus Duo-Plänen wird die Seite der Person. */
 function copyOf(plan, name = `${plan.name} (Kopie)`.slice(0, 60)) {
@@ -199,31 +198,106 @@ function edit(key, plan) {
   return go({ name: 'edit', key, plan, original: JSON.stringify(plan) });
 }
 
+const GROUPS = { '': 'Alle', mobility: 'Mobility', push: 'Push', pull: 'Pull', legs: 'Beine', core: 'Rumpf', full: 'Ganzkörper' };
+const chosen = { group: '', cali: false, home: false, muscle: '' }; // Filter bleiben bis zum Neuladen, der Suchtext nicht
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');
+/** Beide Schreibweisen, damit „Hüfte“, „Huefte“ und „hufte“ gleich viel finden. */
+const index = (s) => `${fold(s)} ${fold(s.replace(/[äöü]/gi, '$&e'))}`;
+
+/** Übung ansehen, bevor man sie nimmt. Liegt über der Auswahl, die so unverändert bleibt. */
+function preview(key, who, take) {
+  const e = P.exercises[key];
+  const dialog = modal('sheet howto info',
+    h('h2', {}, e.name),
+    fig(key, who, 'big', e.name),
+    h('p', { class: 'mono' }, [e.muscles.join(', '), e.per_side && 'je Seite', e.unit === 'seconds' && 'auf Zeit'].filter(Boolean).join(' · ')),
+    e.load_hint && h('p', { class: 'hint' }, `kg: ${e.load_hint}`),
+    h('div', {}, howTo(e)),
+    h('div', { class: 'row end' },
+      h('button', { type: 'button', class: 'btn ghost', autofocus: true, onclick: () => dialog.close() }, 'Zurück'),
+      h('button', { type: 'button', class: 'btn', onclick: () => { dialog.close(); take(); } }, 'Übernehmen')));
+  dialog.scrollTop = 0;
+}
+
 /** Übung aus dem Katalog wählen. custom: auch frei benennen. Liefert {exercise, name} oder null. */
 export function pickExercise(who, custom) {
   return new Promise((resolve) => {
     let picked = null;
     const choose = (value) => { picked = value; dialog.close(); };
-    const items = Object.entries(P.exercises).map(([key, e]) => h('li', {},
-      h('button', { type: 'button', class: 'exrow', onclick: () => choose({ exercise: key, name: '' }) },
-        fig(key, who, 'thumb'), h('span', {}, h('strong', {}, e.name), h('span', { class: 'mono' }, e.muscles.join(', '))))));
+    const all = Object.entries(P.exercises);
+    const items = all.map(([key, e]) => {
+      const take = () => choose({ exercise: key, name: '' });
+      return h('li', {},
+        h('button', { type: 'button', class: 'exrow', onclick: take },
+          h('div', { class: 'fig thumb', 'data-ex': key }), h('span', {}, h('strong', {}, e.name), h('span', { class: 'mono' }, e.muscles.join(', ')))),
+        h('button', { type: 'button', class: 'square', 'aria-label': `${e.name} ansehen`, onclick: () => preview(key, who, take) }, 'i'));
+    });
+    const texts = all.map(([, e]) => index(`${e.name} ${e.muscles.join(' ')}`));
+    const list = h('ul', {}, items);
+    const count = h('p', { class: 'mono', 'aria-live': 'polite' });
+    const muscle = h('select', { 'aria-label': 'Muskel oder Region', onchange: () => { chosen.muscle = muscle.value; apply(); } });
+    const empty = h('div', { class: 'center' }, h('p', { class: 'hint' }, 'Keine Übung passt zu Suche und Filtern.'),
+      h('button', {
+        type: 'button', class: 'pill',
+        onclick: () => { Object.assign(chosen, { group: '', cali: false, home: false, muscle: '' }); search.value = ''; apply(); search.focus(); },
+      }, 'Filter zurücksetzen'));
+    const pill = (label, pressed, toggle) => {
+      const el = h('button', { type: 'button', class: 'pill', onclick: () => { toggle(); apply(); } }, label);
+      el.sync = () => el.setAttribute('aria-pressed', String(pressed()));
+      return el;
+    };
+    const groups = Object.entries(GROUPS).map(([value, label]) => pill(label, () => chosen.group === value, () => { chosen.group = value; }));
+    const flags = [['cali', 'Calisthenics'], ['home', 'Zuhause']].map(([f, label]) => pill(label, () => chosen[f], () => { chosen[f] = !chosen[f]; }));
+    const apply = () => {
+      for (const el of [...groups, ...flags]) el.sync();
+      const base = all.map(([, e]) => (!chosen.group || e.group === chosen.group)
+        && (!chosen.cali || !!e.calisthenics)
+        && (!chosen.home || e.places.includes('home')));
+      const muscles = [...new Set(all.flatMap(([, e], i) => (base[i] ? e.muscles : [])))].sort((a, b) => a.localeCompare(b, 'de'));
+      if (!muscles.includes(chosen.muscle)) chosen.muscle = '';
+      muscle.replaceChildren(new Option('Alle Regionen', ''), ...muscles.map((m) => new Option(m)));
+      muscle.value = chosen.muscle;
+      const words = fold(search.value).split(/\s+/);
+      let hits = 0;
+      all.forEach(([, e], i) => {
+        const show = base[i] && (!chosen.muscle || e.muscles.includes(chosen.muscle)) && words.every((word) => texts[i].includes(word));
+        items[i].hidden = !show;
+        hits += show;
+      });
+      count.textContent = `${hits} ${hits === 1 ? 'Übung' : 'Übungen'}`;
+      empty.hidden = hits > 0;
+      list.scrollTop = 0;
+    };
     const search = h('input', {
       type: 'search', placeholder: 'Übung oder Muskel suchen', 'aria-label': 'Übung suchen', autofocus: true,
-      oninput: () => {
-        const q = search.value.trim().toLowerCase();
-        Object.values(P.exercises).forEach((e, i) => { items[i].hidden = !`${e.name} ${e.muscles.join(' ')}`.toLowerCase().includes(q); });
-      },
+      oninput: () => apply(),
     });
     const name = h('input', { maxlength: 60, placeholder: 'Eigener Name', 'aria-label': 'Name einer eigenen Übung' });
     const add = () => name.value.trim() && choose({ exercise: null, name: name.value.trim() });
-    name.onkeydown = (e) => { if (e.key === 'Enter') add(); };
+    // preventDefault: sonst drückt dasselbe Enter nach dem Schließen wieder „+ Übung“.
+    name.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
     const dialog = modal('sheet picker',
       h('h2', {}, custom ? 'Übung hinzufügen' : 'Bild wählen'),
       search,
-      h('ul', {}, items),
+      h('div', { class: 'row groups', role: 'group', 'aria-label': 'Bereich' }, groups),
+      h('div', { class: 'row', role: 'group', 'aria-label': 'Weitere Filter' }, flags),
+      h('div', { class: 'row muscles' }, muscle, count),
+      empty,
+      list,
       custom && h('div', { class: 'row custom' }, name, h('button', { type: 'button', class: 'btn ghost', onclick: add }, 'Eigene anlegen')),
       h('button', { type: 'button', class: 'btn ghost wide', onclick: () => dialog.close() }, 'Abbrechen'));
-    dialog.addEventListener('close', () => resolve(picked));
+    // Bilder erst zeichnen, wenn die Zeile in die Nähe kommt: hunderte SVGs auf einmal stocken am Handy.
+    const near = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        target.replaceWith(fig(target.dataset.ex, who));
+      }
+    }, { root: list, rootMargin: '200px' });
+    apply();
+    groups[Object.keys(GROUPS).indexOf(chosen.group)].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    for (const box of list.querySelectorAll('[data-ex]')) near.observe(box);
+    dialog.addEventListener('close', () => { near.disconnect(); resolve(picked); });
   });
 }
 
@@ -262,6 +336,7 @@ function editor() {
       h('div', { class: 'exrow' }, fig(x.exercise ?? x.figure, who, 'thumb', name),
         h('div', {},
           e ? h('strong', {}, name) : bind(x, 'name', { maxlength: 60, 'aria-label': 'Name der Übung', 'data-key': `${id}name` }),
+          e?.per_side && h('span', { class: 'mono' }, 'Werte je Seite'),
           !e && h('button', {
             class: 'pill', 'data-key': `${id}fig`,
             onclick: async () => {

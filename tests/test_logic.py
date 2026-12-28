@@ -41,6 +41,13 @@ def test_streak_month_change_and_deleted_quest():
     assert logic.streak_days(quests, {(1, "2026-01-31")}, []) == set()
 
 
+def test_assisted_exercises_have_no_records():
+    name = "Klimmzugmaschine (unterstützt)"
+    workouts = [{"id": i, "date": f"2026-03-0{i}", "exercises": [{"name": n, "sets": [{"weight": w, "reps": 5}]}]}
+                for i, (n, w) in enumerate([(name, 20), (name.upper(), 40)], 1)]
+    assert logic.records(workouts) == ({1: [], 2: []}, {}, {})
+
+
 def test_records():
     fresh, best, history = logic.records([
         workout(1, "2026-01-01", (60, 5)),

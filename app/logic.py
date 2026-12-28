@@ -25,6 +25,8 @@ BUILTIN_TEMPLATES = [
 
 PLANS = json.loads(Path(__file__).with_name("plans.json").read_text("utf-8"))
 CATALOG = PLANS["exercises"]
+# Unterstützungsgewicht: mehr ist leichter, also weder Rekord noch Verlauf.
+ASSISTED = {e["name"].casefold() for e in CATALOG.values() if e.get("assisted")}
 BUILTIN_PLANS = {p["key"]: p for p in PLANS["plans"]}
 CORE = next(p for p in PLANS["plans"] if p["type"] == "core")
 CORE_DAYS = {d["key"] for d in CORE["days"]}
@@ -50,7 +52,7 @@ def plan_state(plan: dict, workouts: list, today: str) -> dict:
     starter = previous is None or (now - previous).days >= PAUSE_DAYS or (now - begin).days < START_DAYS
     return {
         "next": days[(days.index(last) + 1) % len(days)] if last in days else days[0],
-        "starter": starter and not plan.get("own"),
+        "starter": starter and not plan.get("own") and plan.get("type") != "mobility",
     }
 
 
@@ -511,12 +513,15 @@ def records(workouts: list) -> tuple[dict, dict, dict]:
     """(neue Rekorde je Workout-ID, Bestleistung je Übung, Verlauf je Übung).
 
     Mit Gewicht zählt das höchste Gewicht, ohne Gewicht die meisten Wiederholungen bzw. Sekunden.
+    Unterstützte Übungen (ASSISTED) zählen nicht.
     """
     fresh, best, days = {}, {}, {}
     for w in sorted(workouts, key=lambda w: (w["date"], w["id"])):
         tops: dict[tuple, tuple] = {}
         for exercise in w["exercises"]:
             key = exercise["name"].casefold(), exercise.get("unit", "reps")
+            if key[0] in ASSISTED:
+                continue
             for s in exercise["sets"]:
                 if s["reps"] > 0 and (key not in tops or (s["weight"], s["reps"]) > tops[key][:2]):
                     tops[key] = (s["weight"], s["reps"], exercise["name"])

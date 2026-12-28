@@ -11,6 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import auth, db, logic, withings
@@ -66,6 +67,7 @@ async def guard(request: Request, call_next):
 
 
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", os.environ.get("IRON_ARC_HOST") or "localhost"])
+app.add_middleware(GZipMiddleware)
 
 
 @app.exception_handler(RequestValidationError)
@@ -432,6 +434,11 @@ def get_leaderboard(user: User, today: logic.Day):
     )
 
 
+@app.get("/api/exercises")
+def get_exercises(user: User):
+    return {k: {f: v for f, v in e.items() if f != "figure"} for k, e in logic.CATALOG.items()}
+
+
 @app.get("/api/plans")
 def get_plans(user: User, today: logic.Day):
     with db.connect() as con:
@@ -443,8 +450,7 @@ def get_plans(user: User, today: logic.Day):
         for p in own
     ]
     return {
-        **{k: logic.PLANS[k] for k in ("note", "warmup", "progression")},
-        "exercises": {k: {f: v for f, v in e.items() if f != "figure"} for k, e in logic.CATALOG.items()},
+        **{k: logic.PLANS[k] for k in ("note", "warmup", "progression", "mobility")},
         "plans": plans,
         "state": {p["key"]: logic.plan_state(p, workouts, today) for p in plans},
         "core": logic.CORE["key"],

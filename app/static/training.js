@@ -1,8 +1,8 @@
 import { render, setChips } from './app.js';
 import { bannerArt, icon } from './art.js';
-import { bestText, keyByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
+import { bestText, infoByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
 import { duoStart, guidedView, toDuo } from './guided.js';
-import { activeCard, detachPlanDraft, loadPlanDraft, plansPage, showPlansPage } from './plans.js';
+import { activeCard, detachPlanDraft, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, today, toast } from './ui.js';
 
 const LEGACY_KEY = 'iron-arc-draft'; // Entwurf aus der Zeit ohne Konten
@@ -313,12 +313,14 @@ export const textInput = (target, field, props) => h('input', {
 });
 
 /** Zeilen für die Sätze einer Übung. key: data-key-Anfang, z. B. "e0". */
-export function setRows(exercise, key, { weight = true, label = exercise.name } = {}) {
+export function setRows(exercise, key, { label = exercise.name } = {}) {
   const seconds = exercise.unit === 'seconds';
-  const kg = weight || exercise.sets.some((s) => s.weight);
+  const info = infoByName(exercise.name);
+  const kg = info?.load !== 'bodyweight' || exercise.sets.some((s) => s.weight);
+  const count = `${seconds ? 'Sek.' : 'Wdh.'}${info?.per_side ? ' je Seite' : ''}`;
   const cls = kg ? 'setrow' : 'setrow nokg';
   return [
-    h('div', { class: `${cls} mono` }, h('span', {}, 'Satz'), kg && h('span', {}, 'kg'), h('span', {}, seconds ? 'Sek.' : 'Wdh.'), h('span')),
+    h('div', { class: `${cls} mono` }, h('span', {}, 'Satz'), kg && h('span', {}, 'kg'), h('span', {}, count), h('span')),
     exercise.sets.map((set, j) => h('div', { class: cls },
       h('b', {}, String(j + 1)),
       kg && textInput(set, 'weight', { inputmode: 'decimal', maxlength: 8, placeholder: '0', 'aria-label': `${label} Satz ${j + 1} Gewicht in kg`, 'data-key': `${key}s${j}` }),
@@ -369,14 +371,21 @@ function editor() {
   const card = (exercise, i) => {
     const last = h('p', { class: 'hint' }, lastValues(exercise.name, exercise.unit));
     const name = textInput(exercise, 'name', { list: 'exercise-names', maxlength: 60, placeholder: 'Name der Übung', 'aria-label': `Übung ${i + 1}`, 'data-key': `e${i}`, class: 'exname' });
-    const rows = h('div', {}, setRows(exercise, `e${i}`));
+    const body = () => {
+      const e = infoByName(exercise.name);
+      return [e?.load === 'optional' && h('p', { class: 'hint' }, `kg: ${e.load_hint}`), setRows(exercise, `e${i}`)].flat(Infinity).filter(Boolean);
+    };
+    const rows = h('div', {}, body());
+    const look = () => { const e = infoByName(exercise.name); return `${exercise.unit ?? 'reps'} ${e?.load} ${!!e?.per_side}`; };
+    let shown = look();
     name.addEventListener('input', () => {
       const unit = unitByName(name.value);
       last.textContent = lastValues(name.value, unit);
-      if (unit === (exercise.unit ?? 'reps')) return;
       exercise.unit = unit;
       store();
-      rows.replaceChildren(...setRows(exercise, `e${i}`).flat());
+      if (look() === shown) return;
+      shown = look();
+      rows.replaceChildren(...body());
     });
     return h('li', { class: 'exercise' },
       h('div', { class: 'row' }, name, h('button', {
@@ -403,7 +412,14 @@ function editor() {
     h('ul', { class: 'exercises' }, draft.exercises.map(card)),
     h('button', {
       class: 'btn ghost wide', 'data-key': 'addex', disabled: draft.exercises.length >= 40,
-      onclick: () => { draft.exercises.push(newExercise()); redraw(`e${draft.exercises.length - 1}`); },
+      onclick: async () => {
+        const pick = await pickExercise(person(draft.person), true);
+        if (!pick) return;
+        draft.exercises = draft.exercises.filter((e) => e.name || e.sets.some((s) => s.weight || s.reps)); // unberührte Leerzeile ersetzen
+        draft.exercises.push(newExercise(P.exercises[pick.exercise]?.name ?? pick.name));
+        // Aus dem Katalog steht der Name fest: auf „+ Satz“, damit am Handy keine Tastatur aufspringt.
+        redraw(`e${draft.exercises.length - 1}${pick.exercise ? 'add' : ''}`);
+      },
     }, '+ Übung'),
     !draft.id && h('button', { class: 'btn ghost wide', 'data-key': 'duo', onclick: () => duoStart(null, toDuo) }, 'Zu zweit trainieren'),
     draftActions(),

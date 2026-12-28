@@ -1,7 +1,6 @@
 // Geführtes Training (eine Übung im Mittelpunkt), allein oder zu zweit an einem Gerät.
-import { render } from './app.js';
-import { fig, keyByName, P, PERSON, person, personPills, setPerson, targetText } from './catalog.js';
-import { draft, draftActions, emptySets, lastValues, metaRow, redraw, setRows, start, store } from './training.js';
+import { careInfo, fig, howTo, isMobility, keyByName, P, PERSON, person, personPills, setPerson, targetText } from './catalog.js';
+import { draft, draftActions, emptySets, lastValues, metaRow, redraw, setRows, start } from './training.js';
 import { $, api, ask, attempt, h, modal, today, toast } from './ui.js';
 
 const fewer = (sets, starter) => (starter ? Math.max(1, sets - 1) : sets);
@@ -12,7 +11,7 @@ function item(x, rest, starter) {
   const unit = e?.unit ?? 'reps';
   const out = {
     name: e?.name ?? x.name, unit, sets: emptySets(fewer(x.sets, starter)),
-    t: { figure: x.exercise ?? x.figure ?? null, reps: x.reps, rest, hint: x.hint ?? '', optional: !!x.optional },
+    t: { figure: x.exercise ?? x.figure ?? keyByName(x.name), reps: x.reps, rest, hint: x.hint ?? '', optional: !!x.optional },
   };
   if (x.alternative) out.t.alt = item({ ...x, exercise: x.alternative, name: '', alternative: null, hint: '', optional: false }, rest, starter);
   return out;
@@ -38,8 +37,8 @@ export async function startDay(plan, dayKey, duo) {
     exercises: sideItems(plan, day, who, starter),
     ...(duo && { duo: { ...duo, show: duo.side === 'm' ? 0 : 1 }, other: sideItems(plan, day, other(who), starter) }),
   });
-  // Wer ohne aktiven Plan loslegt, bekommt diesen als Plan.
-  if (started && !P.active && await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) P.active = plan.key;
+  // Wer ohne aktiven Plan loslegt, bekommt diesen als Plan. Mobility nicht: ein Warm-up wäre sonst der Hauptplan.
+  if (started && !P.active && !isMobility(plan) && await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) P.active = plan.key;
 }
 
 /** Fragt Partnername und Seite ab. */
@@ -126,7 +125,7 @@ function card(i, who) {
     !who && h('p', { class: 'hint' }, last),
     pickWeight && h('p', { class: 'hint' }, `Wähle ein Gewicht, bei dem am Satzende noch ${draft.starter ? 'etwa 4' : '2–3'} saubere Wiederholungen möglich wären.`),
     info?.load_hint && h('p', { class: 'hint' }, `kg: ${info.load_hint}`),
-    setRows(exercise, `${prefix}${i}`, { weight: info?.load !== 'bodyweight', label: owner ? `${owner}: ${exercise.name}` : exercise.name }),
+    setRows(exercise, `${prefix}${i}`, { label: owner ? `${owner}: ${exercise.name}` : exercise.name }),
     h('div', { class: 'row' },
       t.alt && h('button', {
         class: 'pill', 'data-key': `${prefix}${i}swap`,
@@ -134,7 +133,7 @@ function card(i, who) {
       }, `Tauschen: ${t.alt.name}`),
       t.optional && !who && h('button', { class: 'pill', onclick: () => jump(i + 1) }, 'Überspringen')),
     info && h('details', { class: 'info' }, h('summary', { 'data-key': `${prefix}${i}how` }, 'So geht’s'),
-      h('div', {}, h('ol', {}, info.steps.map((s) => h('li', {}, s))), h('p', {}, h('strong', {}, 'Häufigster Fehler: '), info.mistake))));
+      h('div', {}, howTo(info))));
 }
 
 function jump(i) {
@@ -204,8 +203,7 @@ export function guidedView() {
     h('p', { class: 'mono accent' }, [plan?.name ?? 'Laufende Session', draft.duo && `Duo mit ${draft.duo.partner}`].filter(Boolean).join(' · ')),
     metaRow(),
     draft.starter && h('p', { class: 'notice' }, 'Einstiegsphase (Woche 1–2): je Übung ein Satz weniger. Lass dir noch etwa 4 Wiederholungen Reserve.'),
-    i === 0 && h('details', { class: 'card info' }, h('summary', { 'data-key': 'warmup' }, 'Aufwärmen & Steigerung'),
-      h('div', {}, h('p', {}, P.warmup), h('p', {}, P.progression))),
+    i === 0 && careInfo(plan),
     !draft.duo && !draft.person && personPills(who, async (p) => { await attempt(() => setPerson(p)); redraw(`person-${p}`); }),
     h('nav', { class: 'stepper', 'aria-label': 'Übungen' }, draft.exercises.map((e, k) => h('button', {
       class: `pill${done(k) ? ' ok' : ''}`, 'data-key': `step${k}`, 'aria-current': k === i ? 'step' : null,
@@ -222,7 +220,7 @@ export function guidedView() {
     h('div', { class: 'row stepnav' },
       h('button', { class: 'btn ghost', 'data-key': 'back1', disabled: i === 0, onclick: () => jump(i - 1) }, '‹ Zurück'),
       h('button', { class: 'btn', 'data-key': 'next1', disabled: i === count - 1, onclick: () => jump(i + 1) }, 'Weiter ›')),
-    !draft.core && !draft.id && plan?.key !== P.core && coreAppend(),
+    !draft.core && !draft.id && plan?.key !== P.core && !isMobility(plan) && coreAppend(),
     draftActions(),
   ].flat().filter(Boolean);
 

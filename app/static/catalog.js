@@ -4,7 +4,11 @@ import { exerciseFigure } from './figures.js';
 import { $, api, h, num, today } from './ui.js';
 
 export let P = { exercises: {}, plans: [], state: {} };
-export const loadPlans = async () => { P = await api(`/api/plans?today=${today()}`); };
+let exercises; // der Katalog ist groß und ändert sich nicht: einmal je Seitenaufruf
+export const loadPlans = async () => {
+  const [plans, catalog] = await Promise.all([api(`/api/plans?today=${today()}`), exercises ?? api('/api/exercises')]);
+  P = { ...plans, exercises: exercises = catalog };
+};
 
 // Namen aus den Vorlagen von Version 1: nur das Bild wird zugeordnet, der Name bleibt.
 const ALIASES = { schrägbankdrücken: 'schraegbank', kniebeugen: 'squats', 'rumänisches kreuzheben': 'rumaenisches-kreuzheben-kurzhanteln' };
@@ -12,12 +16,31 @@ export function keyByName(name) {
   const n = name.trim().toLowerCase();
   return ALIASES[n] ?? Object.keys(P.exercises).find((k) => P.exercises[k].name.toLowerCase() === n) ?? null;
 }
-export const unitByName = (name) => P.exercises[keyByName(name)]?.unit ?? 'reps';
+export const infoByName = (name) => P.exercises[keyByName(name)];
+export const unitByName = (name) => infoByName(name)?.unit ?? 'reps';
 
 export const person = (preferred) => (preferred === 'm' || preferred === 'f' ? preferred : P.person ?? 'm');
 export const PERSON = { m: 'Er', f: 'Sie' };
 export const fig = (key, who, size = 'thumb', label = '') =>
   h('div', { class: `fig ${size}` }, exerciseFigure(key ?? '', { person: who, animate: size === 'big', label }));
+
+/** Ausführung einer Übung: Schritte und häufigster Fehler. */
+export const howTo = (e) => [h('ol', {}, e.steps.map((s) => h('li', {}, s))), h('p', {}, h('strong', {}, 'Häufigster Fehler: '), e.mistake)];
+
+/** Am Inhalt erkannt, denn kopierte und eigene Pläne haben keinen `type`. */
+export function isMobility(plan) {
+  const all = plan?.days.flatMap((d) => d.exercises.flatMap((x) => (x.m ? [x.m, x.f] : [x]))) ?? [];
+  return all.length > 0 && all.every((x) => P.exercises[x.exercise]?.group === 'mobility');
+}
+
+/** Aufklappbarer Kasten über dem Training; Mobility hat einen eigenen Text. */
+export function careInfo(plan) {
+  const mobility = isMobility(plan);
+  const text = (label, body) => h('p', {}, h('strong', {}, label), body);
+  return h('details', { class: 'card info' },
+    h('summary', { 'data-key': 'warmup' }, mobility ? 'So geht Mobility' : 'Aufwärmen & Steigerung'),
+    h('div', {}, mobility ? h('p', {}, P.mobility) : [text('Aufwärmen: ', P.warmup), text('Steigerung: ', P.progression)]));
+}
 
 export async function setPerson(value) {
   await api('/api/settings', 'PUT', { person: value });

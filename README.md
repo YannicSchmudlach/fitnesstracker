@@ -57,8 +57,8 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 
 ### 🏋️ Training
-- **39 fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split und Core.
-- **52 Übungen**, jede mit eigener animierter Zeichnung, Anleitung und typischem Fehler.
+- **48 fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core und Mobility.
+- **330 Übungen** (Gym, Calisthenics, Kettlebell, Mobility), jede mit eigener animierter Zeichnung, Anleitung und typischem Fehler.
 - **Geführtes Training:** eine Übung nach der anderen, mit Ziel, Pause und deinen letzten Werten.
 - **Duo-Workout:** zwei Personen, ein Gerät, satzweise abwechselnd. Gespeichert wird in beide Konten.
 - Eigene Pläne bauen oder einen fertigen kopieren und anpassen.

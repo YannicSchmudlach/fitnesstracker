@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from conftest import client, register
 
-from app import db
+from app import db, logic
 
 T = "2026-03-02"
 SETS = [{"name": "Kniebeugen", "sets": [{"weight": 61.25, "reps": 5}]}]
@@ -221,3 +221,15 @@ def test_failed_migration_changes_nothing(tmp_path, monkeypatch, version):
     assert con.execute("PRAGMA user_version").fetchone()[0] == version
     assert "user_id" not in [c[1] for c in con.execute("PRAGMA table_info(workouts)")]
     assert ("client_key" in [c[1] for c in con.execute("PRAGMA table_info(workouts)")]) == (version == 2)
+
+
+def test_catalog_is_separate_and_compressed(api):
+    response = api.get("/api/exercises")
+    assert response.headers["content-encoding"] == "gzip" and response.headers["cache-control"] == "no-store"
+    assert set(response.json()) == set(logic.CATALOG) and "figure" not in next(iter(response.json().values()))
+    assert "exercises" not in api.get("/api/plans", params={"today": T}).json()
+    with client() as anonymous:
+        assert anonymous.get("/api/exercises").status_code == 401
+    page = api.get("/style.css")
+    assert page.headers["content-encoding"] == "gzip" and page.headers["x-content-type-options"] == "nosniff"
+    assert api.get("/style.css", headers={"if-none-match": page.headers["etag"]}).status_code == 304

@@ -114,6 +114,25 @@ Annahmen (von Claude, änderbar):
   deshalb löst erst die geladene Seite den Code ein.
 - Tests sprechen nie mit dem echten Withings.
 
+## Umfang Version 6: großer Übungskatalog
+Vom Nutzer festgelegt:
+- Sehr große Auswahl: Übungen aus dem Gym, Calisthenics und viele Mobility-Übungen (Hüfte, Rücken, Brustwirbelsäule …),
+  aus denen man sich ein Mobility-Workout bauen kann. Jede mit animiertem Bild für Mann und Frau.
+- Fertige Mobility-Pläne.
+
+Annahmen (von Claude, änderbar):
+- 330 Übungen, Bereiche (`group`): push, pull, legs, core, full, mobility. „Calisthenics“ ist das Feld `calisthenics`.
+- `assisted`: Maschinen mit Unterstützungsgewicht (mehr ist leichter). Sie zählen für XP und „Letztes Mal“, aber nicht für
+  Rekorde, Bestleistungen und Diagramm.
+- `places`: `home` nur, wenn zwei 10-kg-Hanteln, Matte, Stuhl, Wand oder Alltagsdinge (Springseil, Besenstiel, Ball) reichen, `office` nur ohne Gerät.
+- Ausdauergeräte (Laufband, Rad …) fehlen, weil Sätze und Wiederholungen dafür nicht passen.
+- Mobility-Pläne: 9 Stück, überall ohne Geräte machbar (Matte, Stuhl, Wand, Türrahmen), ohne Einstiegsphase.
+  Ein Mobility-Tag wird nie von selbst zum aktiven Plan.
+- Die Wochen-Quest „Mobility Training“ wird weiterhin von Hand abgehakt.
+- Zeichnungen: `figure-kit.js` (Maße, Geräte, Haltungen), `poses-*.js` (je Übung eine Haltung als Funktion von u, gilt für Mann
+  und Frau), `figures.js` (zeichnet und bewegt). Neue Übung = Pose in einer `poses-*.js` und Eintrag in `plans.json`, der Test
+  prüft, dass beides zusammenpasst.
+
 Nicht geplant: KI-Kalorien, App-Blocker, angeleitete Meditationen (nur die Abhak-Quest), Buchzusammenfassungen, Hard Mode.
 
 ## Spielregeln

@@ -43,7 +43,7 @@ def test_plans_json_is_consistent():
     names = {p["name"] for p in logic.PLANS["plans"]}
     for plan in logic.PLANS["plans"]:
         key = plan["key"]
-        assert plan["type"] in {"fullbody", "split", "push", "pull", "legs", "core"}, key
+        assert plan["type"] in {"fullbody", "split", "push", "pull", "legs", "core", "mobility"}, key
         assert plan["for"] in {"m", "f", "duo", "all"}, key
         assert plan["place"] in {"gym", "home", "office", "any"}, key
         summary = plan.get("summary") or ""
@@ -61,6 +61,9 @@ def test_plans_json_is_consistent():
                 for side in [x["m"], x["f"]] if plan["for"] == "duo" else [x]:
                     for exercise in filter(None, (side["exercise"], side.get("alternative"))):
                         assert needed <= set(logic.CATALOG[exercise]["places"]), (key, exercise)
+                    if side.get("alternative"):  # beim Tauschen wird die Zielzahl übernommen
+                        units = {logic.CATALOG[side[k]]["unit"] for k in ("exercise", "alternative") if side[k]}
+                        assert len(units) == 1, (key, side["alternative"])
                     if plan["for"] == "all":
                         assert not KG.search(side.get("hint") or ""), (key, side["hint"])
                     assert 1 <= side["sets"] <= 20 and side["reps"][0] <= side["reps"][1]
@@ -70,8 +73,21 @@ def test_plans_json_is_consistent():
             for d in plan["days"]]})
 
 
+def test_catalog_is_consistent():
+    names = [e["name"].casefold() for e in logic.CATALOG.values()]
+    assert len(set(names)) == len(names)
+    for key, e in logic.CATALOG.items():
+        assert e["group"] in {"push", "pull", "legs", "core", "full", "mobility"}, key
+        assert e["load"] in {"kg", "bodyweight", "optional"} and e["unit"] in {"reps", "seconds"}, key
+        assert set(e["places"]) <= {"gym", "home", "office"}, key
+        assert e["muscles"] and e["steps"], key
+        assert (e["load"] == "bodyweight") == (not e["load_hint"]), key
+
+
 def test_every_exercise_has_its_own_figure():
-    source = (Path(logic.__file__).parent / "static/figures.js").read_text(encoding="utf-8")
+    static = Path(logic.__file__).parent / "static"
+    imported = re.findall(r"from '\./(poses-[a-z-]+\.js)'", (static / "figures.js").read_text(encoding="utf-8"))
+    source = "\n".join((static / f).read_text(encoding="utf-8") for f in imported)
     drawn = re.findall(r"^  '?([a-z-]+)'?: \{.*pose:", source, re.M)
     assert sorted(drawn) == sorted(logic.CATALOG)
 
@@ -79,6 +95,17 @@ def test_every_exercise_has_its_own_figure():
 @pytest.mark.parametrize("kind", ["fullbody", "push", "pull", "legs", "split"])
 def test_plans_for_everyone(kind):
     assert any(p["for"] == "all" and p["type"] == kind for p in logic.PLANS["plans"])
+
+
+def test_mobility_plans(api):
+    mobility = [p for p in logic.PLANS["plans"] if p["type"] == "mobility"]
+    used = {k for p in mobility for d in p["days"] for x in d["exercises"] for k in (x["exercise"], x["alternative"]) if k}
+    assert mobility and {logic.CATALOG[k]["group"] for k in used} == {"mobility"}
+    key = mobility[0]["key"]
+    assert plans(api)["state"][key]["starter"] is False and plans(api)["mobility"]
+    api.post("/api/workouts", json=body(plan=key, plan_day=mobility[0]["days"][0]["key"]))
+    state = plans(api)["state"]
+    assert state[key]["starter"] is False and state["mann-gym-split"]["starter"] is True
 
 
 def test_next_day_and_start_phase(api):

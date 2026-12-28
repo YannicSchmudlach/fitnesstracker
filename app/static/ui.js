@@ -110,6 +110,8 @@ export async function attempt(action) {
 
 export function modal(className, ...children) {
   const dialog = h('dialog', { class: className, onclose: () => dialog.remove() }, ...children);
+  const title = dialog.querySelector('h2');
+  if (title) dialog.setAttribute('aria-label', title.textContent);
   document.body.append(dialog);
   dialog.showModal();
   return dialog;
