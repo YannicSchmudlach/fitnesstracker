@@ -140,6 +140,9 @@ const filled = (e) => e.sets.some((s) => s.reps.trim());
 /** Ein Satz gilt als erledigt, sobald Wiederholungen eingetragen sind. */
 const isDone = (set) => !!set?.reps.trim();
 const comma = (n) => String(n).replace('.', ',');
+const toKg = (text) => Number(text.trim().replace(',', '.'));
+// Deutlich leichter als der Vorschlag ist Aufwärmen und gilt nicht für die nächsten Sätze, außer es steht zweimal da.
+const TYPED_MIN = 0.75;
 
 /** Der graue Vorschlag eines Satzes: was er nach dem Abhaken wieder hatte, ein geändertes Gewicht davor, sonst der vom Server. */
 function suggestion(exercise, j) {
@@ -149,7 +152,10 @@ function suggestion(exercise, j) {
     return { weight: s?.weight ? comma(s.weight) : '', reps: String(s?.reps ?? t.reps?.[0] ?? '') };
   };
   const own = sets.slice(0, j).findLastIndex((s) => s.weight.trim());
-  const changed = own >= 0 && sets[own].weight.trim() !== base(own).weight && sets[own].weight.trim();
+  const last = own >= 0 ? sets[own].weight.trim() : '';
+  const planned = base(j).weight;
+  const changed = last && toKg(last) !== toKg(base(own).weight)
+    && (!planned || toKg(last) >= TYPED_MIN * toKg(planned) || toKg(sets[own - 1]?.weight ?? '') === toKg(last)) && last;
   return { weight: sets[j].was?.weight || changed || base(j).weight, reps: sets[j].was?.reps || base(j).reps };
 }
 

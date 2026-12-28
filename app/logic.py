@@ -34,6 +34,7 @@ CORE = next(p for p in PLANS["plans"] if p["type"] == "core")
 CORE_DAYS = {d["key"] for d in CORE["days"]}
 START_DAYS = 14  # Einstiegsphase: Woche 1 und 2 ab dem ersten gespeicherten Training mit dem Plan
 PAUSE_DAYS = 28  # nach so langer Pause beginnt sie neu
+HOME_KG = 10  # zuhause gibt es nur zwei Hanteln à 10 kg
 PLACES = {"gym", "home", "office"}
 
 
@@ -914,7 +915,8 @@ def tips(plans: list[dict], workouts: list, today: str) -> dict[str, dict]:
         for d in plan["days"]:
             for name, unit, _, side in _planned(d):
                 ranges.setdefault((plan.get("key"), d.get("key"), name, unit), set()).add(tuple(side["reps"]))
-    past: dict[tuple, list] = {}  # je Übung (Datum, Sätze, Zielbereiche), ältestes zuerst
+    homes = {p["key"] for p in plans if p.get("place") == "home" and "key" in p}
+    past: dict[tuple, list] = {}  # je Übung (Datum, Sätze, Zielbereiche, zuhause?), ältestes zuerst
     best: dict[tuple, tuple] = {}  # (Gewicht, Wiederholungen)
     for w in sorted(workouts, key=lambda w: (w["date"], w["id"])):
         here: dict[tuple, list] = {}
@@ -925,14 +927,16 @@ def tips(plans: list[dict], workouts: list, today: str) -> dict[str, dict]:
         for key, sets in here.items():
             target = (ranges.get((w.get("plan"), w.get("plan_day"), *key), set())
                       | ranges.get((CORE["key"], w.get("core"), *key), set()))
-            past.setdefault(key, []).append((w["date"], sets, target))
+            past.setdefault(key, []).append((w["date"], sets, target, w.get("plan") in homes))
             if key[0] not in UNRANKED:
                 best[key] = max(best.get(key, (0, 0)), *((s["weight"], s["reps"]) for s in sets))
 
-    def entry(key: tuple, target: tuple | None = None) -> dict:
+    def entry(key: tuple, target: tuple | None = None, at_home: bool | None = None) -> dict:
+        # Zuhause und Gym nicht mischen, solange es Trainings derselben Art gibt.
+        rows = [p for p in past[key] if p[3] == at_home] or past[key]
         # Das neueste Training mit diesem oder unbekanntem Zielbereich: leichte und schwere Tage nicht mischen.
-        fits = [p for p in past[key] if target is None or not p[2] or target in p[2]]
-        day, sets, _ = (fits or past[key])[-1]
+        fits = [p for p in rows if target is None or not p[2] or target in p[2]]
+        day, sets, *_ = (fits or rows)[-1]
         top = best.get(key)
         return {"date": day, "last": sets, "best": top and {"weight": top[0], "reps": top[1]},
                 "up": None, "sets": sets}
@@ -949,13 +953,21 @@ def tips(plans: list[dict], workouts: list, today: str) -> dict[str, dict]:
                 # In der Einstiegsphase ein Satz weniger, wie fewer() in guided.js.
                 for need in {side["sets"], max(1, side["sets"] - 1) if starter else side["sets"]}:
                     key = f"{name}|{unit}|{lo}-{hi}|{home}|{need}"
-                    if key not in result:
-                        result[key] = _raise(entry((name, unit), (lo, hi)), name, unit, info, lo, hi, need, home, today)
+                    if key in result:
+                        continue
+                    tip = entry((name, unit), (lo, hi), bool(home))
+                    if (home and not any(p[3] for p in past[name, unit])
+                            and any(s["weight"] > HOME_KG for s in tip["last"])):
+                        result[key] = tip | {"sets": [{**s, "weight": min(s["weight"], HOME_KG)} for s in tip["last"]]}
+                    else:
+                        result[key] = _raise(tip, name, unit, info, lo, hi, need, home, today)
     return result
 
 
 def _raise(tip: dict, name: str, unit: str, info: dict | None, lo: int, hi: int, need: int, home: str, today: str) -> dict:
-    """Vorschlag aus den Sätzen mit dem höchsten Gewicht, leichtere (Aufwärmen) bleiben wie sie waren.
+    """Vorschlag aus dem Arbeitsgewicht: das höchste, mit dem ein Satz lo erreicht hat.
+
+    Schwerere Sätze (gescheiterte Versuche) und leichtere davor (Aufwärmen) fallen weg, leichtere danach bleiben.
 
     up: "kg" mehr Gewicht, "reps" schwerer ausführen, "rep" eine Wiederholung mehr, "sets" erst alle Sätze schaffen,
     "pause" nach langer Pause nicht steigern.
@@ -964,19 +976,21 @@ def _raise(tip: dict, name: str, unit: str, info: dict | None, lo: int, hi: int,
         return tip
     if (date.fromisoformat(today) - date.fromisoformat(tip["date"])).days >= PAUSE_DAYS:
         return tip | {"up": "pause"}
-    top = max(s["weight"] for s in tip["last"])
-    heavy = [s for s in tip["last"] if s["weight"] == top]
+    top = max(s["weight"] for s in [s for s in tip["last"] if s["reps"] >= lo] or tip["last"])
+    first = next(i for i, s in enumerate(tip["last"]) if s["weight"] == top)
+    sets = [s for s in tip["last"][first:] if s["weight"] <= top]
+    heavy = [s for s in sets if s["weight"] == top]
     more = top > 0 and bool(info) and info["load"] == "kg" and not home  # gibt es mehr Gewicht?
-    tip = tip | {"need": need, "more": more}
+    tip = tip | {"need": need, "more": more, "sets": sets}
     if any(s["reps"] < hi for s in heavy):
         return tip | {"up": "rep", "sets": [{**s, "reps": s["reps"] + 1} if s["weight"] == top and s["reps"] < hi else s
-                                            for s in tip["last"]]}
+                                            for s in sets]}
     if len(heavy) < need:
-        return tip | {"up": "sets"}
+        return tip | {"up": "sets", "sets": [{"weight": top, "reps": hi}] * need}
     if more:
         # shortcut: feste Stufen; Hanteln und Maschinen können andere haben, dann je Gerät hinterlegen
         weight = round(top + (2.5 if top >= 20 else 1), 2)
-        return tip | {"up": "kg", "sets": [{"weight": weight, "reps": lo} if s["weight"] == top else s for s in tip["last"]]}
+        return tip | {"up": "kg", "sets": [{"weight": weight, "reps": lo} if s["weight"] == top else s for s in sets]}
     return tip | {"up": "reps"}
 
 

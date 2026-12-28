@@ -48,8 +48,9 @@ def test_tips():
     assert result["katze-kuh|reps|8-12||3"]["up"] is None and result["katze-kuh|reps|8-12||3"]["best"] is None  # sanft
     # Trainiert, aber in keinem Plan: nur der schlichte Schlüssel, ohne Steigerung.
     assert result["eigene|reps"]["up"] is None and result["squats|reps"]["sets"] == squats["last"]
-    home = logic.tips(plan("home", *exercises), done, T)["squats|reps|6-10|home|3"]
-    assert home["up"] == "reps" and home["sets"] == home["last"]
+    at_home = plan("home", *exercises)[0] | {"key": "h"}  # dort trainiert, sonst würde auf 10 kg gekappt
+    home = logic.tips([at_home], [done[0] | {"plan": "h"}], T)["squats|reps|6-10|home|3"]
+    assert home["up"] == "reps" and home["sets"] == home["last"][:4]
     assert "squats|reps|8-12||3" not in result and logic.tips(plan("gym", *exercises), [], T) == {}
 
 

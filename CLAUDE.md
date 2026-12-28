@@ -244,6 +244,8 @@ Annahmen (von Claude, änderbar):
 - Vorschläge (`tips` in `/api/plans`) aus den letzten Sätzen, genaue Regeln seit Version 13 dort. Mehr Gewicht heißt 2,5 kg
   ab 20 kg, sonst 1 kg, zuhause oder ohne Gewicht der Rat zur schwereren Ausführung. Keine Steigerung bei sanften Übungen,
   unterstützten Maschinen und Übungen auf Zeit.
+  Vorschläge nehmen zuerst Trainings derselben Art (Plan mit Ort Zuhause oder nicht). Gibt es zuhause noch keins dieser
+  Übung und lag mehr als 10 kg auf, wird auf 10 kg gekappt und nicht gesteigert.
 - Im laufenden Training gilt ein Satz als erledigt, sobald Wiederholungen eingetragen sind. Der Haken übernimmt den grauen
   Vorschlag, beim Speichern wird ein leeres Gewicht eines erledigten Satzes ebenfalls damit gefüllt. Haken oder Eintragen
   startet die Pause.
@@ -261,8 +263,11 @@ Annahmen (von Claude, änderbar):
 - Seitentitel immer breit und in Großbuchstaben, Anton nur auf Bildern, Listennamen normal und fett.
 - Bestleistung ist auch gleiches Gewicht mit mehr Wiederholungen. Beim Abhaken eines neuen Rekords gibt es einen kurzen
   Goldmoment über dem Übungsbild. Beim Bearbeiten werden nur wirklich neue Rekorde gemeldet.
-- Vorschläge im Training zählen nur Sätze mit dem höchsten Gewicht (Aufwärmsätze nicht), je Zielbereich getrennt. Mehr Gewicht
-  gibt es erst, wenn alle geplanten Sätze am oberen Ziel sind, vorher „1 Wiederholung mehr“, nach 28 Tagen Pause nie.
+- Vorschläge im Training gehen vom Arbeitsgewicht aus (höchstes, mit dem ein Satz das untere Ziel erreicht, sonst das höchste),
+  je Zielbereich getrennt. Gescheiterte schwerere Sätze und Aufwärmsätze davor fallen weg, leichtere danach bleiben. Mehr
+  Gewicht gibt es erst, wenn alle geplanten Sätze am oberen Ziel sind, vorher „1 Wiederholung mehr“ oder „alle Sätze
+  schaffen“, nach 28 Tagen Pause nie. Ein eingetipptes Gewicht gilt für die nächsten Sätze nur, wenn es mindestens 75 % des
+  Vorschlags ist oder zweimal hintereinander eingetragen wurde.
 - Übungen auf Zeit haben eine Stoppuhr für den ersten offenen Satz, sie übersteht einen Reload.
 - „Heute“: Die Regel für die Streak bleibt, die Karte nennt, was fehlt. Der Zähler zählt Karten, die Supplements sind eine.
   Wochen-Quests zeigen, an welchem Tag sie geschafft wurden.

@@ -119,3 +119,54 @@ def test_fitness_history():
     assert [p["date"] for p in view["history"]] == ["2026-01-31", "2026-02-28", "2026-03-25"]
     assert view["history"][-1]["value"] == view["now"]
     assert len(logic.fitness_view(fitness | {"date": "2020-01-01"}, [], [], done, "2026-03-25")["history"]) == 24
+
+
+def test_warmup_is_dropped_and_weight_rises():
+    tip = squats(workout(("Squats", [(20, 12), (47.5, 12), (47.5, 12)], {})), reps=(8, 12))
+    assert tip["up"] == "sets" and tip["sets"] == [{"weight": 47.5, "reps": 12}] * 3 and len(tip["last"]) == 3
+    tip = squats(workout(("Squats", [(20, 12), *[(47.5, 12)] * 3], {})), reps=(8, 12))
+    assert tip["up"] == "kg" and tip["sets"] == [{"weight": 50, "reps": 8}] * 3
+
+
+def test_failed_attempt_is_not_the_working_weight():
+    tip = squats(workout(("Squats", [(50, 3), (47.5, 12), (47.5, 12)], {})), reps=(8, 12))
+    assert tip["up"] == "sets" and tip["sets"] == [{"weight": 47.5, "reps": 12}] * 3
+
+
+def test_backoff_sets_stay():
+    tip = squats(workout(("Squats", [(50, 10), (45, 12), (45, 12)], {})), reps=(8, 12))
+    assert tip["up"] == "rep" and tip["sets"] == [{"weight": 50, "reps": 11}, *[{"weight": 45, "reps": 12}] * 2]
+    tip = squats(workout(("Squats", [(50, 12), (45, 12), (45, 12)], {})), reps=(8, 12))
+    assert tip["up"] == "sets" and tip["sets"] == [{"weight": 50, "reps": 12}] * 3
+
+
+def test_no_set_reaches_the_target():
+    tip = squats(workout(("Squats", [(40, 5), (50, 3)], {})), reps=(8, 12))
+    assert tip["up"] == "rep" and tip["sets"] == [{"weight": 50, "reps": 4}]
+
+
+def test_pyramid_and_bodyweight():
+    tip = squats(workout(("Squats", [(40, 12), (45, 10), (50, 8)], {})), reps=(8, 12))
+    assert tip["sets"] == [{"weight": 50, "reps": 9}]
+    tip = squats(workout(("Squats", [(0, 12)] * 2, {})), reps=(8, 12))
+    assert tip["up"] == "sets" and tip["sets"] == [{"weight": 0, "reps": 12}] * 3
+
+
+def test_home_and_gym_stay_apart():
+    def press(place):
+        return {"key": place, "place": place, "days": [{"exercises": [{"exercise": "squats", "sets": 3, "reps": [8, 12]}]}]}
+
+    def done(place, weight, back):
+        return workout(("Squats", [(weight, 10)] * 3, {}), date=ago(back))[0] | {"id": 100 - back, "plan": place}
+
+    def tips(*workouts):
+        result = logic.tips([press("gym"), press("home")], list(workouts), T)
+        return result["squats|reps|8-12||3"], result["squats|reps|8-12|home|3"]
+
+    gym, home = tips(done("gym", 16, 2))
+    assert home["up"] is None and home["sets"] == [{"weight": 10, "reps": 10}] * 3 and home["last"][0]["weight"] == 16
+    assert gym["sets"][0] == {"weight": 16, "reps": 11}
+    assert tips(done("gym", 10, 2))[1]["up"] == "rep"  # bis 10 kg wird normal gesteigert
+    gym, home = tips(done("gym", 16, 3), done("home", 8, 1))
+    assert gym["last"][0]["weight"] == 16 and home["last"][0]["weight"] == 8
+    assert logic.tips([press("gym")], [done("gym", 16, 3), done("home", 8, 1)], T)["squats|reps"]["last"][0]["weight"] == 8
