@@ -87,6 +87,7 @@ def test_register_person(monkeypatch, person):
         assert [q["xp"] for q in quests if q["name"] == "Eisen"] == ([5] if person == "f" else [])
         assert person != "f" or names[-3:] == ["Vitamin B12", "Eisen", "Lesen"]
         assert api.get("/api/export").json()["person"] == person
+        assert api.get("/api/session").json()["user"]["person"] == person
         assert api.post("/api/register", json=body | {"name": "Zwei", "person": "x"}).status_code == 422
 
 

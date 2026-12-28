@@ -91,7 +91,7 @@ def get_session(request: Request):
     with db.connect() as con:
         user = auth.session_user(con, request.cookies.get(COOKIE))
         return {
-            "user": user and {"name": user["name"], "first": user["id"] == 1},
+            "user": user and {"name": user["name"], "first": user["id"] == 1, "person": user["person"]},
             "unclaimed": db.unclaimed(con),
         }
 

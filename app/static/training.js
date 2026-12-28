@@ -1,6 +1,6 @@
 import { render, setChips } from './app.js';
 import { bannerArt, icon } from './art.js';
-import { bestText, keyByName, loadPlans, P, setText, unitByName, volume } from './catalog.js';
+import { bestText, keyByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
 import { duoStart, guidedView, toDuo } from './guided.js';
 import { activeCard, detachPlanDraft, loadPlanDraft, plansPage, showPlansPage } from './plans.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, today, toast } from './ui.js';
@@ -102,7 +102,7 @@ function overview() {
     h('h1', {}, 'TRAINING'),
     activeCard(),
     h('section', { class: 'banner' },
-      h('div', { class: 'scene' }, art(bannerArt()),
+      h('div', { class: 'scene' }, art(bannerArt(person())),
         last && h('div', { class: 'badges' }, h('span', { class: 'badge' }, `Zuletzt: ${last.name}`), h('span', { class: 'badge' }, niceDay(last.date, SHORT_DATE))),
         h('p', { class: 'bigtitle' }, 'Train hard. ', h('em', {}, 'Level up.'))),
       h('div', { class: 'bannerbody' },

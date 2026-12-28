@@ -90,7 +90,8 @@ Vom Nutzer festgelegt:
 - Fünf neue Übungen ohne Gewicht mit Bild: Kniebeuge, Tischrudern, Pike-Liegestütze, enge Liegestütze, Rückenstrecken.
 
 Annahmen (von Claude, änderbar):
-- Beim Registrieren kann man „Er“ oder „Sie“ wählen (freiwillig, setzt die Figur). Nur bei „Sie“ kommt Eisen als
+- Beim Registrieren kann man „Er“ oder „Sie“ wählen (freiwillig, setzt die Figur
+  in den Übungen und im großen Bild, änderbar unter Fortschritt → Konto). Nur bei „Sie“ kommt Eisen als
   tägliche Quest dazu. Ausdauertraining bekommen alle, auch bestehende Konten.
 - Supplement ist ein Merkmal der Quest (Kreatin, Omega 3, D3, B12, Eisen), bei eigenen Quests im Formular wählbar.
   XP werden berechnet, deshalb gelten die 5 XP auch rückwirkend.

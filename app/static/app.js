@@ -1,6 +1,7 @@
-import { heroArt, icon, questArt, questIcon } from './art.js';
+import { icon, questArt, questIcon } from './art.js';
 import { showAuth } from './auth.js';
 import { showBoard } from './board.js';
+import { drawHero, P } from './catalog.js';
 import { showProgress } from './progress.js';
 import { leavePlans } from './plans.js';
 import { loadDraft, showTraining } from './training.js';
@@ -228,13 +229,15 @@ function editQuest(quest) {
         h('button', { class: 'btn' }, 'Speichern'))));
 }
 
-$('#hero').append(art(heroArt(), 'art heroart'),
+$('#hero').append(art('', 'art heroart'),
   h('p', { class: 'kanji' }, '鉄の章'),
   h('p', { class: 'headline' }, 'Mach dein Training zum ', h('em', {}, 'Game')));
 
 async function start() {
   let session;
   const ok = await attempt(async () => { session = await api('/api/session'); });
+  P.person = session?.user?.person;
+  drawHero();
   if (!ok) return view.replaceChildren(h('div', { class: 'empty' }, h('h2', {}, 'Keine Verbindung'), h('button', { class: 'btn', onclick: () => location.reload() }, 'Erneut versuchen')));
   // Anderer Tab hat das Konto gewechselt: nichts vom alten weiter anzeigen.
   addEventListener('storage', (e) => { if (e.key === 'iron-arc-session') location.reload(); });

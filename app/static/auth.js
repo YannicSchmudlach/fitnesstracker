@@ -1,4 +1,4 @@
-import { personPills } from './catalog.js';
+import { drawHero, personPills } from './catalog.js';
 import { $, api, h, once, signalSession } from './ui.js';
 
 /** Anmelden und Registrieren. unclaimed: es liegen noch Daten aus Version 1 ohne Konto da. */
@@ -30,6 +30,7 @@ export function showAuth(unclaimed) {
     const drawFigure = () => figure.replaceChildren(personPills(person, (p) => {
       person = person === p ? null : p;
       drawFigure();
+      drawHero(person);
       $(`[data-key="person-${p}"]`, figure).focus();
     }, 'Figur (freiwillig)'));
     if (figure) drawFigure();
@@ -72,7 +73,7 @@ export function showAuth(unclaimed) {
         register && field('Passwort wiederholen', repeat),
         reveal,
         figure,
-        register && h('p', { class: 'hint' }, 'Setzt die Figur in den Übungsbildern. Bei „Sie“ kommt Eisen als Quest dazu (Eisen am besten nur nach ärztlicher Rücksprache nehmen). Beides kannst du später ändern.'),
+        register && h('p', { class: 'hint' }, 'Setzt deine Figur in allen Bildern. Bei „Sie“ kommt Eisen als Quest dazu (Eisen am besten nur nach ärztlicher Rücksprache nehmen). Beides kannst du später ändern.'),
         error,
         h('button', { class: 'btn wide' }, register ? 'Konto erstellen' : 'Anmelden')),
       h('button', { class: 'btn ghost wide', onclick: () => { register = !register; draw(); $('input').focus(); } },

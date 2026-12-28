@@ -68,11 +68,11 @@ def start_session(con, user_id: int) -> str:
 
 
 def session_user(con, token: str | None):
-    """Zeile (id, name) zur gültigen Sitzung oder None."""
+    """Zeile (id, name, person) zur gültigen Sitzung oder None."""
     if not token:
         return None
     return con.execute(
-        "SELECT users.id, users.name FROM sessions JOIN users ON users.id = sessions.user_id "
+        "SELECT users.id, users.name, users.person FROM sessions JOIN users ON users.id = sessions.user_id "
         "WHERE token_hash = ? AND expires > ?",
         (_token_hash(token), int(time.time())),
     ).fetchone()

@@ -1,6 +1,7 @@
 // Übungskatalog und Pläne, wie die API sie liefert, plus die Anzeige dazu.
+import { heroArt } from './art.js';
 import { exerciseFigure } from './figures.js';
-import { api, h, num, today } from './ui.js';
+import { $, api, h, num, today } from './ui.js';
 
 export let P = { exercises: {}, plans: [], state: {} };
 export const loadPlans = async () => { P = await api(`/api/plans?today=${today()}`); };
@@ -21,7 +22,11 @@ export const fig = (key, who, size = 'thumb', label = '') =>
 export async function setPerson(value) {
   await api('/api/settings', 'PUT', { person: value });
   P.person = value;
+  drawHero();
 }
+
+/** Das große Bild neben jeder Ansicht. */
+export const drawHero = (who) => { $('#hero .heroart').innerHTML = heroArt(person(who)); };
 
 /** Zwei Knöpfe Er/Sie. */
 export const personPills = (value, onpick, label = 'Figur') =>

@@ -96,23 +96,69 @@ const FIGURE = `
   </g>
   ${line('M194 22Q190 36 196 48M230 43Q216 56 219 73M222 100Q224 124 236 141', RIM, 1.4)}`;
 
-const figure = () => svg('300 300', FIGURE, 'xMaxYMin meet', 'fg');
+// Halbfigur der Heldin: Pferdeschwanz mit orangem Band und Top wie in den Übungsbildern.
+const TAIL_F = 'M176 50Q196 10 236 22Q274 38 276 92Q278 132 262 166Q268 192 254 220Q252 200 242 190Q244 210 230 226Q234 186 236 154Q242 108 222 84Q206 68 182 68z';
+const HAIR_BACK_F = 'M98 176Q86 130 94 92Q106 42 154 38Q204 42 214 92Q222 130 210 176L190 160H116z';
+const FACE_F = 'M108 108C106 138 110 157 120 173L143 199Q149 205 154 205Q159 205 165 199L188 173C198 157 202 138 200 108C198 70 180 54 154 54C128 54 110 70 108 108z';
+const TORSO_F = 'M44 520C50 420 48 362 56 324Q66 284 102 264L132 238 153 270 174 238 206 264Q242 282 252 324C260 362 260 420 266 520z';
+const COLLAR_F = 'M133 222Q116 230 104 244Q106 268 118 296L142 330Q136 270 133 222zM173 222Q190 230 202 244Q200 268 188 296L164 330Q170 270 173 222z';
+const BANGS_F = 'M100 128C92 72 118 40 156 40C196 42 218 74 208 128Q202 110 193 98Q192 118 185 131Q181 108 170 92Q169 118 158 135Q155 112 146 94Q143 118 130 133Q130 114 126 100Q118 114 100 128z';
+const LOCKS_F = 'M104 104Q92 142 101 180Q104 196 112 208Q111 186 114 164Q117 134 120 110zM204 104Q216 142 207 180Q204 196 196 208Q197 186 194 164Q191 134 188 110z';
 
-export function heroArt() {
+const EYE_F = `${shape('M117 147Q127 134 143 145Q143 159 131 160Q120 159 117 147z', '#f3ead9')}
+  <ellipse cx="131.5" cy="149.500" rx="6.8" ry="8.4" fill="${INK}"/><path d="M125.500 152Q131.500 159 137.500 152Q136.500 157.500 131.500 158Q126.500 157.500 125.500 152z" fill="${RIM}"/>
+  <circle cx="128.5" cy="146" r="2.7" fill="#fff6e8"/><circle cx="134.5" cy="153.500" r="1.300" fill="#fff6e8"/>
+  ${shape('M102 143L113 143Q128 128 147 145L146 149Q130 137 118 146L110 152 112 147z', INK)}
+  ${line('M124 163Q131 164 138 161', MID, 1.3)}
+  ${shape('M111 130Q126 124 144 133L143 136Q126 129 112 133z', INK)}`;
+
+const FIGURE_F = `
+  <g transform="translate(3.5 -2.5)" fill="${RIM}">${[TAIL_F, HAIR_BACK_F, TORSO_F, COLLAR_F].map((d) => `<path d="${d}"/>`).join('')}</g>
+  ${shape(TAIL_F, INK)}${shape('M206 40Q246 44 256 94Q260 130 250 160Q250 110 236 80Q224 58 200 54z', MID)}${line('M214 34Q258 46 266 98', SKIN, 2)}
+  ${shape(HAIR_BACK_F, INK)}
+  ${shape('M137 178L135 238Q153 262 171 238L169 178z', SKIN)}${shape('M137 184L136 214Q156 234 170 206L169 180z', MID)}
+  ${shape(TORSO_F, INK)}
+  ${shape('M104 266Q74 280 66 322Q58 362 56 430Q68 356 82 324Q92 294 120 278zM204 266Q232 282 242 322Q252 362 252 440Q238 356 226 324Q216 294 188 278z', MID)}
+  ${shape('M206 264Q242 282 252 324Q258 352 260 388Q246 314 224 290Q216 274 204 270z', SKIN)}
+  ${line('M88 340Q84 400 92 480M220 340Q224 400 214 480', MID, 5)}
+  ${shape('M132 238Q153 264 174 238L190 300Q182 400 186 520H120Q124 400 116 300z', '#b0401a')}
+  ${shape('M134 236Q153 268 172 236L170 246Q153 278 136 246z', SKIN)}${line('M135 245Q153 279 171 245', RIM, 2.4)}
+  ${shape('M116 300Q124 400 120 520H134Q136 400 130 316zM190 300Q184 400 186 520H176Q172 400 178 316z', '#7a2a10')}
+  ${shape(COLLAR_F, MID)}${line('M133 222Q116 230 104 244Q106 268 118 296L142 330M173 222Q190 230 202 244Q200 268 188 296L164 330', INK, 3)}
+  ${line('M175 224Q190 231 199 245Q197 268 186 294', RIM, 1.8)}
+  <g transform="rotate(4 153 190)">
+  ${shape(FACE_F, SKIN)}
+  ${shape('M200 108C202 138 198 157 188 173L165 199Q159 205 154 205L148 203C168 192 182 174 186 152C188 134 188 118 194 100z', MID)}
+  ${shape('M108 108C110 70 128 54 154 54C180 54 198 70 200 108L200 140Q193 128 188 140Q180 122 170 104Q169 128 158 145Q155 122 146 104Q143 128 130 143Q129 124 126 110Q118 126 108 136z', MID)}
+  ${EYE_F}<g transform="matrix(-1 0 0 1 308 0)">${EYE_F}</g>
+  ${line('M156 162L153 173 157 175', MID, 1.9)}
+  ${line('M144 186Q154 192 165 184', INK, 2.4)}${line('M149 194Q154 196 159 193', '#c4552a', 2)}
+  ${line('M116 170L122 168M118 174L124 172', '#c4552a', 1.5)}
+  ${shape(LOCKS_F, INK)}${shape(BANGS_F, INK)}
+  ${shape('M112 84Q126 52 160 48Q136 62 129 90zM170 50Q196 62 203 98Q188 72 164 62z', MID)}
+  ${line('M118 76Q132 54 158 48M180 56Q198 70 204 94', SKIN, 2.4)}
+  ${line('M207 112Q215 144 206 178', RIM, 1.6)}
+  </g>
+  ${shape('M178 40L196 46 200 66 184 70 172 56z', RIM)}${line('M182 46L192 64', '#ffc178', 2)}`;
+
+const FIGURES = { m: FIGURE, f: FIGURE_F };
+const figure = (who) => svg('300 300', FIGURES[who], 'xMaxYMin meet', 'fg');
+
+export function heroArt(who) {
   return bg(400, 520, `${sky('hero', 400, 520, '.62', '.4')}
     <circle cx="250" cy="200" r="112" fill="${RIM}" opacity=".5"/><circle cx="250" cy="200" r="78" fill="#ffc178" opacity=".45"/>
     ${city(400, 520, 170, 7)}${speedlines(400, 420, 34, 11)}${sparks(400, 520, 60, 3)}`)
-    + svg('300 300', `${FIGURE}${sparks(70, 300, 3, 9)}`, 'xMaxYMin meet', 'fg');
+    + svg('300 300', `${FIGURES[who]}${sparks(70, 300, 3, 9)}`, 'xMaxYMin meet', 'fg');
 }
 
-export function bannerArt() {
+export function bannerArt(who) {
   return bg(360, 210, `${sky('banner', 360, 210, '.7', '.4')}<circle cx="262" cy="90" r="74" fill="#ffc178" opacity=".3"/>
-    ${city(360, 210, 70, 52)}${speedlines(360, 210, 16, 54)}${sparks(360, 210, 26, 57)}`) + figure();
+    ${city(360, 210, 70, 52)}${speedlines(360, 210, 16, 54)}${sparks(360, 210, 26, 57)}`) + figure(who);
 }
 
-export const backdropArt = () =>
+export const backdropArt = (who) =>
   bg(360, 240, `${city(360, 240, 110, 91)}`)
-  + svg('300 300', `<g opacity=".9">${FIGURE}</g>`, 'xMaxYMin meet', 'fg');
+  + svg('300 300', `<g opacity=".9">${FIGURES[who]}</g>`, 'xMaxYMin meet', 'fg');
 
 // Nahaufnahmen, gezeichnet in 200 x 150.
 const rounded = (x, y, w, h, r, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;

@@ -1,6 +1,6 @@
 import { account, render, setChips, toNumber, xpBar } from './app.js';
 import { backdropArt, icon } from './art.js';
-import { bestText } from './catalog.js';
+import { bestText, drawHero, P, person, personPills, setPerson } from './catalog.js';
 import { detachDraft } from './training.js';
 import { api, art, ask, attempt, h, niceDay, num, once, SHORT_DATE, shiftDay, signalSession, toDate, today, toast } from './ui.js';
 
@@ -125,6 +125,8 @@ async function importFile(event) {
     }
     if (!(await ask('Backup importieren?', `„${file.name}“ ersetzt ALLE Daten deines Kontos.${backup?.weights ? '' : ' Dein Körpergewicht bleibt erhalten, die Datei enthält keins.'}`, 'Ersetzen'))) return;
     await api(`/api/import?today=${today()}`, 'POST', backup);
+    if (backup.version >= 3) P.person = backup.person;
+    drawHero();
     detachDraft();
     toast('Backup importiert.');
     await render();
@@ -158,7 +160,7 @@ export async function showProgress() {
         h('div', { class: 'xptotal' }, h('strong', {}, num(level.xp)), h('span', { class: 'mono' }, 'XP gesamt'))),
       xpBar(level.into, level.need, 'XP bis zum nächsten Level', 28),
       h('p', { class: 'mono center' }, `${level.need - level.into} XP bis Level ${level.level + 1}`)),
-    h('div', { class: 'statwrap' }, art(backdropArt(), 'art backdrop'),
+    h('div', { class: 'statwrap' }, art(backdropArt(person()), 'art backdrop'),
       h('ul', { class: 'stats' },
         stat('dumbbell', 'Stärke', stats.strength, 'Sätze'),
         stat('lock', 'Disziplin', stats.discipline, 'erledigte Quests'),
@@ -186,8 +188,10 @@ export async function showProgress() {
         h('a', { class: 'btn', href: '/api/export', download: `iron-arc-${today()}.json` }, 'Exportieren'),
         h('label', { class: 'btn ghost file' }, 'Importieren', h('input', { type: 'file', accept: '.json,application/json', onchange: importFile })))),
     h('h2', { class: 'label' }, 'Konto'),
-    h('section', { class: 'card row spread' },
-      h('p', {}, 'Angemeldet als ', h('strong', {}, account.name)),
-      h('button', { class: 'btn ghost', 'data-key': 'logout', onclick: logout }, 'Abmelden')),
+    h('section', { class: 'card' },
+      h('div', { class: 'row spread' },
+        h('p', {}, 'Angemeldet als ', h('strong', {}, account.name)),
+        h('button', { class: 'btn ghost', 'data-key': 'logout', onclick: logout }, 'Abmelden')),
+      personPills(person(), async (p) => { await attempt(() => setPerson(p)); render(); })),
   ];
 }
