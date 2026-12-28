@@ -60,10 +60,11 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 
 ### 🏋️ Training
-- **Deine Woche:** Trainings auf Wochentage legen, mit Uhrzeit, wenn du willst. Die Karte oben startet das Training,
-  das heute und zu dieser Zeit dran ist. Erledigte Termine werden grün, auch vorgezogen oder nachgeholt in derselben Woche. „Im Wechsel“ nimmt immer den nächsten
+- **Heute loslegen:** Die Karte oben startet das Training, das heute und zu dieser Zeit dran ist, auf Wunsch im Gym,
+  zuhause oder im Büro. Beim Training füllt ein Haken den Vorschlag ein und startet die Pause.
+- **Deine Woche:** Trainings auf Wochentage legen, mit Uhrzeit, wenn du willst. Erledigte Termine werden grün, auch vorgezogen oder nachgeholt in derselben Woche. „Im Wechsel“ nimmt immer den nächsten
   Trainingstag. Mehrere Pläne passen in eine Woche.
-- **Freies Training:** ohne Plan, leer oder aus einer Vorlage (zugeklappt unter der Planung).
+- **Freies Training:** ohne Plan, leer oder aus einer Vorlage (zugeklappt unten auf der Trainingsseite).
 - **Fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core, Mobility, Yoga, Faszienrolle und Füße.
 - **Großer Übungskatalog** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß), jede Übung
   mit eigener animierter Zeichnung, Anleitung und typischem Fehler.

@@ -71,11 +71,11 @@ Annahmen (von Claude, änderbar):
 - Erfahrung der Frau ist unbekannt, geplant wird wie für Einsteiger/Rückkehrer. Die Hanteln sind nicht verstellbar.
 - Pläne und Übungskatalog stehen als Daten in `app/plans.json`, nicht im Code. Die Pläne speichern keine Körpermaße.
 - Die Pläne für alle nutzen nur vorhandene Übungen aus dem Katalog.
-- Ein Plan hat Trainingstage. Als nächster gilt der nach dem zuletzt gespeicherten; was wann dran ist, sagt seit
-  Version 9 der Wochenplan.
-- Einstiegsphase: Bei fertigen Plänen ist in den ersten 14 Tagen jede Übung einen Satz kürzer (mindestens 1). Sie beginnt
-  mit dem ersten Training des Plans und nach 28 oder mehr Tagen Pause erneut. Eigene Pläne und sanfte Pläne (Mobility,
-  Yoga, Faszienrolle, Füße) haben keine Einstiegsphase.
+- Ein Plan hat Trainingstage. Als nächster gilt der nach dem zuletzt gespeicherten
+  (seit Version 12 über alle Orts-Varianten); was wann dran ist, sagt seit Version 9 der Wochenplan.
+- Einstiegsphase (seit Version 12 über alle Orts-Varianten gezählt): Bei fertigen Plänen ist in den ersten 14 Tagen
+  jede Übung einen Satz kürzer (mindestens 1). Sie beginnt mit dem ersten Training des Plans und nach 28 oder mehr Tagen
+  Pause erneut. Eigene Pläne und sanfte Pläne (Mobility, Yoga, Faszienrolle, Füße) haben keine Einstiegsphase.
 - Eigener Plan: leer beginnen oder einen fertigen kopieren und anpassen. Vorlagen aus Version 1 bleiben.
 - Geführtes Training: eine Übung nach der anderen mit Bild, Ziel (Sätze, Wiederholungen, Pause) und nächster Übung.
 - Duo an **einem** Gerät: beide wechseln sich satzweise ab, jeder mit eigenen Gewichten und ggf. eigener Variante.
@@ -186,8 +186,9 @@ Annahmen (von Claude, änderbar):
 - „Woche planen“: stehen schon andere normale Pläne in der Woche, wählt man „Dazu eintragen“ (Vorgabe, aktiver Plan
   bleibt) oder „Bisherige ersetzen“. Sonst wird der Plan der aktive. Sanfte Pläne kommen nur dazu. Ohne geänderte
   Wochentage bleiben die Termine, wie sie sind.
-- Am Desktop (ab 1100 px) ist die Woche ein Kalender mit 7 Spalten, darunter eine Liste.
-- Vorlagen und leeres Training stehen zugeklappt unter „Freies Training“.
+- Die Woche ist seit Version 12 eine eigene Unterseite; am Desktop (ab 1100 px) ein Kalender mit 7 Spalten, darunter
+  eine Liste.
+- Vorlagen stehen zugeklappt unter „Freies Training“, das leere Training seit Version 12 unter „Lieber etwas anderes?“.
 - Der Wochenplan ist in Export und Import. Ältere Backups behalten die Termine auf fertige Pläne.
 - Level-up: je Konto und Browser zählt das höchste gesehene Level, Ab- und Anhaken wiederholt nichts.
 
@@ -227,6 +228,26 @@ Annahmen (von Claude, änderbar):
 - Kalender: Tage mit Training und Tage mit allen Tages-Quests (`GET /api/month`).
 - Quest-Bild wählbar (`art`: Wasser, Supplement, Lesen, Meditieren, Schritte), sonst passend zum Namen, Unbekanntes als
   Stern. In Export und Import ab Version 10.
+
+## Umfang Version 12: Training schnell starten
+Vom Nutzer festgelegt:
+- Reiter „Training“ nach den freigegebenen Mockups neu: die heutige Einheit mit wenigen Klicks starten.
+
+Annahmen (von Claude, änderbar):
+- Oben die Wochenzeile, darunter die heutige Einheit mit Übungsliste und Startleiste („Starten“, „Zu zweit“). Ein Tipp auf
+  eine Übung startet dort. Verlauf und Woche sind Unterseiten, „Freies Training“ bleibt zugeklappt. Am Desktop (ab 1100 px)
+  drei Spalten ohne die Figur-Spalte.
+- Ohne Plan wird „Ganzkörper Gym“ (Er/Sie) vorgeschlagen.
+- Varianten je Ort: fertige Pläne mit gleichem Typ, gleicher Zielperson und gleichen Trainingstagen an Gym, Zuhause, Büro,
+  nur wenn je Ort eindeutig. Gym/Zuhause/Büro tauscht die Einheit, nicht den Wochenplan. Ein Training deckt auch den Termin
+  einer Variante.
+- Vorschläge (`tips` in `/api/plans`) aus den letzten Sätzen: waren alle beim oberen Ziel, gibt es mehr Gewicht (2,5 kg ab
+  20 kg, sonst 1 kg), zuhause oder ohne Gewicht den Rat zur schwereren Ausführung. Keine Steigerung bei sanften Übungen,
+  unterstützten Maschinen und Übungen auf Zeit.
+- Im laufenden Training gilt ein Satz als erledigt, sobald Wiederholungen eingetragen sind. Der Haken übernimmt den grauen
+  Vorschlag, beim Speichern wird ein leeres Gewicht eines erledigten Satzes ebenfalls damit gefüllt. Haken oder Eintragen
+  startet die Pause.
+- „Beenden“ zeigt erst den Abschluss (Name, Datum, leere Übungen, Core anhängen, Speichern).
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

@@ -1,11 +1,11 @@
 import { render, setChips } from './app.js';
 import { icon } from './art.js';
 import { bestText, infoByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
-import { duoStart, guidedView, toDuo } from './guided.js';
+import { duoStart, fillWeights, guidedView, toDuo } from './guided.js';
 import { levelUpShown } from './levelup.js';
 import { detachPlanDraft, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
+import { trainOverview } from './week.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, today, toast } from './ui.js';
-import { weekSections } from './week.js';
 
 const LEGACY_KEY = 'iron-arc-draft'; // Entwurf aus der Zeit ohne Konten
 let storageKey;
@@ -85,11 +85,11 @@ export const fromTemplate = (t) => ({
 
 function overview() {
   const tile = (template) => h('li', {},
-    h('button', { class: 'tile', 'data-key': `t${template?.id ?? 'new'}`, onclick: () => start(fromTemplate(template)) },
-      art(icon(template ? 'dumbbell' : 'plus'), `swatch sw-${!template ? 'new' : template.builtin ? template.id : 'own'}`),
-      h('strong', {}, template?.name ?? 'Leer starten'),
-      template && h('span', { class: 'mono' }, `${template.exercises.length} ${template.exercises.length === 1 ? 'Übung' : 'Übungen'}`)),
-    template && !template.builtin && h('button', {
+    h('button', { class: 'tile', 'data-key': `t${template.id}`, onclick: () => start(fromTemplate(template)) },
+      art(icon('dumbbell'), `swatch sw-${template.builtin ? template.id : 'own'}`),
+      h('strong', {}, template.name),
+      h('span', { class: 'mono' }, `${template.exercises.length} ${template.exercises.length === 1 ? 'Übung' : 'Übungen'}`)),
+    !template.builtin && h('button', {
       class: 'x', 'aria-label': `Vorlage ${template.name} löschen`,
       onclick: async () => {
         if (!(await ask('Vorlage löschen?', `„${template.name}“ wird gelöscht. Gespeicherte Trainings bleiben.`))) return;
@@ -98,18 +98,21 @@ function overview() {
       },
     }, '×'));
 
-  return [
-    h('h1', {}, 'TRAINING'),
-    ...weekSections(),
+  return [trainOverview(data.workouts,
     h('details', { class: 'card free', open: open.has('free'), ontoggle: (e) => (e.target.open ? open.add('free') : open.delete('free')) },
       h('summary', { 'data-key': 'free' }, 'Freies Training'),
-      h('ul', { class: 'tiles' }, tile(), data.templates.map(tile))),
-    h('h2', { class: 'label' }, 'Verlauf'),
-    data.workouts.length
-      ? h('ul', { class: 'history' }, data.workouts.map(historyItem))
-      : h('div', { class: 'empty' }, h('h2', {}, 'Noch kein Training'), h('p', {}, 'Dein erstes gespeichertes Workout bringt dir mindestens 50 XP.')),
-  ];
+      h('ul', { class: 'tiles' }, data.templates.map(tile))))];
 }
+
+/** Die Übersicht ohne Netz neu zeichnen (anderer Tag, anderer Ort), ohne nach oben zu springen. */
+export function repaint(focus) {
+  $('#view').replaceChildren(...overview());
+  $(`[data-key="${focus}"]`)?.focus({ preventScroll: true });
+}
+
+export const historyList = () => (data.workouts.length
+  ? h('ul', { class: 'history' }, data.workouts.map(historyItem))
+  : h('div', { class: 'empty' }, h('h2', {}, 'Noch kein Training'), h('p', {}, 'Dein erstes gespeichertes Workout bringt dir mindestens 50 XP.')));
 
 function historyItem(w) {
   return h('li', {}, h('details', {
@@ -206,10 +209,11 @@ function parseDraft() {
 
 function showError(error, button) {
   if (error.step !== undefined && draft.guided) {
+    delete draft.finish; // vom Abschluss zurück zur Übung mit dem Fehler
     draft.step = error.step;
     if (draft.duo) draft.duo.show = error.partner ? 1 : 0;
     redraw();
-    button = $('.savebtn');
+    button = $('[data-key=finish]');
   }
   toast(error.message, true);
   button.disabled = false;
@@ -220,7 +224,8 @@ function showError(error, button) {
 
 /** Nach erfolgreichem Speichern: Entwurf weg, Rekorde feiern. */
 async function saved(result, message, date) {
-  const { quest } = draft;
+  const { quest, id } = draft;
+  if (id) showPlansPage({ name: 'history' }); // Bearbeitet wird aus dem Verlauf
   draft = null;
   store();
   // Die Quest, aus der das Training gestartet wurde; vor dem Neuzeichnen, damit ein Level-up beides kennt.
@@ -254,6 +259,10 @@ async function send(body) {
 export const save = once(async (button) => {
   button.disabled = true;
   try {
+    if (draft.guided) {
+      fillWeights(draft.exercises);
+      fillWeights(draft.other ?? []);
+    }
     const body = parseDraft();
     if (draft.duo) {
       button.disabled = false;
@@ -315,8 +324,9 @@ export const textInput = (target, field, props) => h('input', {
   oninput: (e) => { target[field] = e.target.value; e.target.removeAttribute('aria-invalid'); store(); },
 });
 
-/** Zeilen für die Sätze einer Übung. key: data-key-Anfang, z. B. "e0". */
-export function setRows(exercise, key, { label = exercise.name } = {}) {
+/** Zeilen für die Sätze einer Übung im freien Editor. key: data-key-Anfang, z. B. "e0". */
+function setRows(exercise, key) {
+  const label = exercise.name;
   const seconds = exercise.unit === 'seconds';
   const info = infoByName(exercise.name);
   const kg = info?.load !== 'bodyweight' || exercise.sets.some((s) => s.weight);
@@ -340,9 +350,8 @@ export function setRows(exercise, key, { label = exercise.name } = {}) {
         },
       }, '×'))),
     h('button', {
-      // Zu zweit ohne alte Zahl: ein Satz zählt für „dran“ erst, wenn er eingetragen ist.
       class: 'pill', 'data-key': `${key}add`, disabled: exercise.sets.length >= 50,
-      onclick: () => { exercise.sets.push({ ...exercise.sets.at(-1), ...(draft.duo && { reps: '' }) }); redraw(`${key}${kg ? 's' : 'r'}${exercise.sets.length - 1}`); },
+      onclick: () => { exercise.sets.push({ ...exercise.sets.at(-1) }); redraw(`${key}${kg ? 's' : 'r'}${exercise.sets.length - 1}`); },
     }, '+ Satz'),
   ];
 }
@@ -351,19 +360,21 @@ export const metaRow = () => h('div', { class: 'row meta' },
   textInput(draft, 'name', { maxlength: 60, 'aria-label': 'Name des Trainings', 'data-key': 'wname' }),
   textInput(draft, 'date', { type: 'date', max: today(), min: '2000-01-01', 'aria-label': 'Datum', 'data-key': 'wdate' }));
 
-export const draftActions = () => [
-  h('button', { class: 'btn wide savebtn', onclick: (e) => save(e.currentTarget) }, 'Training speichern'),
+export const draftActions = (label = 'Training speichern', discard = 'Verwerfen', ...between) => [
+  h('button', { class: 'btn wide savebtn', 'data-key': 'save', onclick: (e) => save(e.currentTarget) }, label),
+  ...between,
   h('div', { class: 'row spread aftersave' },
+    h('button', { class: 'btn ghost', onclick: saveTemplate }, 'Als Vorlage speichern'),
     h('button', {
       class: 'btn danger',
       onclick: async () => {
         if (!(await ask('Entwurf verwerfen?', draft.id ? 'Deine Änderungen gehen verloren.' : 'Das laufende Training geht verloren.', 'Verwerfen'))) return;
+        if (draft.id) showPlansPage({ name: 'history' });
         draft = null;
         store();
         render();
       },
-    }, 'Verwerfen'),
-    h('button', { class: 'btn ghost', onclick: saveTemplate }, 'Als Vorlage speichern')),
+    }, discard)),
 ];
 
 function editor() {

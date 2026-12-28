@@ -2,7 +2,8 @@
 import { render } from './app.js';
 import { careInfo, fig, GENTLE, howTo, P, PERSON, person, targetText } from './catalog.js';
 import { duoStart, startDay } from './guided.js';
-import { planSheet } from './week.js';
+import { historyList } from './training.js';
+import { planSheet, weekPage } from './week.js';
 import { $, api, ask, attempt, h, modal, once, toast } from './ui.js';
 
 let page = null; // null | {name: 'list'} | {name: 'detail', key} | {name: 'edit', key, plan, original}
@@ -45,11 +46,9 @@ const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
   [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.schedule.some((s) => s.plan === plan.key) ? '✓ In deiner Woche' : P.active === plan.key && '✓ Aktiv']
     .filter(Boolean).map((t) => h('span', { class: 'badge' }, t)));
-export const dayButtons = (plan, key) => plan.days.length > 1 && h('div', { class: 'row' }, plan.days.filter((d) => d.key !== key).map((d) =>
-  h('button', { class: 'pill', 'data-key': `start-${d.key}`, onclick: () => startDay(plan, d.key) }, d.name)));
 
 /** Allein und zu zweit; bei Duo-Plänen steht „zu zweit“ vorn. */
-export function startButtons(plan, day, label, size, key) {
+function startButtons(plan, day, label, size, key) {
   const duo = plan.for === 'duo';
   const buttons = [
     h('button', { class: `btn${duo ? ' ghost' : ''}${size}`, 'data-key': key, onclick: () => startDay(plan, day) }, duo ? 'Allein starten' : label),
@@ -58,10 +57,10 @@ export function startButtons(plan, day, label, size, key) {
   return duo ? buttons.reverse() : buttons;
 }
 
-export const planItem = (p) => h('li', {}, h('button', { class: 'card planitem', 'data-key': p.key, onclick: () => go({ name: 'detail', key: p.key }) },
+const planItem = (p) => h('li', {}, h('button', { class: 'card planitem', 'data-key': p.key, onclick: () => go({ name: 'detail', key: p.key }) },
   h('strong', {}, p.name), badges(p), h('span', { class: 'hint' }, p.days.map((d) => d.name).join(' · '))));
 
-export const newPlan = () => edit(null, { name: 'Mein Plan', person: null, days: [newDay(1)] });
+const newPlan = () => edit(null, { name: 'Mein Plan', person: null, days: [newDay(1)] });
 
 const back = (to, label, after) => h('button', { class: 'pill', 'data-key': 'back', onclick: async () => { await go(to); after?.(); } }, `‹ ${label}`);
 
@@ -379,10 +378,14 @@ function editor() {
 }
 
 export const onPlansPage = () => !!page;
+export const pageName = () => page?.name;
+
+const subPage = (title, nodes) => [back(null, 'Training'), h('h1', {}, title), nodes];
 
 export function plansPage() {
   if (!page) return null;
   if (page.name === 'detail' && !planOf(page.key)) page = { name: 'list' };
-  const nodes = page.name === 'list' ? list() : page.name === 'detail' ? detail(planOf(page.key)) : editor();
+  const nodes = page.name === 'list' ? list() : page.name === 'detail' ? detail(planOf(page.key))
+    : page.name === 'history' ? subPage('VERLAUF', historyList()) : page.name === 'week' ? subPage('WOCHE', weekPage()) : editor();
   return nodes.flat().filter(Boolean);
 }

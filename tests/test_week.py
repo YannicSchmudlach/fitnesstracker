@@ -185,3 +185,16 @@ def test_old_backup_keeps_builtin_slots(api):
     old = {k: v for k, v in export(api).items() if k != "schedule"} | {"version": 6}
     assert restore(api, old).status_code == 204
     assert plans(api)["schedule"] == [FIXED]
+
+
+def test_variant_workout_covers_slot():
+    home = "mann-home-split"
+    variant = [{"key": k, "name": k, "days": [{"key": "push", "name": "Push"}]} for k in ("mann-gym-split", home)]
+    done = [{"id": 1, "date": THU, "plan": home, "plan_day": "push", "name": "Push"}]
+    state = {p["key"]: {"next": "push"} for p in variant}
+    result = logic.occurrences([slot(3, "mann-gym-split", "push")], done, variant, state, THU)
+    assert [(o["done"], o["slot"] is not None) for o in result if o["date"] <= SUN] == [(True, True)]
+    # Gleiches Datum: der exakt gleiche Plan geht vor.
+    both = done + [{"id": 2, "date": THU, "plan": "mann-gym-split", "plan_day": "push", "name": "Gym"}]
+    result = logic.occurrences([slot(3, "mann-gym-split", "push")], both, variant, state, THU)
+    assert [(o["name"], o["slot"] is not None) for o in result if o["date"] <= SUN] == [("Gym", True), ("Push", False)]

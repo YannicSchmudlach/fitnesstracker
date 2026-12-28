@@ -1,11 +1,11 @@
-// Oben auf der Trainingsseite: heutiges Training, die Woche und die eigenen Pläne.
+// Übersicht der Trainingsseite (heutige Einheit, Woche), die Unterseite „Woche“ und die Trainingskarte auf „Heute“.
 import { render } from './app.js';
-import { bannerArt } from './art.js';
-import { isGentle, loadPlans, P, person } from './catalog.js';
-import { startDay } from './guided.js';
-import { dayButtons, go, newPlan, onPlansPage, planItem, startButtons, TYPES } from './plans.js';
-import { draft, fromTemplate, start } from './training.js';
-import { api, art, h, modal, niceDay, once, shiftDay, toast, today, weekStart } from './ui.js';
+import { bannerArt, icon } from './art.js';
+import { fig, isGentle, loadPlans, P, person, targetText } from './catalog.js';
+import { duoStart, sideItems, startDay } from './guided.js';
+import { go, onPlansPage, pageName, TYPES } from './plans.js';
+import { draft, fromTemplate, repaint, start } from './training.js';
+import { api, art, h, modal, niceDay, num, once, shiftDay, toast, today, weekStart } from './ui.js';
 
 const DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 const short = (i) => DAYS[i].slice(0, 2);
@@ -40,7 +40,7 @@ async function saveWeek(change) {
 
 const occurrences = () => P.week.map((o) => ({ ...o, plan: planOf(o.plan) }));
 
-/** Was heute ansteht. Teilen sich die Heldenkarte und die Trainingskarte auf „Heute“. */
+/** Was heute ansteht. Teilen sich die Trainingsseite und die Trainingskarte auf „Heute“. */
 function situation(all) {
   const now = today();
   const todays = all.filter((o) => o.date === now);
@@ -97,48 +97,156 @@ export function todayCard(data, date) {
     const day = active.days.find((d) => d.key === P.state[active.key].next);
     return card('Als Nächstes', day.name, facts(active, day.key), startOrOpen(active, day.key));
   }
-  return card('', 'Wähle einen Plan', button('Pläne ansehen', toTraining));
+  return card('', 'Wähle einen Plan', button('Zum Training', toTraining));
 }
 
-/** Heldenkarte: das Training, das jetzt dran ist. Hat als einzige den Hauptknopf der Seite. */
-function hero(all) {
-  const { open, done, next, planned, active } = situation(all);
+let picked = null; // im Wochenfeld gewählter Termin {date, plan, day}
+let place = null; // gewählter Ort; der gespeicherte Wochenplan ändert sich dadurch nicht
+export const resetUnit = () => { picked = place = null; };
 
-  const card = (badges, title, info, ...actions) => h('section', { class: 'banner hero-card' },
-    h('div', { class: 'scene' }, art(bannerArt(person())),
-      h('div', { class: 'badges' }, badges.filter(Boolean).map((b) => h('span', { class: 'badge' }, b))),
-      h('h2', { class: 'bigtitle' }, soft(title))),
-    h('div', { class: 'bannerbody' }, info, actions));
-  const line = (...parts) => h('p', { class: 'mono' }, parts.filter(Boolean).join(' · '));
-  const facts = (plan, key) => {
-    const day = plan.days.find((d) => d.key === key);
-    return line(plan.name, count(day.exercises.length), day.minutes && `ca. ${day.minutes} Min.`);
+/** Die Einheit, die die Seite zeigt: von Hand gewählt, sonst was jetzt dran ist. */
+function unit(all, workouts) {
+  const now = today();
+  const { open, done, next, planned, active } = situation(all);
+  const weekday = (o) => DAYS[weekdayOf(o.date)];
+  const of = (o, extra) => ({ plan: o.plan, day: o.day, date: o.date, ...extra });
+  const due = (o) => of(o, { badge: ['Heute', o.time].filter(Boolean).join(' · '), label: '▶ Starten' });
+  const chosen = picked && all.find((o) => isOpen(o) && o.date === picked.date && o.plan.key === picked.plan && o.day === picked.day);
+  if (chosen) {
+    return chosen.date === now ? due(chosen)
+      : of(chosen, { badge: `${weekday(chosen)} ${chosen.date > now ? 'vorziehen' : 'nachholen'}`, label: '▶ Heute starten' });
+  }
+  if (open.length) return due(pickNow(open, nowTime()));
+  const own = active && { plan: active, day: P.state[active.key].next };
+  const trained = done || workouts.some((w) => w.date === now);
+  if (trained && (next || own)) {
+    return { ...(next ? of(next) : own), badge: 'Heute erledigt ✓', text: next && `Als Nächstes am ${weekday(next)}.`, label: 'Vorziehen', ghost: true };
+  }
+  if (planned && next) return of(next, { badge: 'Heute ist Ruhetag', text: `Lust trotzdem? Dran wäre es ${weekday(next)}.`, label: '▶ Heute starten' });
+  if (own) return { ...own, badge: 'Als Nächstes', label: '▶ Starten', ask: !P.schedule.some((s) => s.plan === active.key) };
+  const plan = planOf(`${person() === 'f' ? 'frau' : 'mann'}-gym-ganzkoerper`);
+  return { plan, day: P.state[plan.key].next, badge: trained ? 'Heute erledigt ✓' : 'Vorschlag für dich', label: '▶ Starten', intro: true };
+}
+
+/** Allein oder mit Partnerfrage; bei Duo-Plänen ist zu zweit der Normalfall. */
+const solo = (plan, key, step) => startDay(plan, key, null, undefined, step);
+const pair = (plan, key, step) => duoStart(plan, (partner) => startDay(plan, key, partner, undefined, step));
+const begin = (plan, key, step) => (plan.for === 'duo' ? pair : solo)(plan, key, step);
+
+/** „Ganzkörper A“ → A, sonst der Anfang des Namens. */
+const code = (name) => /\s(\S)$/.exec(name)?.[1] ?? name.charAt(0).toUpperCase() + name.slice(1, 4);
+
+function weekRow(all, shown) {
+  const now = today();
+  const start = weekStart(now);
+  return h('ul', { class: 'weekrow', 'aria-label': 'Diese Woche' }, DAYS.map((name, i) => {
+    const date = shiftDay(start, i);
+    const list = all.filter((o) => o.date === date);
+    const open = list.filter(isOpen);
+    const main = date === now && open.length ? pickNow(open, nowTime()) : open[0];
+    const done = !main && list.some((o) => o.done);
+    const mark = main ? code(main.name) : done ? '✓' : '–';
+    const selected = !!main && shown.date === date;
+    const cls = [date === now && 'today', selected && 'sel', done && 'ok', main && date < now && 'past'].filter(Boolean).join(' ');
+    const content = [h('span', {}, short(i)), h('b', { class: mark.length > 1 ? 'long' : '' }, mark)];
+    return h('li', {}, main
+      ? h('button', {
+        class: cls, 'data-key': `wd${i}`, 'aria-pressed': String(selected),
+        'aria-label': [name, main.name, main.time, date === now && 'heute'].filter(Boolean).join(', '),
+        onclick: () => { picked = { date, plan: main.plan.key, day: main.day }; repaint(`wd${i}`); },
+      }, content)
+      : h('span', { class: cls, role: 'img', 'aria-label': `${name}: ${done ? 'erledigt' : 'frei'}${date === now ? ', heute' : ''}` }, content));
+  }));
+}
+
+/** „3 × 60 kg“ aus dem Vorschlag, ohne Vorwerte das Ziel. */
+function rowValue(e) {
+  const n = e.sets.length;
+  const sets = e.t.tip?.sets;
+  if (!sets) return targetText(n, e.t.reps, e.unit);
+  const weight = Math.max(...sets.map((s) => s.weight));
+  return `${n} × ${weight > 0 ? `${num(weight)} kg` : `${sets[0].reps}${e.unit === 'seconds' ? ' s' : ''}`}`;
+}
+
+/** „Lieber etwas anderes?“: ein Tipp startet sofort. */
+function others(all, shown) {
+  const { open, active } = situation(all);
+  const who = person();
+  const seen = new Set();
+  const list = [];
+  const id = (plan, key) => `${P.variants[plan.key]?.gym ?? plan.key}|${key}`;
+  const add = (plan, key) => {
+    if (seen.has(id(plan, key))) return;
+    seen.add(id(plan, key));
+    list.push([plan, plan.days.find((d) => d.key === key)]);
   };
-  if (open.length) {
-    const main = pickNow(open, nowTime());
-    return card(['Heute', main.time], main.name, facts(main.plan, main.day),
-      h('div', { class: 'heroactions' }, startButtons(main.plan, main.day, '▶ Training starten', ' wide', 'start')),
-      open.length > 1 && h('div', { class: 'row' }, h('span', { class: 'mono' }, 'Auch heute'), open.filter((o) => o !== main).map((o) =>
-        h('button', { class: 'pill', 'data-key': `also-${o.plan.key}-${o.day}`, onclick: () => startDay(o.plan, o.day) }, [o.time, o.name].filter(Boolean).join(' ')))));
-  }
-  if (planned) {
-    return card(['Heute'], done ? 'Heute erledigt ✓' : 'Heute ist Ruhetag',
-      next && line(`Als Nächstes: ${when(next)}`, next.name),
-      next && h('button', { class: 'btn ghost wide', 'data-key': 'start', onclick: () => startDay(next.plan, next.day) },
-        done ? 'Vorziehen' : `▶ ${next.name} vorziehen`));
-  }
-  if (active) {
-    const day = active.days.find((d) => d.key === P.state[active.key].next);
-    return card(['Als Nächstes'], day.name, facts(active, day.key),
-      h('div', { class: 'heroactions' }, startButtons(active, day.key, `▶ ${day.name} starten`, ' wide', 'start')),
-      dayButtons(active, day.key),
-      h('div', { class: 'ask-week' }, h('p', { class: 'hint' }, 'An welchen Tagen trainierst du?'),
-        h('div', { class: 'row' },
-          h('button', { class: 'pill', 'data-key': 'planweek', onclick: () => planSheet(active) }, 'Woche planen'),
-          h('button', { class: 'pill', 'data-key': 'plandetail', onclick: () => go({ name: 'detail', key: active.key }) }, 'Übungen ansehen'))));
-  }
-  return card([], 'Wähle einen Plan', h('p', { class: 'hint' }, 'Nimm einen fertigen oder bau deinen eigenen. Dann planst du deine Woche.'),
-    h('button', { class: 'btn wide', 'data-key': 'plans', onclick: () => go({ name: 'list' }) }, 'Pläne ansehen'));
+  seen.add(id(shown.plan, shown.day));
+  const next = (key) => { const plan = planOf(key); add(plan, P.state[key].next); };
+  if (isGentle(shown.plan) && active && !isGentle(active)) next(active.key);
+  for (const o of open) add(o.plan, o.day);
+  for (const d of shown.plan.days.filter((d) => d.key !== shown.day).slice(0, 3)) add(shown.plan, d.key);
+  next('alle-ueberall-mobility-ganzkoerper');
+  next(P.core);
+  const tile = (key, onclick, picture, title, sub) => h('li', {}, h('button', { class: 'card other', 'data-key': key, onclick },
+    picture, h('span', {}, h('strong', {}, title), sub && h('span', { class: 'hint' }, sub)), h('span', { class: 'play', 'aria-hidden': 'true' }, '▶')));
+  return h('ul', { class: 'others' }, list.map(([plan, d]) => {
+    const x = d.exercises[0][who] ?? d.exercises[0];
+    return tile(`other-${plan.key}-${d.key}`, () => begin(plan, d.key), fig(x.exercise ?? x.figure, who, 'thumb'), soft(d.name),
+      [plan.type !== shown.plan.type && TYPES[plan.type], d.minutes && `${d.minutes} Min.`].filter(Boolean).join(' · '));
+  }), tile('other-empty', async () => { if (await start(fromTemplate())) resetUnit(); },
+    art(icon('plus'), 'swatch sw-new'), 'Leer starten'));
+}
+
+export function trainOverview(workouts, free) {
+  const all = occurrences();
+  const who = person();
+  const shown = unit(all, workouts);
+  const variants = P.variants[shown.plan.key];
+  if (variants?.[place]) shown.plan = planOf(variants[place]);
+  const { plan } = shown;
+  const day = plan.days.find((d) => d.key === shown.day) ?? plan.days[0];
+  const duo = plan.for === 'duo';
+  const places = Object.entries({ gym: 'Gym', home: 'Zuhause', office: 'Büro' }).filter(([key]) => variants?.[key]);
+  const slots = P.schedule.length;
+  const ready = P.plans.filter((p) => !p.own).length;
+  const link = (key, label, value, page) => h('li', {}, h('button', { 'data-key': key, onclick: () => go({ name: page }) },
+    h('strong', {}, label), h('span', {}, `${value} ›`)));
+
+  const card = h('section', { class: 'unit' },
+    h('div', { class: 'unithead' },
+      art(bannerArt(who)),
+      h('span', { class: 'badge' }, shown.badge),
+      h('h1', {}, soft(day.name)),
+      h('p', {}, shown.text || [count(day.exercises.length), day.minutes && `ca. ${day.minutes} Min.`].filter(Boolean).join(' · ')),
+      places.length > 1 && h('div', { class: 'places', role: 'group', 'aria-label': 'Ort' }, places.map(([key, label]) => h('button', {
+        class: 'pill', 'data-key': `place-${key}`, 'aria-pressed': String(plan.place === key),
+        onclick: () => { place = key; repaint(`place-${key}`); },
+      }, label)))),
+    h('ul', { class: 'unitlist', 'aria-label': 'Übungen' }, sideItems(plan, day, who, P.state[plan.key].starter).map((e, k) => h('li', {},
+      h('button', { 'data-key': `row${k}`, onclick: () => begin(plan, day.key, k) },
+        fig(e.t.figure, who, 'thumb'), h('strong', {}, soft(e.name)), h('span', {}, rowValue(e)))))));
+
+  const startbar = h('div', { class: 'startbar' },
+    h('button', { class: `btn${shown.ghost ? ' ghost' : ''}`, 'data-key': 'start', onclick: () => begin(plan, day.key) },
+      duo ? '▶ Zu zweit starten' : shown.label),
+    h('button', { class: 'btn ghost', 'data-key': 'pair', onclick: () => (duo ? solo : pair)(plan, day.key) },
+      art(icon('users'), 'ico'), duo ? 'Allein' : 'Zu zweit'));
+
+  return h('div', { class: 'train' },
+    h('div', { class: 'traintop' },
+      shown.intro && h('p', { class: 'hint' }, 'Du brauchst keinen Plan, um loszulegen. Wähle den Ort und starte.'),
+      all.some((o) => o.slot) && [h('h2', { class: 'label wide-only' }, 'Deine Woche'), weekRow(all, shown)]),
+    h('div', { class: 'lead' }, card,
+      shown.ask && h('button', { class: 'pill', 'data-key': 'planweek', onclick: () => planSheet(plan) }, 'Woche planen'),
+      startbar),
+    h('div', { class: 'side' },
+      h('h2', { class: 'label' }, 'Lieber etwas anderes?'),
+      others(all, { ...shown, day: day.key }),
+      h('ul', { class: 'links' },
+        link('history', 'Verlauf', `${workouts.length} ${workouts.length === 1 ? 'Training' : 'Trainings'}`, 'history'),
+        link('week', slots ? 'Woche ändern' : 'Woche planen', slots ? `${slots} ${slots === 1 ? 'Termin' : 'Termine'}` : '', 'week'),
+        link('plans', 'Pläne und eigene Trainings', `${ready} fertige`, 'list')),
+      free));
 }
 
 function chip(o, now) {
@@ -182,7 +290,8 @@ function sheet(title, fields, save, ...buttons) {
       return (error.textContent = e.message);
     }
     dialog.close();
-    await (onPlansPage() ? go(null) : render()); // auf der Trainingsseite nicht nach oben springen
+    // Von der Plan-Detailseite zurück zur Übersicht; „Woche“ und die Übersicht bleiben, wo sie sind.
+    await (onPlansPage() && pageName() !== 'week' ? go(null) : render());
   });
   const close = () => dialog.close();
   const dialog = modal('sheet',
@@ -306,18 +415,8 @@ export function planSheet(plan) {
   ].filter(Boolean), save);
 }
 
-function planning() {
-  const own = P.plans.filter((p) => p.own);
-  return [
-    h('h2', { class: 'label' }, 'Training planen'),
-    h('p', { class: 'hint planhint' }, 'Bau eigene Trainingspläne oder nimm einen fertigen und plane ihn in deine Woche.'),
-    own.length ? h('ul', { class: 'planlist' }, own.map(planItem)) : null,
-    h('button', { class: 'btn ghost wide', 'data-key': 'newplan', onclick: newPlan }, '+ Eigenen Plan anlegen'),
-    h('button', { class: 'btn ghost wide', 'data-key': 'plans-all', onclick: () => go({ name: 'list' }) }, 'Fertige Pläne ansehen'),
-  ].filter(Boolean); // replaceChildren schriebe sonst „null“ hin
-}
-
-export function weekSections() {
-  const all = occurrences();
-  return [hero(all), ...week(all), ...planning()];
+export function weekPage() {
+  const active = planOf(P.active);
+  return [...week(occurrences()),
+    active && h('button', { class: 'btn ghost wide', 'data-key': 'planweek', onclick: () => planSheet(active) }, 'Woche planen')];
 }

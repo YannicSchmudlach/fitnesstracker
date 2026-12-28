@@ -289,6 +289,7 @@ const ICONS = {
   dumbbell: 'M7 6v12M4 9v6M17 6v12M20 9v6M7 12h10',
   lock: 'M5 11h14v10H5zM8 11V8a4 4 0 018 0v3M12 15v2',
   plus: 'M12 5v14M5 12h14',
+  users: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0112 0v1M16 3.5a4 4 0 010 7.5M18 14a6 6 0 014 6v1',
 };
 
 export const icon = (name) =>

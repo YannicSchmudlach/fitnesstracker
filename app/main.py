@@ -523,6 +523,8 @@ def get_plans(user: User, today: logic.Day):
         "person": me["person"],
         "schedule": schedule,
         "week": logic.occurrences(schedule, workouts, plans, state, today),
+        "variants": logic.VARIANTS,
+        "tips": logic.tips(plans, workouts),
     }
 
 

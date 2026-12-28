@@ -34,11 +34,34 @@ CORE = next(p for p in PLANS["plans"] if p["type"] == "core")
 CORE_DAYS = {d["key"] for d in CORE["days"]}
 START_DAYS = 14  # Einstiegsphase: Woche 1 und 2 ab dem ersten gespeicherten Training mit dem Plan
 PAUSE_DAYS = 28  # nach so langer Pause beginnt sie neu
+PLACES = {"gym", "home", "office"}
+
+
+def _variants(plans: list[dict]) -> dict[str, dict[str, str]]:
+    """Derselbe Plan an einem anderen Ort: gleicher Typ, gleiche Zielperson, gleiche Trainingstage."""
+    groups: dict[tuple, list] = {}
+    for p in plans:
+        if p["place"] in PLACES:
+            groups.setdefault((p["type"], p["for"], tuple(d["key"] for d in p["days"])), []).append(p)
+    result = {}
+    for group in groups.values():
+        by_place = {p["place"]: p["key"] for p in group}
+        if 1 < len(by_place) == len(group):  # zwei Pläne am selben Ort: nicht eindeutig
+            result.update({p["key"]: by_place for p in group})
+    return result
+
+
+VARIANTS = _variants(PLANS["plans"])
+
+
+def variant_keys(key: str | None) -> set:
+    return {key, *VARIANTS.get(key, {}).values()}
 
 
 def plan_state(plan: dict, workouts: list, today: str) -> dict:
     """Nächster Tag (nach dem zuletzt trainierten) und ob die Einstiegsphase noch läuft."""
-    uses = [(w["date"], w["id"], w.get("plan_day")) for w in workouts if w.get("plan") == plan["key"]]
+    keys = variant_keys(plan["key"])  # sonst wiederholte sich Tag A beim Ortswechsel
+    uses = [(w["date"], w["id"], w.get("plan_day")) for w in workouts if w.get("plan") in keys]
     if plan["key"] == CORE["key"]:  # auch an ein anderes Training angehängt
         uses += [(w["date"], w["id"], w["core"]) for w in workouts if w.get("core")]
     uses.sort(key=lambda u: u[:2])
@@ -349,14 +372,17 @@ def occurrences(slots: list[dict], workouts: list[dict], plans: list[dict], stat
 
         def fits(i, workout):
             slot = planned[i][1]
-            return i not in covered and workout.get("plan") == slot["plan"] and slot["day"] in (None, workout.get("plan_day"))
+            return (i not in covered and workout.get("plan") in variant_keys(slot["plan"])
+                    and slot["day"] in (None, workout.get("plan_day")))
 
-        # Erst am selben Datum, feste Tage zuerst.
-        for i in sorted(range(len(planned)), key=lambda i: planned[i][1]["day"] is None):
-            match = next((w for w in free if w["date"] == planned[i][0] and fits(i, w)), None)
-            if match:
-                covered[i] = match
-                free.remove(match)
+        # Erst am selben Datum: der exakt gleiche Plan vor seinen Varianten, feste Tage zuerst.
+        for exact in (True, False):
+            for i in sorted(range(len(planned)), key=lambda i: planned[i][1]["day"] is None):
+                match = next((w for w in free if w["date"] == planned[i][0] and fits(i, w)
+                              and (not exact or w.get("plan") == planned[i][1]["plan"])), None)
+                if match:
+                    covered[i] = match
+                    free.remove(match)
         # Vorziehen und Nachholen: der zeitlich nächste offene Termin der Woche, bei Gleichstand der frühere.
         for w in free:
             day = date.fromisoformat(w["date"])
@@ -791,6 +817,60 @@ def records(workouts: list) -> tuple[dict, dict, dict]:
             "points": [{"date": d, "value": v[0] if weighted else v[1]} for d, v in points.items()],
         }
     return fresh, best, history
+
+
+BY_NAME = {e["name"].casefold(): e for e in CATALOG.values()}
+
+
+def tips(plans: list[dict], workouts: list) -> dict[str, dict]:
+    """Letzte Werte und Vorschlag je Übung. Schlüssel "name|einheit" und, für Planübungen, "…|von-bis|home"."""
+    last: dict[tuple, tuple] = {}
+    best: dict[tuple, tuple] = {}  # (Gewicht, Wiederholungen); records() merkt nur den ersten Rekord
+    for w in sorted(workouts, key=lambda w: (w["date"], w["id"])):
+        here: dict[tuple, list] = {}
+        for e in w["exercises"]:
+            sets = [{"weight": s["weight"], "reps": s["reps"]} for s in e["sets"] if s["reps"] > 0]
+            if sets:
+                here.setdefault((e["name"].casefold(), e.get("unit", "reps")), []).extend(sets)
+        for key, sets in here.items():
+            last[key] = (w["date"], sets)
+            if key[0] not in UNRANKED:
+                best[key] = max(best.get(key, (0, 0)), *((s["weight"], s["reps"]) for s in sets))
+
+    def entry(key: tuple) -> dict:
+        day, sets = last[key]
+        top = best.get(key)
+        return {"date": day, "last": sets, "best": top and {"weight": top[0], "reps": top[1]},
+                "up": None, "sets": sets}
+
+    result = {f"{name}|{unit}": entry((name, unit)) for name, unit in last}
+    for plan in plans:
+        home = "home" if plan.get("place") == "home" else ""
+        for x in (x for d in plan["days"] for x in d["exercises"]):
+            for side in [x["m"], x["f"]] if "m" in x else [x]:
+                for catalog_key in [side.get("exercise"), side.get("alternative")]:
+                    info = CATALOG.get(catalog_key) if catalog_key else BY_NAME.get(side.get("name", "").casefold())
+                    name = (info["name"] if info else side.get("name", "")).casefold()
+                    unit = info["unit"] if catalog_key and info else "reps"  # wie im Browser: frei benannt zählt Wdh.
+                    if (name, unit) not in last:
+                        continue
+                    lo, hi = side["reps"]
+                    key = f"{name}|{unit}|{lo}-{hi}|{home}"
+                    if key not in result:
+                        result[key] = _raise(entry((name, unit)), name, unit, info, lo, hi, home)
+    return result
+
+
+def _raise(tip: dict, name: str, unit: str, info: dict | None, lo: int, hi: int, home: str) -> dict:
+    """Alle Sätze am oberen Ziel: mehr Gewicht, wo das geht, sonst schwerer ausführen."""
+    if unit != "reps" or name in UNRANKED or any(s["reps"] < hi for s in tip["last"]):
+        return tip
+    top = max(s["weight"] for s in tip["last"])
+    if top > 0 and info and info["load"] == "kg" and not home:
+        # shortcut: feste Stufen; Hanteln und Maschinen können andere haben, dann je Gerät hinterlegen
+        weight = round(top + (2.5 if top >= 20 else 1), 2)
+        return tip | {"up": "kg", "sets": [{"weight": weight, "reps": lo} for _ in tip["last"]]}
+    return tip | {"up": "reps"}
 
 
 def summary(quests: list, entries: list, workouts: list, today: str) -> dict:

@@ -19,6 +19,13 @@ export function keyByName(name) {
 export const infoByName = (name) => P.exercises[keyByName(name)];
 export const unitByName = (name) => infoByName(name)?.unit ?? 'reps';
 
+// Wie casefold() auf dem Server, soweit es deutsche Namen betrifft.
+const fold = (name) => name.trim().toLowerCase().replaceAll('ß', 'ss');
+/** Letzte Werte ohne Ziel (keine Steigerung). */
+export const tipByName = (name, unit) => P.tips?.[`${fold(name)}|${unit}`];
+/** Vorschlag für eine Planübung: Ziel und Ort entscheiden über die Steigerung. */
+export const tipOf = (name, unit, reps, place) => P.tips?.[`${fold(name)}|${unit}|${reps?.[0]}-${reps?.[1]}|${place === 'home' ? 'home' : ''}`];
+
 /** Die Figur des Kontos. */
 export const person = () => P.person ?? 'm';
 export const PERSON = { m: 'Er', f: 'Sie' };

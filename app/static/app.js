@@ -10,7 +10,7 @@ import { checkLevel } from './levelup.js';
 import { leavePlans, onPlansPage } from './plans.js';
 import { draft, loadDraft, showTraining } from './training.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, toast, toDate, today, weekStart } from './ui.js';
-import { todayCard } from './week.js';
+import { resetUnit, todayCard } from './week.js';
 
 const view = $('#view');
 let day = null; // null = heute, damit ein offener Tab nach Mitternacht richtig bleibt
@@ -44,6 +44,7 @@ export function xpBar(value, max, label, segments = 24) {
 export async function render(quiet) {
   const mine = ++run;
   const route = location.hash.slice(1) || 'heute';
+  if (route !== 'training') resetUnit();
   document.querySelectorAll('.tabs a').forEach((a) =>
     a.hash === `#${route}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const show = { heute: showToday, training: showTraining, fortschritt: showProgress, bestenliste: showBoard }[route] || showToday;
