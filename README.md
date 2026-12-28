@@ -54,6 +54,7 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - **Täglich:** Wasser in Litern, 10.000 Schritte, Kreatin, Omega 3, Vitamin D3, Vitamin B12 und Lesen sind schon angelegt.
   Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst. Er oder Sie legst du dort einmal fest, es bestimmt deine Figur.
 - **Wöchentlich:** Mobility Training, Yoga, Ausdauertraining (2×) und Meditieren.
+  Bei „Er“ kommt Tractus-Training dazu.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 
 ### 🏋️ Training

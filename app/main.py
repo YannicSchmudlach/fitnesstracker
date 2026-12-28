@@ -129,6 +129,8 @@ def register(body: logic.Register, request: Request, response: Response):
         defaults = logic.DEFAULT_QUESTS[2:] if db.rows(con, "quests", user) else logic.DEFAULT_QUESTS
         if body.person == "f":
             defaults = [*defaults[:-1], logic.IRON, defaults[-1]]  # zu den Supplements, vor "Lesen"
+        if body.person == "m":
+            defaults = [*defaults, logic.TRACTUS]
         for quest in defaults:
             add_default(con, user, quest)
         sign_in(con, request, response, user)
@@ -137,6 +139,12 @@ def register(body: logic.Register, request: Request, response: Response):
 
 def add_default(con, user: int, quest: dict, created_on: str = "2000-01-01") -> None:
     db.insert(con, "quests", {**quest, "user_id": user, "created_on": created_on, "deleted_on": None})
+
+
+def add_tractus(con, user: int, created_on: str = "2000-01-01") -> None:
+    live = (q["name"] for q in db.rows(con, "quests", user) if q["deleted_on"] is None)
+    if logic.name_key(logic.TRACTUS["name"]) not in map(logic.name_key, live):
+        add_default(con, user, logic.TRACTUS, created_on)
 
 
 def check_password(request: Request, name: str, password: str) -> int | None:
@@ -472,6 +480,8 @@ def update_settings(user: User, settings: logic.Settings):
             raise HTTPException(409, "Dein Geschlecht ist schon festgelegt und lässt sich nicht ändern.")
         for column, value in values.items():  # nur die Feldnamen des Modells
             con.execute(f"UPDATE users SET {column} = ? WHERE id = ?", (value, user))
+        if values.get("person") == "m":  # oben geprüft: nur beim ersten Festlegen
+            add_tractus(con, user)
 
 
 @app.post("/api/plans", status_code=201)
@@ -511,7 +521,7 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        return {"app": "iron-arc", "version": 5, "active_plan": me["plan"], "person": me["person"]} | {
+        return {"app": "iron-arc", "version": 6, "active_plan": me["plan"], "person": me["person"]} | {
             table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")
         }
 
@@ -552,7 +562,8 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
         # Alte Backups kennen keine Wochen-Quests.
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])
-        # Später dazugekommene Quests soll jedes Konto behalten: Ausdauer ab Version 4, Yoga und Schritte ab 5.
+        # Später dazugekommene Quests soll jedes Konto behalten: Ausdauer ab Version 4, Yoga und Schritte ab 5,
+        # Tractus-Training (nur Konten mit "Er") ab 6.
         live = [q for q in data["quests"] if q["deleted_on"] is None]
         names = {q["name"].casefold() for q in live}
         if backup.version < 4 and "ausdauertraining" not in names:
@@ -562,6 +573,8 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
                 add_default(con, user, logic.YOGA, today)
             if not any(map(logic.is_steps, live)):
                 add_default(con, user, logic.STEPS, today)
+        if backup.version < 6 and con.execute("SELECT person FROM users WHERE id = ?", (user,)).fetchone()[0] == "m":
+            add_tractus(con, user, today)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

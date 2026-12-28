@@ -44,7 +44,7 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
 2. **Konten**: Registrieren und Anmelden mit Nutzername und Passwort, Abmelden. Keine E-Mail, daher Passwort-Reset nur
    per Befehl im Container. Jeder sieht und ändert nur eigene Daten. Neue Konten bekommen Kreatin, Wasser, Omega 3,
    Vitamin D3, Vitamin B12 (täglich, ohne vorgegebene Dosis) sowie Mobility und Meditieren (wöchentlich).
-   Später dazugekommen: Lesen (täglich, 20 XP) und Ausdauertraining (wöchentlich).
+   Später dazugekommen: Lesen (täglich, 20 XP) und Ausdauertraining (wöchentlich), bei „Er“ außerdem Tractus-Training (Version 8).
    Daten aus Version 1 gehören dem **ersten** Konto, das sich registriert.
 3. **Bestenliste**: eigener Tab, „Diese Woche“ und „Gesamt“ nach XP, eigener Platz hervorgehoben. Andere sehen nur
    Nutzername, Level, XP und aktuelle Streak, nie Trainings oder Quests. Gleiche XP = gleicher Platz.
@@ -156,6 +156,17 @@ Annahmen (von Claude, änderbar):
 - „Keine Bewertung“ heißt: Übungen aus Mobility, Yoga, Faszienrolle und Füße zählen nicht für Rekorde, Bestleistungen und
   Diagramm. XP, Sätze, Streak und „Letztes Mal“ bleiben.
 - Backups vor Version 5 bekommen beim Import Yoga und Schritte dazu.
+
+## Umfang Version 8: Tractus-Training
+Vom Nutzer festgelegt:
+- Eine wöchentliche Aufgabe für ihn gegen Schmerzen am Tractus iliotibialis beim Joggen, z. B. mit der Faszienrolle.
+
+Annahmen (von Claude, änderbar):
+- Nur Konten mit „Er“, 1× pro Woche, von Hand abgehakt, löschbar.
+- Dazu ein Plan gleichen Namens. Schwerpunkt ist die Kräftigung der seitlichen Hüfte, weil Quellen das am besten belegen;
+  Rollen und Dehnen sind umstritten.
+- Plantyp Faszienrolle, daher ohne Einstiegsphase.
+- Backups vor Version 6 bekommen die Quest beim Import dazu.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

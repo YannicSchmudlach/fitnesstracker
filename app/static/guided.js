@@ -125,7 +125,7 @@ function card(i, who) {
         class: 'pill', 'data-key': `${prefix}${i}swap`,
         onclick: async () => { if (await swap(list, i)) redraw(`${prefix}${i}swap`); },
       }, `Tauschen: ${t.alt.name}`),
-      t.optional && !who && h('button', { class: 'pill', onclick: () => jump(i + 1) }, 'Überspringen')),
+      t.optional && !who && i < draft.exercises.length - 1 && h('button', { class: 'pill', onclick: () => jump(i + 1) }, 'Überspringen')),
     info && h('details', { class: 'info' }, h('summary', { 'data-key': `${prefix}${i}how` }, 'So geht’s'),
       h('div', {}, howTo(info))));
 }

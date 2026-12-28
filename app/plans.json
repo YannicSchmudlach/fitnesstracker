@@ -22557,6 +22557,108 @@
      ]
     }
    ]
+  },
+  {
+   "key": "alle-home-roller-tractus",
+   "name": "Tractus-Training",
+   "for": "all",
+   "place": "home",
+   "type": "roller",
+   "days_per_week": 3,
+   "summary": "Für Läufer mit Schmerzen außen am Knie: kurz ausrollen, dann die seitliche Hüfte kräftigen. Das ist am besten untersucht. Für die Quest reicht einmal pro Woche, zum Kräftigen ist dreimal besser. Übe schmerzfrei und jogge nur so viel, wie ohne Schmerzen geht, vor allem bergab. Lass es ärztlich abklären, wenn das Knie geschwollen, warm oder rot ist, blockiert, wegknickt, in Ruhe schmerzt, du nicht normal auftreten kannst oder es nach ein paar Wochen nicht besser wird.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Rollen & Hüfte kräftigen",
+     "minutes": 23,
+     "exercises": [
+      {
+       "exercise": "rolle-gesaess",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Seitlich oben am Gesäß sitzen die Muskeln, die am Tractus ziehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-oberschenkel-aussen",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Wenig Druck. Die schmerzende Stelle außen am Knie auslassen. Tut es danach mehr weh, lass die Übung weg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "clamshells",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 30,
+       "hint": "Das Becken bleibt ruhig, langsam absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitliches-beinheben",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 30,
+       "hint": "Bein leicht nach hinten führen, Zehen nach vorn.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 30,
+       "hint": "Zu schwer: das untere Knie gebeugt am Boden lassen. Drückt es außen am Knie, leg ein Kissen unter.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "Das Becken bleibt gerade. Zu schwer: beide Füße am Boden.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "bein-kreuzen-liegend",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Sanft, nur wenn es angenehm ist.",
+       "optional": true,
+       "alternative": null
+      }
+     ]
+    }
+   ]
   }
  ]
 }

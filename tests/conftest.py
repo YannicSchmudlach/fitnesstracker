@@ -28,7 +28,7 @@ def register(api, name="Held", password=PASSWORD, person="m"):
 
 @pytest.fixture
 def api():
-    """Angemeldet als erstes Konto: Quest 1 Kreatin, 2 Wasser, 3 Mobility."""
+    """Angemeldet als erstes Konto: Quest 1 Kreatin, 2 Wasser, 3 Mobility, 4 Tractus-Training (Konto mit "Er")."""
     with client() as first:
         assert register(first).status_code == 201
         yield first

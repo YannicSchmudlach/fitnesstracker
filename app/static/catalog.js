@@ -33,8 +33,9 @@ export const GENTLE = ['mobility', 'yoga', 'roller', 'feet'];
 const groupsOf = (plan) => plan?.days.flatMap((d) => d.exercises.flatMap((x) => (x.m ? [x.m, x.f] : [x])))
   .map((x) => P.exercises[x.exercise]?.group) ?? [];
 
-/** Am Inhalt erkannt, denn kopierte und eigene Pläne haben keinen `type`. */
+/** Fertige Pläne am Typ, kopierte und eigene (ohne `type`) am Inhalt. */
 export function isGentle(plan) {
+  if (plan?.type) return GENTLE.includes(plan.type);
   const groups = groupsOf(plan);
   return groups.length > 0 && groups.every((g) => GENTLE.includes(g));
 }

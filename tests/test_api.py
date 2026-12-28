@@ -86,7 +86,7 @@ def test_import_roundtrip_and_rollback(api, monkeypatch):
 
     orphan = backup | {"entries": [{"quest_id": 99, "date": T, "value": 1}]}
     assert post(orphan).status_code == 422
-    assert post(backup | {"version": 6}).status_code == 422
+    assert post(backup | {"version": 7}).status_code == 422
 
     real = db.insert
 
@@ -190,7 +190,7 @@ def test_first_account_takes_over_old_data(tmp_path, monkeypatch, version):
     for _ in range(2):  # zweiter Start: nichts zu tun
         with client() as api:
             pass
-    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 8
+    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 9
     assert api.get("/api/session").json() == {"user": None, "unclaimed": True}
     second = client()
     with ThreadPoolExecutor(2) as pool:  # gleichzeitig: nur eines darf die Daten bekommen
@@ -200,7 +200,7 @@ def test_first_account_takes_over_old_data(tmp_path, monkeypatch, version):
     assert [w["name"] for w in old["workouts"]] == ["Alt"] and new["workouts"] == [] and new["entries"] == []
     assert old["entries"] == [{"quest_id": 1, "date": T, "value": 1}]
     for backup in backups:
-        assert [q["name"] for q in backup["quests"]] == ["Kreatin", "Wasser", "Mobility Training"]
+        assert [q["name"] for q in backup["quests"]] == ["Kreatin", "Wasser", "Mobility Training", "Tractus-Training"]
     assert api.get("/api/session").json()["unclaimed"] is False
 
 

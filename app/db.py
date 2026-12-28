@@ -92,6 +92,13 @@ INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
       AND lower(trim(q.unit)) = 'schritte');
 PRAGMA user_version = 8;
 """
+# Konten ohne Er/Sie fehlen hier: sie bekommen die Quest, wenn sie "Er" festlegen.
+MIGRATION_9 = """
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Tractus-Training', 'check', 1, '', '[]', '2000-01-01', id, 'week' FROM users WHERE person = 'm' AND NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND lower(trim(q.name)) = 'tractus-training');
+PRAGMA user_version = 9;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -112,11 +119,11 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 8:
+        if version < 9:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
             steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "")
-            steps += (MIGRATION_7 if version < 7 else "") + MIGRATION_8
+            steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "") + MIGRATION_9
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

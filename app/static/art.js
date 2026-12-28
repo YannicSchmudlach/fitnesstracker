@@ -258,6 +258,7 @@ const DETAILS = {
 const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
 const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', read: 'book', yoga: 'yoga', steps: 'steps', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
 const kindOf = (q) => (/yoga/i.test(q.name) ? 'yoga'
+  : /tractus|läuferknie/i.test(q.name) ? 'legs' // Laufschuh, sonst hinge das Bild an der ID
   : /schritt/i.test(q.name) || q.unit?.trim().toLowerCase() === 'schritte' ? 'steps'
   : /mobil|dehn|stretch/i.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'
