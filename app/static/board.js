@@ -9,28 +9,29 @@ export async function showBoard() {
   const me = data.total.find((r) => r.me);
   setChips({ level: { level: me.level, xp: me.xp }, streak: me.streak });
   const rows = data[span];
-  const mine = rows.find((r) => r.me);
-  const monday = weekStart(today());
+  const monday = shiftDay(weekStart(today()), span === 'last' ? -7 : 0);
   const tab = (name, label) =>
     h('button', { class: 'pill', 'data-key': name, 'aria-pressed': String(span === name), onclick: () => { span = name; render(); } }, label);
+  const day = (d) => niceDay(d, { weekday: 'short', day: '2-digit', month: '2-digit' });
+  const winners = data.last.filter((r) => r.rank === 1 && r.xp > 0);
+  const names = winners.map((r) => r.name);
 
   return [
     h('h1', {}, 'BESTENLISTE'),
-    h('p', { class: 'slogan board-slogan' }, 'Wer levelt am härtesten?'),
-    h('div', { class: 'row filters' }, tab('week', 'Diese Woche'), tab('total', 'Gesamt')),
-    h('p', { class: 'mono' }, span === 'week' ? `${niceDay(monday)} – ${niceDay(shiftDay(monday, 6))}` : 'Alle XP seit dem Start'),
-    h('section', { class: 'plaque card' },
-      h('div', { class: 'row spread' },
-        h('div', { class: 'levelbox' }, h('strong', {}, `#${mine.rank}`), h('span', { class: 'mono' }, 'Dein Platz')),
-        h('div', { class: 'xptotal' }, h('strong', {}, num(mine.xp)), h('span', { class: 'mono' }, span === 'week' ? 'XP diese Woche' : 'XP gesamt')))),
+    h('div', { class: 'row filters', role: 'group', 'aria-label': 'Zeitraum' }, tab('week', 'Diese Woche'), tab('last', 'Letzte Woche'), tab('total', 'Gesamt')),
+    h('p', { class: 'hint' }, span === 'total' ? 'Alles seit der Anmeldung. Wer länger dabei ist, hat mehr gesammelt.' : `${day(monday)} bis ${day(shiftDay(monday, 6))}`),
     h('ol', { class: 'board' }, rows.map((r) => h('li', { class: r.me ? 'me' : '', 'aria-current': r.me ? 'true' : null },
-      h('b', { class: `rank r${r.rank}` }, String(r.rank)),
+      h('b', { class: `rank r${r.xp > 0 ? r.rank : 0}` }, r.xp > 0 ? String(r.rank) : '–'),
       h('span', { class: 'avatar', 'aria-hidden': 'true' }, [...r.name][0].toUpperCase()),
       h('span', { class: 'who' },
-        h('span', { class: 'row' }, h('strong', {}, r.name, r.me ? ' (du)' : ''),
-          h('span', { class: 'streak mono', role: 'img', 'aria-label': `Streak ${r.streak}`, title: 'Streak in Tagen' }, art(icon('flame'), 'ico'), String(r.streak))),
-        h('span', { class: 'mono' }, `LVL ${r.level}`)),
-      h('span', { class: 'score' }, h('strong', {}, num(r.xp)), h('span', { class: 'mono' }, 'XP'))))),
+        h('strong', {}, r.name, r.me ? ' (du)' : ''),
+        h('span', { class: 'hint' }, `Level ${r.level} `,
+          h('span', { class: 'flames', role: 'img', 'aria-label': `Streak ${r.streak}`, title: 'Streak in Tagen' }, art(icon('flame'), 'ico'), String(r.streak)))),
+      h('span', { class: 'score' }, h('strong', {}, num(r.xp)), h('span', { class: 'mono' }, ' XP'))))),
+    span === 'week' && winners.length > 0 && h('button', { class: 'card winner', 'data-key': 'winner', onclick: () => { span = 'last'; render(); } },
+      h('span', {}, `Letzte Woche ${names.length > 1 ? 'gewannen' : 'gewann'} `,
+        h('strong', {}, names.length > 1 ? `${names.slice(0, -1).join(', ')} und ${names.at(-1)}` : names[0]), ` mit ${num(winners[0].xp)} XP`),
+      h('span', { 'aria-hidden': 'true' }, '›')),
     rows.length === 1 && h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Konkurrenz'), h('p', {}, 'Sobald sich noch jemand registriert, seht ihr hier, wer vorne liegt.')),
   ].filter(Boolean);
 }

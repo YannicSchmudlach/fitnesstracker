@@ -126,9 +126,9 @@ def test_gentle_exercises_have_no_records():
 
 def test_next_day_and_start_phase(api):
     key = "mann-gym-split"
-    assert plans(api)["state"][key] == {"next": "push", "starter": True}
+    assert plans(api)["state"][key] == {"next": "push", "starter": True, "last": None}
     api.post("/api/workouts", json=body("2026-03-07", plan=key, plan_day="pull"))  # 13 Tage her
-    assert plans(api)["state"][key] == {"next": "beine", "starter": True}
+    assert plans(api)["state"][key] == {"next": "beine", "starter": True, "last": {"date": "2026-03-07", "day": "pull"}}
     assert plans(api, "2026-03-21")["state"][key]["starter"] is False
     api.post("/api/workouts", json=body(plan=key, plan_day="beine", core="b"))
     state = plans(api)["state"]
@@ -233,9 +233,9 @@ def test_bodyweight_and_seconds_records(api):
 
     save("2026-03-01", ("Crunches", 0, 10, None), ("Plank", 0, 30, "seconds"), ("Latzug", 30, 8, None))
     fresh = save("2026-03-02", ("Crunches", 0, 12, None), ("Plank", 0, 45, "seconds"), ("Latzug", 30, 12, None))["records"]
-    assert [(r["name"], r["reps"], r["unit"]) for r in fresh] == [("Crunches", 12, "reps"), ("Plank", 45, "seconds")]
+    assert [(r["name"], r["reps"], r["unit"]) for r in fresh] == [("Crunches", 12, "reps"), ("Plank", 45, "seconds"), ("Latzug", 12, "reps")]
     history = api.get("/api/progress", params={"today": T}).json()["history"]
-    assert history["Plank"] == {"kind": "seconds", "points": [{"date": "2026-03-01", "value": 30}, {"date": "2026-03-02", "value": 45}]}
+    assert history["Plank"] == {"kind": "seconds", "points": [{"date": "2026-03-01", "value": 30, "reps": 30}, {"date": "2026-03-02", "value": 45, "reps": 45}]}
     assert history["Latzug"]["kind"] == "kg" and history["Crunches"]["kind"] == "reps"
     backup = export(api)
     assert [e.get("unit") for e in backup["workouts"][0]["exercises"]] == [None, "seconds", None]

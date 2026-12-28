@@ -77,6 +77,7 @@ def plan_state(plan: dict, workouts: list, today: str) -> dict:
     starter = previous is None or (now - previous).days >= PAUSE_DAYS or (now - begin).days < START_DAYS
     return {
         "next": days[(days.index(last) + 1) % len(days)] if last in days else days[0],
+        "last": {"date": uses[-1][0], "day": last} if uses else None,
         "starter": starter and not plan.get("own") and plan.get("type") not in GENTLE,
     }
 
@@ -169,7 +170,7 @@ class Exercise(Model):
 
 def _some_reps(exercises: list[Exercise]) -> None:
     if not any(s.reps for e in exercises for s in e.sets):
-        raise ValueError("Mindestens ein Satz braucht Wiederholungen")
+        raise ValueError("Mindestens ein Satz braucht Wiederholungen oder Sekunden")
 
 
 Key = Annotated[str, Field(min_length=1, max_length=40)]
@@ -588,17 +589,37 @@ def fitness_points(since: str, quests: list, entries: list, workouts: list) -> d
     return points
 
 
-def fitness_view(fitness: dict | None, quests: list, entries: list, workouts: list) -> dict | None:
-    if not fitness:
-        return None
+def _axes(fitness: dict, quests: list, entries: list, workouts: list) -> list[dict]:
     points = fitness_points(fitness["date"], quests, entries, workouts)
     axes = []
     for key, name in AXES.items():
         start = fitness["start"][key]
         now = round(start + (100 - start) * (1 - math.exp(-points[key] / GROWTH)))
         axes.append({"key": key, "name": name, "start": start, "now": now})
-    average = {k: round(sum(a[k] for a in axes) / len(axes)) for k in ("start", "now")}
-    return {"date": fitness["date"], "axes": axes, **average}
+    return axes
+
+
+def _average(axes: list[dict], key: str) -> int:
+    return round(sum(a[key] for a in axes) / len(axes))
+
+
+def fitness_view(fitness: dict | None, quests: list, entries: list, workouts: list, today: str) -> dict | None:
+    if not fitness:
+        return None
+    axes = _axes(fitness, quests, entries, workouts)
+    now = _average(axes, "now")
+    # Durchschnitt je Monatsende seit dem Start, der letzte Punkt ist heute; höchstens 24 Monate.
+    ends, month = [], date.fromisoformat(fitness["date"]).replace(day=1)
+    while month.isoformat() <= today:
+        month = (month + timedelta(31)).replace(day=1)
+        ends.append((month - timedelta(1)).isoformat())
+    history = [
+        {"date": end, "value": _average(_axes(fitness, quests, [e for e in entries if e["date"] <= end],
+                                              [w for w in workouts if w["date"] <= end]), "now")}
+        for end in ends[-24:-1]
+    ]
+    return {"date": fitness["date"], "axes": axes, "start": _average(axes, "start"), "now": now,
+            "history": [*history, {"date": today, "value": now}]}
 
 
 class BackupQuest(QuestData):
@@ -784,7 +805,7 @@ def streaks(days: set[str], today: str) -> tuple[int, int]:
 def records(workouts: list) -> tuple[dict, dict, dict]:
     """(neue Rekorde je Workout-ID, Bestleistung je Übung, Verlauf je Übung).
 
-    Mit Gewicht zählt das höchste Gewicht, ohne Gewicht die meisten Wiederholungen bzw. Sekunden.
+    Rekord ist mehr Gewicht oder gleiches Gewicht mit mehr Wiederholungen bzw. Sekunden.
     Übungen aus UNRANKED zählen nicht.
     """
     fresh, best, days = {}, {}, {}
@@ -800,9 +821,10 @@ def records(workouts: list) -> tuple[dict, dict, dict]:
         fresh[w["id"]] = []
         for key, (weight, reps, name) in tops.items():
             old = best.get(key)
-            new = old and (weight > old["weight"] or (weight == old["weight"] == 0 and reps > old["reps"]))
+            new = old and (weight, reps) > (old["weight"], old["reps"])
             if new:
-                fresh[w["id"]].append({"name": name, "weight": weight, "reps": reps, "unit": key[1]})
+                fresh[w["id"]].append({"name": name, "weight": weight, "reps": reps, "unit": key[1],
+                                       "old": {"weight": old["weight"], "reps": old["reps"]}})
             if not old or new:
                 best[key] = {"name": name, "weight": weight, "reps": reps, "date": w["date"], "unit": key[1]}
             points = days.setdefault(key, {})
@@ -814,18 +836,86 @@ def records(workouts: list) -> tuple[dict, dict, dict]:
             label += " (Sekunden)" if key[1] == "seconds" else " (Wdh.)"
         history[label] = {
             "kind": "kg" if weighted else key[1],
-            "points": [{"date": d, "value": v[0] if weighted else v[1]} for d, v in points.items()],
+            "points": [{"date": d, "value": v[0] if weighted else v[1], "reps": v[1]} for d, v in points.items()],
         }
     return fresh, best, history
+
+
+def news(before: list, after: list, best: dict) -> list[dict]:
+    """Beim Bearbeiten: nur Rekorde, die vorher nicht gemeldet waren und noch die Bestleistung sind."""
+    def mark(r: dict) -> tuple:
+        return r["name"].casefold(), r["unit"], r["weight"], r["reps"]
+
+    seen = {mark(r) for r in before}
+    current = {mark(r) for r in best.values()}
+    return [r for r in after if mark(r) not in seen and mark(r) in current]
+
+
+MILESTONE_WORKOUTS, MILESTONE_LEVEL = 100, 40
+
+
+def milestones(quests: list, entries: list, workouts: list, today: str) -> list[dict]:
+    """Drei feste Ziele. left sagt, was noch fehlt."""
+    done, weeks = done_quests(quests, entries), reached_weeks(quests, entries)
+    trained = sorted(w["date"] for w in workouts)
+
+    def row(name: str, day: str | None, left: str) -> dict:
+        return {"name": name, "done": day is not None, "date": day, "left": "" if day else left}
+
+    def count(n: int, one: str, many: str) -> str:
+        return f"noch {n} {one if n == 1 else many}"
+
+    hundred = trained[MILESTONE_WORKOUTS - 1] if len(trained) >= MILESTONE_WORKOUTS else None
+
+    first = min([*trained, *(d for _, d in done), *(d for _, d in week_ticks(quests, entries))], default=None)
+    start = date.fromisoformat(min(first or today, today))
+    try:
+        year = start.replace(year=start.year + 1)
+    except ValueError:  # 29. Februar
+        year = date(start.year + 1, 3, 1)
+    rest = (year - date.fromisoformat(today)).days
+
+    # XP sind je Tag unabhängig (Deckel pro Tag), also Tag für Tag aufsummieren.
+    need = sum(100 * level for level in range(1, MILESTONE_LEVEL))
+    xp, reached = 0, None
+    for day in sorted({*trained, *(d for _, d in done), *(d for _, d in weeks)}):
+        xp += total_xp({x for x in done if x[1] == day}, [w for w in workouts if w["date"] == day],
+                       {x for x in weeks if x[1] == day}, quests)
+        if xp >= need:
+            reached = day
+            break
+    return [
+        row("100 Trainings", hundred, count(MILESTONE_WORKOUTS - len(trained), "Training", "Trainings")),
+        row("1 Jahr dabei", year.isoformat() if first and rest <= 0 else None, count(rest, "Tag", "Tage")),
+        row(f"Level {MILESTONE_LEVEL}", reached,
+            count(MILESTONE_LEVEL - level_info(total_xp(done, workouts, weeks, quests))["level"], "Level", "Level")),
+    ]
 
 
 BY_NAME = {e["name"].casefold(): e for e in CATALOG.values()}
 
 
-def tips(plans: list[dict], workouts: list) -> dict[str, dict]:
-    """Letzte Werte und Vorschlag je Übung. Schlüssel "name|einheit" und, für Planübungen, "…|von-bis|home"."""
-    last: dict[tuple, tuple] = {}
-    best: dict[tuple, tuple] = {}  # (Gewicht, Wiederholungen); records() merkt nur den ersten Rekord
+def _planned(day: dict):
+    """(Name, Einheit, Katalogeintrag, Planübung) je Übung eines Trainingstags, mit beiden Duo-Seiten und Alternativen."""
+    for x in day["exercises"]:
+        for side in [x["m"], x["f"]] if "m" in x else [x]:
+            for catalog_key in [side.get("exercise"), side.get("alternative")]:
+                info = CATALOG.get(catalog_key) if catalog_key else BY_NAME.get(side.get("name", "").casefold())
+                name = (info["name"] if info else side.get("name", "")).casefold()
+                unit = info["unit"] if catalog_key and info else "reps"  # wie im Browser: frei benannt zählt Wdh.
+                if name:
+                    yield name, unit, info, side
+
+
+def tips(plans: list[dict], workouts: list, today: str) -> dict[str, dict]:
+    """Letzte Werte und Vorschlag je Übung. Schlüssel "name|einheit" und, für Planübungen, "…|von-bis|home|sätze"."""
+    ranges: dict[tuple, set] = {}  # (Plan, Tag, Name, Einheit) -> Zielbereiche
+    for plan in plans:
+        for d in plan["days"]:
+            for name, unit, _, side in _planned(d):
+                ranges.setdefault((plan.get("key"), d.get("key"), name, unit), set()).add(tuple(side["reps"]))
+    past: dict[tuple, list] = {}  # je Übung (Datum, Sätze, Zielbereiche), ältestes zuerst
+    best: dict[tuple, tuple] = {}  # (Gewicht, Wiederholungen)
     for w in sorted(workouts, key=lambda w: (w["date"], w["id"])):
         here: dict[tuple, list] = {}
         for e in w["exercises"]:
@@ -833,43 +923,60 @@ def tips(plans: list[dict], workouts: list) -> dict[str, dict]:
             if sets:
                 here.setdefault((e["name"].casefold(), e.get("unit", "reps")), []).extend(sets)
         for key, sets in here.items():
-            last[key] = (w["date"], sets)
+            target = (ranges.get((w.get("plan"), w.get("plan_day"), *key), set())
+                      | ranges.get((CORE["key"], w.get("core"), *key), set()))
+            past.setdefault(key, []).append((w["date"], sets, target))
             if key[0] not in UNRANKED:
                 best[key] = max(best.get(key, (0, 0)), *((s["weight"], s["reps"]) for s in sets))
 
-    def entry(key: tuple) -> dict:
-        day, sets = last[key]
+    def entry(key: tuple, target: tuple | None = None) -> dict:
+        # Das neueste Training mit diesem oder unbekanntem Zielbereich: leichte und schwere Tage nicht mischen.
+        fits = [p for p in past[key] if target is None or not p[2] or target in p[2]]
+        day, sets, _ = (fits or past[key])[-1]
         top = best.get(key)
         return {"date": day, "last": sets, "best": top and {"weight": top[0], "reps": top[1]},
                 "up": None, "sets": sets}
 
-    result = {f"{name}|{unit}": entry((name, unit)) for name, unit in last}
+    result = {f"{name}|{unit}": entry((name, unit)) for name, unit in past}
     for plan in plans:
         home = "home" if plan.get("place") == "home" else ""
-        for x in (x for d in plan["days"] for x in d["exercises"]):
-            for side in [x["m"], x["f"]] if "m" in x else [x]:
-                for catalog_key in [side.get("exercise"), side.get("alternative")]:
-                    info = CATALOG.get(catalog_key) if catalog_key else BY_NAME.get(side.get("name", "").casefold())
-                    name = (info["name"] if info else side.get("name", "")).casefold()
-                    unit = info["unit"] if catalog_key and info else "reps"  # wie im Browser: frei benannt zählt Wdh.
-                    if (name, unit) not in last:
-                        continue
-                    lo, hi = side["reps"]
-                    key = f"{name}|{unit}|{lo}-{hi}|{home}"
+        starter = not plan.get("own") and plan.get("type") not in GENTLE
+        for d in plan["days"]:
+            for name, unit, info, side in _planned(d):
+                if (name, unit) not in past:
+                    continue
+                lo, hi = side["reps"]
+                # In der Einstiegsphase ein Satz weniger, wie fewer() in guided.js.
+                for need in {side["sets"], max(1, side["sets"] - 1) if starter else side["sets"]}:
+                    key = f"{name}|{unit}|{lo}-{hi}|{home}|{need}"
                     if key not in result:
-                        result[key] = _raise(entry((name, unit)), name, unit, info, lo, hi, home)
+                        result[key] = _raise(entry((name, unit), (lo, hi)), name, unit, info, lo, hi, need, home, today)
     return result
 
 
-def _raise(tip: dict, name: str, unit: str, info: dict | None, lo: int, hi: int, home: str) -> dict:
-    """Alle Sätze am oberen Ziel: mehr Gewicht, wo das geht, sonst schwerer ausführen."""
-    if unit != "reps" or name in UNRANKED or any(s["reps"] < hi for s in tip["last"]):
+def _raise(tip: dict, name: str, unit: str, info: dict | None, lo: int, hi: int, need: int, home: str, today: str) -> dict:
+    """Vorschlag aus den Sätzen mit dem höchsten Gewicht, leichtere (Aufwärmen) bleiben wie sie waren.
+
+    up: "kg" mehr Gewicht, "reps" schwerer ausführen, "rep" eine Wiederholung mehr, "sets" erst alle Sätze schaffen,
+    "pause" nach langer Pause nicht steigern.
+    """
+    if unit != "reps" or name in UNRANKED:
         return tip
+    if (date.fromisoformat(today) - date.fromisoformat(tip["date"])).days >= PAUSE_DAYS:
+        return tip | {"up": "pause"}
     top = max(s["weight"] for s in tip["last"])
-    if top > 0 and info and info["load"] == "kg" and not home:
+    heavy = [s for s in tip["last"] if s["weight"] == top]
+    more = top > 0 and bool(info) and info["load"] == "kg" and not home  # gibt es mehr Gewicht?
+    tip = tip | {"need": need, "more": more}
+    if any(s["reps"] < hi for s in heavy):
+        return tip | {"up": "rep", "sets": [{**s, "reps": s["reps"] + 1} if s["weight"] == top and s["reps"] < hi else s
+                                            for s in tip["last"]]}
+    if len(heavy) < need:
+        return tip | {"up": "sets"}
+    if more:
         # shortcut: feste Stufen; Hanteln und Maschinen können andere haben, dann je Gerät hinterlegen
         weight = round(top + (2.5 if top >= 20 else 1), 2)
-        return tip | {"up": "kg", "sets": [{"weight": weight, "reps": lo} for _ in tip["last"]]}
+        return tip | {"up": "kg", "sets": [{"weight": weight, "reps": lo} if s["weight"] == top else s for s in tip["last"]]}
     return tip | {"up": "reps"}
 
 
@@ -901,18 +1008,23 @@ def _ranked(rows: list[dict], key: str) -> list[dict]:
 def leaderboard(players: list[tuple], today: str) -> dict:
     """players: (Name, ist_ich, Quests, Einträge, Workouts). Zukünftige Einträge zählen nicht."""
     start = monday(today)
+    before = (date.fromisoformat(start) - timedelta(7)).isoformat()
     rows = []
     for name, me, quests, entries, workouts in players:
         entries = [e for e in entries if e["date"] <= today]
         workouts = [w for w in workouts if w["date"] <= today]
         done, weeks = done_quests(quests, entries), reached_weeks(quests, entries)
         total = total_xp(done, workouts, weeks, quests)
-        week = total_xp(
-            {d for d in done if d[1] >= start},
-            [w for w in workouts if w["date"] >= start],
-            {d for d in weeks if d[1] >= start},
-            quests,
+        week, last = (
+            total_xp(
+                {d for d in done if lo <= d[1] < hi},
+                [w for w in workouts if lo <= w["date"] < hi],
+                {d for d in weeks if lo <= d[1] < hi},
+                quests,
+            )
+            for lo, hi in ((start, "9999"), (before, start))
         )
         streak, _ = streaks(streak_days(quests, done, workouts), today)
-        rows.append({"name": name, "me": me, "level": level_info(total)["level"], "streak": streak, "week": week, "total": total})
-    return {"week": _ranked(rows, "week"), "total": _ranked(rows, "total")}
+        rows.append({"name": name, "me": me, "level": level_info(total)["level"], "streak": streak, "week": week,
+                     "last": last, "total": total})
+    return {key: _ranked(rows, key) for key in ("week", "last", "total")}

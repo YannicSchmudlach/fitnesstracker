@@ -1,5 +1,5 @@
 // Übungskatalog und Pläne, wie die API sie liefert, plus die Anzeige dazu.
-import { heroArt } from './art.js';
+import { bannerArt, heroArt } from './art.js';
 import { exerciseFigure } from './figures.js';
 import { $, api, h, num, today } from './ui.js';
 
@@ -24,7 +24,7 @@ const fold = (name) => name.trim().toLowerCase().replaceAll('ß', 'ss');
 /** Letzte Werte ohne Ziel (keine Steigerung). */
 export const tipByName = (name, unit) => P.tips?.[`${fold(name)}|${unit}`];
 /** Vorschlag für eine Planübung: Ziel und Ort entscheiden über die Steigerung. */
-export const tipOf = (name, unit, reps, place) => P.tips?.[`${fold(name)}|${unit}|${reps?.[0]}-${reps?.[1]}|${place === 'home' ? 'home' : ''}`];
+export const tipOf = (name, unit, reps, place, sets) => P.tips?.[`${fold(name)}|${unit}|${reps?.[0]}-${reps?.[1]}|${place === 'home' ? 'home' : ''}|${sets}`];
 
 /** Die Figur des Kontos. */
 export const person = () => P.person ?? 'm';
@@ -58,8 +58,10 @@ export function careInfo(plan) {
     h('div', {}, care ? h('p', {}, care.text) : [text('Aufwärmen: ', P.warmup), text('Steigerung: ', P.progression)]));
 }
 
-/** Das große Bild neben jeder Ansicht. */
-export const drawHero = (who) => { $('#hero .heroart').innerHTML = heroArt(who ?? person()); };
+/** Das große Bild neben jeder Ansicht; angemeldet dieselbe Stadtkarte wie auf „Heute“. */
+export const drawHero = (who) => {
+  $('#hero .heroart').innerHTML = (document.body.classList.contains('guest') ? heroArt : bannerArt)(who ?? person());
+};
 
 /** Zwei Knöpfe Er/Sie. */
 export const personPills = (value, onpick, label = 'Figur') =>
@@ -77,7 +79,6 @@ export function setText({ weight, reps }, unit = 'reps') {
   const count = unit === 'seconds' ? `${reps} s` : weight > 0 ? String(reps) : `${reps} Wdh.`;
   return weight > 0 ? `${num(weight)} kg × ${count}` : count;
 }
-export const bestText = (r) => (r.weight > 0 ? `${num(r.weight)} kg` : setText(r, r.unit));
 /** Bewegte Kilos; Sekunden zählen nicht. */
 export const volume = (w) => w.exercises.reduce(
   (sum, e) => sum + (e.unit === 'seconds' ? 0 : e.sets.reduce((s, x) => s + x.weight * x.reps, 0)), 0);

@@ -206,7 +206,7 @@ def get_day(user: User, date: logic.Day, today: logic.Day):
     last7 = [(Date.fromisoformat(today) - timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
     values = {e["quest_id"]: e["value"] for e in entries if e["date"] == date}
     week = logic.monday(date)
-    ticks = [q["id"] for q, day in logic.week_ticks(quests, entries) if logic.monday(day) == week]
+    ticks = [(q["id"], day) for q, day in logic.week_ticks(quests, entries) if logic.monday(day) == week]
     active = [q for q in quests if logic.is_active(q, date)]
     return {
         **logic.summary(quests, entries, workouts, today),
@@ -222,9 +222,10 @@ def get_day(user: User, date: logic.Day, today: logic.Day):
         ],
         "weekly": [
             {**q, "xp": logic.quest_xp(q), "value": values.get(q["id"], 0), "done": values.get(q["id"], 0) >= 1,
-             "count": ticks.count(q["id"])}
+             "count": len(days), "days": days}
             for q in active
             if logic.is_weekly(q)
+            for days in [[day for quest_id, day in ticks if quest_id == q["id"]]]
         ],
     }
 
@@ -235,7 +236,10 @@ def get_month(user: User, month: logic.Month, today: logic.Day):
         quests, entries, workouts = load(con, user)
     full = logic.full_days(quests, logic.done_quests(quests, entries))
     return {
+        # Erster Eintrag überhaupt, für die Monatswahl.
+        "first": min([*(w["date"] for w in workouts), *(e["date"] for e in entries if e["value"] > 0)], default=today),
         "workouts": Counter(w["date"] for w in workouts if w["date"].startswith(month)),
+        "months": Counter(w["date"][:7] for w in workouts),  # Zahlen in der Monatswahl
         "full": sorted(d for d in full if d.startswith(month) and d <= today),
     }
 
@@ -331,6 +335,8 @@ def save_schedule(con, user: int, slots: list[dict]) -> None:
 def write_workout(con, user: int, row: dict, key: str | None, workout_id: int | None = None) -> dict:
     """Innerhalb einer offenen Schreib-Transaktion."""
     row = logic.clean_refs(row, own_plans(con, user))
+    edit = workout_id is not None  # PUT; ein wiederholtes POST meldet wie beim ersten Mal
+    before = logic.records(db.rows(con, "workouts", user))[0].get(workout_id, []) if edit else []
     if workout_id is None and key:
         # Schon angekommen (Antwort ging verloren): dasselbe Workout mit dem neuesten Stand speichern.
         known = con.execute("SELECT id FROM workouts WHERE user_id = ? AND client_key = ?", (user, key)).fetchone()
@@ -346,8 +352,8 @@ def write_workout(con, user: int, row: dict, key: str | None, workout_id: int | 
         ).rowcount
         if not changed:
             raise HTTPException(404, "Workout nicht gefunden")
-    fresh, _, _ = logic.records(db.rows(con, "workouts", user))
-    return {"id": workout_id, "records": fresh[workout_id]}
+    fresh, best, _ = logic.records(db.rows(con, "workouts", user))
+    return {"id": workout_id, "records": logic.news(before, fresh[workout_id], best) if edit else fresh[workout_id]}
 
 
 def save_workout(user: int, workout: logic.WorkoutIn, workout_id: int | None):
@@ -423,11 +429,12 @@ def get_progress(user: User, today: logic.Day, request: Request):
     _, best, history = logic.records(workouts)
     return {
         **logic.summary(quests, entries, workouts, today),
-        "records": sorted(best.values(), key=lambda r: r["name"].casefold()),
+        "records": sorted(sorted(best.values(), key=lambda r: r["name"].casefold()), key=lambda r: r["date"], reverse=True),
+        "milestones": logic.milestones(quests, entries, workouts, today),
         "history": history,
         "weights": weights,
         "quiz": logic.quiz(person),
-        "fitness": logic.fitness_view(profile, quests, entries, workouts),
+        "fitness": logic.fitness_view(profile, quests, entries, workouts, today),
         "withings": withings.status(user, redirect_uri(request), request.cookies[COOKIE]),
     }
 
@@ -441,7 +448,7 @@ def save_fitness(user: User, body: logic.FitnessIn):
         if not con.execute("SELECT person FROM users WHERE id = ?", (user,)).fetchone()[0]:
             raise HTTPException(409, "Lege zuerst Er oder Sie fest.")
         con.execute("UPDATE users SET fitness = ? WHERE id = ?", (json.dumps(profile), user))
-        return logic.fitness_view(profile, *load(con, user))
+        return logic.fitness_view(profile, *load(con, user), body.today)
 
 
 @app.post("/api/withings", status_code=204)
@@ -524,7 +531,7 @@ def get_plans(user: User, today: logic.Day):
         "schedule": schedule,
         "week": logic.occurrences(schedule, workouts, plans, state, today),
         "variants": logic.VARIANTS,
-        "tips": logic.tips(plans, workouts),
+        "tips": logic.tips(plans, workouts, today),
     }
 
 

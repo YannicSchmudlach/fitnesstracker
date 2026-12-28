@@ -57,16 +57,17 @@ def test_month(api):
     tick(api, 1, 1, Y)
     tick(api, 2, 3, Y)
     tick(api, 1, 1, "2026-03-08")
-    assert month(api).json() == {"workouts": {T: 2}, "full": [Y]}
-    assert month(api, "2026-02").json() == {"workouts": {"2026-02-27": 1}, "full": []}
-    assert month(api, "2026-04").json() == {"workouts": {}, "full": []}
+    months = {"2026-02": 1, "2026-03": 2}  # alle Monate, egal welcher gefragt ist
+    assert month(api).json() == {"first": "2026-02-27", "workouts": {T: 2}, "months": months, "full": [Y]}
+    assert month(api, "2026-02").json() == {"first": "2026-02-27", "workouts": {"2026-02-27": 1}, "months": months, "full": []}
+    assert month(api, "2026-04").json() == {"first": "2026-02-27", "workouts": {}, "months": months, "full": []}
     # Ein Haken mit späterem Datum (Uhr verstellt) zählt nicht.
     assert api.get("/api/month", params={"month": "2026-03", "today": "2026-03-08"}).json()["full"] == []
     for wrong in ("2026-3", "2026-13", "2026-03-01", "x", ""):
         assert month(api, wrong).status_code == 422
     with client() as other:
         register(other, "Zweite")
-        assert month(other).json() == {"workouts": {}, "full": []}
+        assert month(other).json() == {"first": T, "workouts": {}, "months": {}, "full": []}
     with client() as guest:
         assert month(guest).status_code == 401
 

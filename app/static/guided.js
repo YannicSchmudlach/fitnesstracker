@@ -1,9 +1,10 @@
 // Geführtes Training (eine Übung im Mittelpunkt), allein oder zu zweit an einem Gerät.
-import { trainingOf } from './art.js';
+import { questArt, trainingOf } from './art.js';
 import { careInfo, fig, howTo, isGentle, keyByName, loadPlans, P, PERSON, person, setText, targetText, tipByName, tipOf, unitByName } from './catalog.js';
 import { pickExercise } from './plans.js';
+import { sparks } from './levelup.js';
 import { draft, draftActions, emptySets, lastValues, metaRow, redraw, start, store, textInput } from './training.js';
-import { $, api, ask, attempt, h, modal, niceDay, num, once, today, toast } from './ui.js';
+import { $, api, art, ask, attempt, h, modal, niceDay, num, once, today, toast } from './ui.js';
 import { resetUnit } from './week.js';
 
 const fewer = (sets, starter) => (starter ? Math.max(1, sets - 1) : sets);
@@ -25,7 +26,7 @@ const other = (who) => (who === 'm' ? 'f' : 'm');
 /** Vorschläge gibt es nur aus den eigenen Trainings, nicht für den Partner. */
 function withTips(items, who, place) {
   if (who !== person()) return items;
-  for (const x of items.flatMap((i) => (i.t.alt ? [i, i.t.alt] : [i]))) x.t.tip = tipOf(x.name, x.unit, x.t.reps, place);
+  for (const x of items.flatMap((i) => (i.t.alt ? [i, i.t.alt] : [i]))) x.t.tip = tipOf(x.name, x.unit, x.t.reps, place, x.sets.length);
   return items;
 }
 /** Ein Plan für eine Person: die Hinweise (Startgewichte) gelten nicht für die andere. */
@@ -63,25 +64,38 @@ export const pickTraining = once(async (quest, edit) => {
   if (!(await attempt(loadPlans))) return;
   const kind = trainingOf(quest);
   const [title, fits] = PICKS[kind];
-  const day = (plan, d) => h('li', {}, h('button', {
-    class: 'card exrow', 'data-key': `pick-${plan.key}-${d.key}`,
+  const plans = P.plans.filter((p) => !p.own && fits(p));
+  const button = (plan, d, props, ...content) => h('button', {
+    'data-key': `pick-${plan.key}-${d.key}`,
     onclick: async (e) => {
       if (e.detail > 1) return; // zweiter Klick eines Doppelklicks auf die Karte träfe das neue Blatt
       dialog.close();
       if (await startDay(plan, d.key, null, quest.id)) location.hash = 'training';
     },
-  }, fig(d.exercises[0].exercise ?? d.exercises[0].figure, person(), 'thumb'),
-  h('span', {}, h('strong', {}, d.name),
-    h('span', { class: 'mono' }, `${d.exercises.length} ${d.exercises.length === 1 ? 'Übung' : 'Übungen'} · ca. ${d.minutes} Min.`))));
-  const dialog = modal('sheet',
-    h('h2', {}, `${title}: Was machst du heute?`),
-    P.plans.filter((p) => !p.own && fits(p)).map((plan) => [
-      h('h3', { class: 'label' }, plan.name),
-      (kind === 'tractus' || kind === 'feet') && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
-      h('ul', { class: 'picklist' }, plan.days.map((d) => day(plan, d))),
-    ]),
-    h('button', { class: 'btn ghost wide', onclick: () => { dialog.close(); edit(); } }, 'Quest bearbeiten'),
-    h('button', { class: 'btn ghost wide', onclick: () => dialog.close() }, 'Abbrechen'));
+    ...props,
+  }, content, h('span', { class: 'play', 'aria-hidden': 'true' }, '▶'));
+  const [last] = plans.map((plan) => ({ plan, ...P.state[plan.key].last })).filter((l) => l.plan.days.some((d) => d.key === l.day))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const lastDay = last?.plan.days.find((d) => d.key === last.day);
+  const dialog = modal('sheet pickday',
+    h('div', { class: 'pickhead' },
+      art(questArt(quest), 'art qimg'),
+      h('div', {}, h('h2', {}, title), h('p', { class: 'hint' }, 'Antippen startet das Training')),
+      h('button', { class: 'square', 'aria-label': 'Schließen', onclick: () => dialog.close() }, '×')),
+    h('div', { class: 'pickscroll' },
+      lastDay && [
+        h('h3', { class: 'label' }, `Zuletzt gemacht, am ${niceDay(last.date, { day: '2-digit', month: '2-digit' })}`),
+        h('div', { class: 'picklist' }, button(last.plan, lastDay, { class: 'card exrow', 'data-key': 'pick-last' },
+          fig(lastDay.exercises[0].exercise ?? lastDay.exercises[0].figure, person(), 'thumb'),
+          h('span', {}, h('strong', {}, lastDay.name), h('span', { class: 'hint' }, `${last.plan.name} · ${lastDay.minutes} Min.`)))),
+      ],
+      plans.map((plan) => [
+        h('h3', { class: 'label' }, plan.name),
+        (kind === 'tractus' || kind === 'feet') && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
+        h('ul', { class: 'links' }, plan.days.map((d) => h('li', {}, button(plan, d, {},
+          h('strong', {}, d.name), h('span', { class: 'push' }, `${d.minutes} Min.`))))),
+      ]),
+      h('button', { class: 'btn ghost wide', onclick: () => { dialog.close(); edit(); } }, 'Quest bearbeiten')));
 });
 
 /** Fragt den Partnernamen ab. Ich bin die Figur meines Kontos, der Partner die andere. */
@@ -192,10 +206,95 @@ function restBar() {
       class: 'btn ghost', 'data-key': 'rest15',
       onclick: () => { if (!draft.rest) return; draft.rest.end += 15000; draft.rest.total += 15000; store(); paint(); },
     }, '+15 s'),
-    h('button', { class: 'btn', 'data-key': 'restgo', onclick: () => { delete draft.rest; store(); paint(); } }, 'Los'));
+    h('button', { class: 'btn', 'data-key': 'restgo', onclick: () => { delete draft.rest; store(); paint(); } }, 'Pause beenden'));
   ticking = setInterval(() => (bar.isConnected ? paint(true) : clearInterval(ticking)), 250);
   paint();
   return { bar, paint };
+}
+
+// --- Stoppuhr für Übungen auf Zeit ---
+
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+/** Für den ersten offenen Satz. draft.watch ist ein Zeitstempel: übersteht Reload und Tab im Hintergrund. */
+function stopwatch(i, who) {
+  const box = h('div', { class: 'card watch', role: 'timer', 'aria-label': 'Stoppuhr' });
+  const label = h('span', { class: 'mono' });
+  const time = h('strong', {});
+  const fill = h('i');
+  const status = h('p', { class: 'hint' });
+  let ticker;
+  const exercise = () => (who ? draft.other : draft.exercises)[i];
+  const openSet = () => exercise().sets.findIndex((s) => !isDone(s));
+  const running = () => draft.watch?.i === i && draft.watch.who === who && draft.watch.set === openSet();
+  const [lo, hi] = exercise().t.reps ?? [];
+  const full = Math.max((hi ?? 60) * 1.25, 1);
+  const mark = (at) => h('b', { style: `left: ${(at / full) * 100}%`, 'data-label': `${at} s` });
+  const button = h('button', {
+    class: 'btn wide', 'data-key': `${who ? 'p' : 'e'}${i}watch`,
+    onclick: () => {
+      const j = openSet();
+      if (!running()) {
+        delete draft.rest; // der nächste Satz läuft, die Pause ist vorbei
+        draft.watch = { i, who, set: j, start: Date.now() };
+        store();
+        return paint();
+      }
+      const set = exercise().sets[j];
+      set.reps = String(Math.max(1, Math.min(1000, Math.round((Date.now() - draft.watch.start) / 1000))));
+      delete draft.watch;
+      store();
+      typed = set; // wie frisch getippt: der Haken bestätigt
+      tick(i, who, j);
+    },
+  });
+  const paint = () => {
+    if (!draft) return clearInterval(ticker);
+    const j = openSet();
+    box.hidden = j < 0 || (!!draft.duo && turn(i)?.who !== who);
+    if (box.hidden) return;
+    const on = running();
+    const s = on ? Math.floor((Date.now() - draft.watch.start) / 1000) : 0;
+    label.textContent = `Satz ${j + 1}`;
+    time.textContent = clock(s);
+    fill.style.width = `${Math.min(100, (s / full) * 100)}%`;
+    fill.className = lo && s >= lo ? 'ok' : '';
+    status.textContent = !on || !lo ? '' : s < lo ? `Noch ${lo - s} s bis zum Ziel.` : s <= hi ? 'Im Zielbereich. Halte durch!' : 'Ziel geschafft!';
+    button.textContent = on ? 'Stopp und eintragen' : '▶ Start';
+  };
+  box.append(label, time, h('div', { class: 'watchbar', 'aria-hidden': 'true' }, fill, lo && [mark(lo), hi > lo && mark(hi)]), status, button);
+  box.paint = paint;
+  ticker = setInterval(() => (box.isConnected ? paint() : clearInterval(ticker)), 250);
+  return box;
+}
+
+// --- Neue Bestleistung mitten im Training ---
+
+let cheering = null; // {i, until, value, before}: übersteht das Neuzeichnen beim Abhaken
+
+function cheerBox() {
+  const box = h('div', { class: 'cheer', role: 'status' },
+    h('div', { class: 'lv-flash', 'aria-hidden': 'true' }), sparks(20, 130),
+    h('strong', {}, 'Neue Bestleistung'), h('b', {}, cheering.value), h('span', {}, `vorher ${cheering.before}`));
+  setTimeout(() => { box.parentElement?.classList.remove('cheering'); box.remove(); }, cheering.until - Date.now());
+  return box;
+}
+
+/** Einmal je Übung, nur eigene Sätze und nicht beim Bearbeiten. */
+function cheer(i, who, j) {
+  const exercise = draft.exercises[i];
+  const { t, sets, unit } = exercise;
+  const best = t.tip?.best;
+  if (who || draft.id || t.cheered || !best || !isDone(sets[j])) return;
+  const weight = Number((sets[j].weight.trim() || suggestion(exercise, j).weight || '0').replace(',', '.'));
+  const reps = Number(sets[j].reps);
+  if (!(weight > best.weight || (weight === best.weight && reps > best.reps))) return;
+  t.cheered = true;
+  store();
+  cheering = { i, until: Date.now() + 2200, value: setText({ weight, reps }, unit), before: setText(best, unit) };
+  const pic = $('[data-who="0"] .fig.big');
+  pic?.classList.add('cheering');
+  pic?.append(cheerBox());
 }
 
 // --- Sätze ---
@@ -223,13 +322,14 @@ function tick(i, who, j) {
   const needsWeight = P.exercises[keyByName(exercise.name)]?.load === 'kg' && !weight;
   if (needsWeight || !reps) {
     $(`[data-key="${prefix}${i}${needsWeight ? 's' : 'r'}${j}"]`)?.focus();
-    return toast(needsWeight ? 'Trag zuerst das Gewicht ein.' : 'Trag zuerst die Wiederholungen ein.', true);
+    return toast(needsWeight ? 'Trag zuerst das Gewicht ein.' : `Trag zuerst die ${exercise.unit === 'seconds' ? 'Sekunden' : 'Wiederholungen'} ein.`, true);
   }
   const rested = set.rested; // beim Tippen schon gestartet: nicht doppelt
   Object.assign(set, { weight, reps, rested: true });
   delete set.was;
   if (!rested) startRest(i, j);
   redraw(j < exercise.sets.length - 1 ? `${prefix}${i}c${j + 1}` : 'next1');
+  cheer(i, who, j);
 }
 
 function setTable(exercise, i, who, label, onRest) {
@@ -244,7 +344,10 @@ function setTable(exercise, i, who, label, onRest) {
     exercise.sets.map((set, j) => {
       const reps = textInput(set, 'reps', { inputmode: 'numeric', maxlength: 4, 'aria-label': `${label} Satz ${j + 1} ${seconds ? 'Sekunden' : 'Wiederholungen'}`, 'data-key': `${prefix}${i}r${j}` });
       // change statt input: die Pause soll erst beginnen, wenn die Zahl fertig getippt ist.
+      const weight = kg && textInput(set, 'weight', { inputmode: 'decimal', maxlength: 8, 'aria-label': `${label} Satz ${j + 1} Gewicht in kg`, 'data-key': `${prefix}${i}s${j}` });
+      if (weight) weight.addEventListener('change', () => cheer(i, who, j));
       reps.addEventListener('change', () => {
+        cheer(i, who, j);
         if (!isDone(set)) return delete set.rested;
         if (set.rested) return;
         set.rested = true;
@@ -254,7 +357,7 @@ function setTable(exercise, i, who, label, onRest) {
       });
       return h('div', { class: cls, 'data-set': String(j), oninput: () => { typed = set; } },
         h('b', {}, String(j + 1)),
-        kg && textInput(set, 'weight', { inputmode: 'decimal', maxlength: 8, 'aria-label': `${label} Satz ${j + 1} Gewicht in kg`, 'data-key': `${prefix}${i}s${j}` }),
+        weight,
         reps,
         h('button', { class: 'check', 'data-key': `${prefix}${i}c${j}`, 'aria-label': `${label} Satz ${j + 1} fertig`, onclick: () => tick(i, who, j) }, '✓'));
     }),
@@ -264,6 +367,7 @@ function setTable(exercise, i, who, label, onRest) {
 /** Haken, Hervorhebung, Vorschläge und „dran“ nachziehen, ohne beim Tippen neu zu zeichnen. */
 function refresh(root, i) {
   const lists = draft.duo ? [draft.exercises, draft.other] : [draft.exercises];
+  for (const el of root.querySelectorAll('.watch')) el.paint();
   for (const box of root.querySelectorAll('[data-who]')) {
     const exercise = lists[Number(box.dataset.who)][i];
     const open = exercise.sets.findIndex((s) => !isDone(s));
@@ -282,7 +386,7 @@ function refresh(root, i) {
     const el = root.querySelector(`[data-key="step${k}"]`);
     const done = filled(e) || (draft.duo && filled(draft.other[k]));
     el.classList.toggle('ok', !!done);
-    el.textContent = done ? `✓${k + 1}` : String(k + 1);
+    el.querySelector('.nr').textContent = done ? `✓${k + 1}` : String(k + 1);
     el.setAttribute('aria-label', `Übung ${k + 1}: ${e.name}${done ? ', eingetragen' : ''}`);
   });
   root.querySelector('[data-key=next1]').classList.toggle('ghost', !lists.every((l) => l[i].sets.every(isDone)));
@@ -344,12 +448,21 @@ function lastText({ last }, unit) {
 function tipBox(tip, exercise) {
   const { unit, t } = exercise;
   const part = (label, text, cls = '') => h('div', {}, h('span', { class: 'hint' }, label), h('strong', { class: cls }, text.replaceAll(' kg', '\u00a0kg')));
+  const advice = tip.up && t.reps && tipAdvice(tip, t.reps[1]);
   return h('div', { class: 'card tipbox' },
     h('div', { class: 'two' },
       part(`Letztes Mal, ${niceDay(tip.date, { day: '2-digit', month: '2-digit' })}`, lastText(tip, unit)),
       tip.best && part('Bestleistung', setText(tip.best, unit), 'gold')),
-    tip.up && t.reps && h('p', {}, h('strong', {}, 'Bereit für mehr: '), `Alle Sätze bei ${t.reps[1]}. `,
-      tip.up === 'kg' ? `Nimm heute ${num(tip.sets[0].weight)}\u00a0kg.` : 'Senk langsamer ab (3 Sekunden) oder nimm eine schwerere Variante.'));
+    advice && h('p', {}, h('strong', {}, advice[0]), ' ', advice[1]));
+}
+
+function tipAdvice(tip, hi) {
+  const all = `alle ${tip.need} Sätze bei ${hi}`;
+  if (tip.up === 'kg') return ['Bereit für mehr:', `Alle Sätze bei ${hi}. Nimm heute ${num(Math.max(...tip.sets.map((s) => s.weight)))}\u00a0kg.`];
+  if (tip.up === 'reps') return ['Bereit für mehr:', `Alle Sätze bei ${hi}. Senk langsamer ab (3 Sekunden) oder nimm eine schwerere Variante.`];
+  if (tip.up === 'rep') return ['Heute 1 Wiederholung mehr:', tip.more ? `Mehr Gewicht gibt es, wenn ${all} sind.` : `Dein Ziel: ${all}.`];
+  if (tip.up === 'sets') return ['Fast bereit:', `Schaff heute ${all}, dann ${tip.more ? 'gibt es mehr Gewicht' : 'wird es schwerer'}.`];
+  return ['Nach der Pause:', tip.last.some((s) => s.weight > 0) ? 'Starte mit dem alten Gewicht oder etwas weniger.' : 'Starte ruhig, auch mit weniger Wiederholungen.'];
 }
 
 /** Karte einer Person für die aktuelle Übung. who: 0 = ich, 1 = Partner. */
@@ -373,21 +486,28 @@ function card(i, who, plan, onRest) {
   };
   const meta = [draft.starter && 'Einstiegsphase (ein Satz weniger)', t.rest != null && `Pause ${t.rest} s`, t.optional && 'Optional']
     .filter(Boolean).join(' · ');
+  const picture = fig(t.figure, side, 'big', exercise.name);
+  if (!who && cheering?.i === i && cheering.until > Date.now()) {
+    picture.classList.add('cheering');
+    picture.append(cheerBox());
+  }
   return h('section', { class: 'focus', 'data-who': String(who) },
     owner && h('p', { class: 'row spread' }, h('strong', { class: 'owner' }, `${owner} · ${PERSON[side]}`), h('span', { class: 'badge turnbadge' })),
-    fig(t.figure, side, 'big', exercise.name),
-    h('div', { class: 'exhead' },
-      h('div', { class: 'extitle' }, h('h2', {}, exercise.name), meta && h('span', { class: 'hint' }, meta)),
-      h('p', { class: 'target' }, targetText(exercise.sets.length, t.reps, exercise.unit, info?.per_side)),
-      h('div', { class: 'exlinks' },
-        info && link('So geht’s', `${prefix}${i}how`, () => sheet('sheet howto info', exercise.name,
-          fig(t.figure, side, 'big', exercise.name), t.hint && h('p', { class: 'hint' }, t.hint), info.load_hint && h('p', { class: 'hint' }, `kg: ${info.load_hint}`), howTo(info))),
-        i === 0 && !who && link(isGentle(plan) ? careInfo(plan).querySelector('summary').textContent : 'Aufwärmen', 'warmup', care))),
+    h('div', { class: 'focuspic' }, picture,
+      h('div', { class: 'exhead' },
+        h('div', { class: 'extitle' }, h('h2', {}, exercise.name), meta && h('span', { class: 'hint' }, meta)),
+        h('p', { class: 'target' }, targetText(exercise.sets.length, t.reps, exercise.unit, info?.per_side)),
+        h('div', { class: 'exlinks' },
+          info && link('So geht’s', `${prefix}${i}how`, () => sheet('sheet howto info', exercise.name,
+            fig(t.figure, side, 'big', exercise.name), t.hint && h('p', { class: 'hint' }, t.hint), info.load_hint && h('p', { class: 'hint' }, `kg: ${info.load_hint}`), howTo(info))),
+          i === 0 && !who && link(isGentle(plan) ? careInfo(plan).querySelector('summary').textContent : 'Aufwärmen', 'warmup', care)))),
+    h('div', { class: 'focusbody' },
     // Mit Vorwerten zählt der Platz: der Hinweis steht dann unter „So geht’s“.
     (!tip || !info) && t.hint && h('p', { class: 'hint' }, t.hint),
     tip && tipBox(tip, exercise),
     last.startsWith('Letztes Mal') && h('p', { class: 'hint' }, last),
     pickWeight && h('p', { class: 'hint' }, `Wähle ein Gewicht, bei dem am Satzende noch ${draft.starter ? 'etwa 4' : '2–3'} saubere Wiederholungen möglich wären.`),
+    exercise.unit === 'seconds' && stopwatch(i, who),
     setTable(exercise, i, who, owner ? `${owner}: ${exercise.name}` : exercise.name, onRest),
     h('p', { class: 'hint' }, 'Der Haken übernimmt den Vorschlag. Antippen ändert ihn.'),
     h('div', { class: 'row' },
@@ -402,7 +522,7 @@ function card(i, who, plan, onRest) {
       t.alt && h('button', {
         class: 'btn ghost', 'data-key': `${prefix}${i}swap`,
         onclick: async () => { if (await swap(list, i)) redraw(`${prefix}${i}swap`); },
-      }, `Tauschen: ${t.alt.name}`)));
+      }, `Tauschen: ${t.alt.name}`))));
 }
 
 function jump(i) {
@@ -450,6 +570,7 @@ function minutes() {
 function finishView(plan) {
   const who = person();
   const counts = draft.exercises.map((e, k) => [e, draft.other?.[k]].filter(Boolean).map((x) => x.sets.filter(isDone).length));
+  const of = (e, n) => `${n} von ${e.sets.length} ${e.sets.length === 1 ? 'Satz' : 'Sätzen'}`;
   const total = counts.flat().reduce((a, b) => a + b, 0);
   const empty = counts.filter((c) => !c.some(Boolean)).length;
   const sets = (n) => `${n} ${n === 1 ? 'Satz' : 'Sätze'}`;
@@ -460,12 +581,14 @@ function finishView(plan) {
     metaRow(),
     h('ul', { class: 'finishlist' }, draft.exercises.map((e, k) => {
       const done = counts[k].some(Boolean);
+      const all = [e, draft.other?.[k]].filter(Boolean).every((x) => x.sets.every(isDone));
       return h('li', { class: done ? 'card exrow' : 'card exrow open' },
         fig(e.t.figure, who, 'thumb'),
         h('div', {}, h('strong', {}, e.name),
-          h('span', { class: 'hint' }, !done ? 'noch leer' : draft.duo ? `Du ${counts[k][0]} · ${draft.duo.partner} ${sets(counts[k][1])}` : sets(counts[k][0]))),
-        done ? h('span', { class: 'tick', role: 'img', 'aria-label': 'eingetragen' }, '✓')
-          : h('button', { class: 'btn ghost', 'data-key': `fill${k}`, 'aria-label': `${e.name} eintragen`, onclick: () => jump(k) }, 'Eintragen'));
+          h('span', { class: 'hint' }, !done ? 'noch leer'
+            : draft.duo ? `Du ${of(e, counts[k][0])} · ${draft.duo.partner} ${of(draft.other[k], counts[k][1])}` : of(e, counts[k][0]))),
+        all ? h('span', { class: 'tick', role: 'img', 'aria-label': 'vollständig' }, '✓')
+          : h('button', { class: 'btn ghost', 'data-key': `fill${k}`, 'aria-label': `${e.name} ${done ? 'weiter' : 'eintragen'}`, onclick: () => jump(k) }, done ? 'Weiter' : 'Eintragen'));
     })),
     !draft.core && !draft.id && plan?.key !== P.core && !isGentle(plan) && coreAppend(),
     draftActions(
@@ -493,10 +616,11 @@ export function guidedView() {
     : [card(i, 0, plan, rest.paint)];
   const min = minutes();
   const since = min === null ? '' : min < 1 ? 'Gerade gestartet' : `Läuft seit ${min} Min.`;
+  // Bild und Name sieht man nur in der Liste am Desktop.
   const stepper = h('nav', { class: 'stepper', 'aria-label': 'Übungen' }, draft.exercises.map((e, k) => h('button', {
     class: 'pill', 'data-key': `step${k}`, 'aria-current': k === i ? 'step' : null, onclick: () => jump(k),
-  })));
-  const root = h('div', { class: 'workout' },
+  }, !draft.duo && fig(e.t.figure, who, 'thumb'), h('span', { class: 'name', 'aria-hidden': 'true' }, e.name), h('span', { class: 'nr' }))));
+  const root = h('div', { class: `workout${draft.duo ? '' : ' solo'}` },
     h('header', { class: 'workhead' },
       h('div', {}, h('h1', {}, draft.name),
         h('p', { class: 'mono' }, [since, draft.duo && `Duo mit ${draft.duo.partner}`].filter(Boolean).join(' · '))),

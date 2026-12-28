@@ -18,6 +18,9 @@ export function checkLevel({ level, into, need }, name) {
 }
 
 const many = (n, style) => Array.from({ length: n }, (_, i) => h('i', { style: style(i) }));
+/** Funken des Level-ups; reach: Flugweite in px, sonst so weit wie im Vollbild. */
+export const sparks = (n, reach) => h('div', { class: 'lv-sparks', 'aria-hidden': 'true' },
+  many(n, (i) => `--a:${i * 137.5}deg;--d:${reach ? `${reach * (0.5 + ((i * 17) % 34) / 68)}px` : `${30 + ((i * 17) % 34)}vmin`};--t:${(i % 7) * 0.07}s`));
 
 function celebrate(from, to, missing) {
   const deco = (className, ...children) => h('div', { class: className, 'aria-hidden': 'true' }, ...children);
@@ -26,7 +29,7 @@ function celebrate(from, to, missing) {
     deco('lv-lines'),
     deco('lv-sun'),
     art(figure(person()), 'lv-hero'),
-    deco('lv-sparks', many(28, (i) => `--a:${i * 137.5}deg;--d:${30 + ((i * 17) % 34)}vmin;--t:${(i % 7) * 0.07}s`)),
+    sparks(28),
     deco('lv-kana', 'レベルアップ'),
     deco('lv-head',
       h('p', { class: 'lv-title' }, h('span', {}, 'LEVEL'), h('em', {}, 'UP')),

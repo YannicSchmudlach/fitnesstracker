@@ -41,10 +41,14 @@ function speedlines(w, h, n, seed) {
   }).join('');
 }
 
-const sky = (id, w, h, cx, cy, hot = '#ff6a00') =>
-  `<defs><radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".75"><stop offset="0" stop-color="${hot}" stop-opacity=".85"/>
+let skies = 0;
+/** Eigene ID je Zeichnung: ein Verlauf aus einem ausgeblendeten Bild gleicher ID bliebe unsichtbar. */
+const sky = (name, w, h, cx, cy, hot = '#ff6a00') => {
+  const id = `${name}${++skies}`;
+  return `<defs><radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".75"><stop offset="0" stop-color="${hot}" stop-opacity=".85"/>
   <stop offset=".45" stop-color="#6b2407" stop-opacity=".6"/><stop offset="1" stop-color="#120d0a"/></radialGradient></defs>
   <rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+};
 
 const shape = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
 const line = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -156,9 +160,6 @@ export function bannerArt(who) {
     ${city(360, 210, 70, 52)}${speedlines(360, 210, 16, 54)}${sparks(360, 210, 26, 57)}`) + figure(who);
 }
 
-export const backdropArt = (who) =>
-  bg(360, 240, `${city(360, 240, 110, 91)}`)
-  + svg('300 300', `<g opacity=".9">${FIGURES[who]}</g>`, 'xMaxYMin meet', 'fg');
 
 // Nahaufnahmen, gezeichnet in 200 x 150.
 const rounded = (x, y, w, h, r, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
@@ -238,7 +239,7 @@ const DETAILS = {
   legs: () => `${shape('M62 14H106L112 72Q130 92 168 100Q188 106 188 122V128H46V104Q56 92 58 70z', INK, rim)}
     ${shape('M46 128H188V136Q186 143 174 143H58Q46 143 46 134z', '#f3ead9')}${shape('M58 70Q80 90 76 128H46V104Q56 92 58 70z', MID)}
     ${shape('M60 14H108L109 34H61z', SKIN, rim)}${line('M96 66L118 60M101 78L125 72M110 88L134 84', '#f3ead9', 4)}
-    ${line('M96 112Q136 118 170 104', RIM, 5)}${line('M8 96h28M14 114h22M6 132h30', RIM, 2.5)}`,
+    ${shape('M112 100L104 124M130 102L122 125', 'none', `stroke="${RIM}" stroke-width="6" stroke-linecap="butt"`)}${line('M8 96h28M14 114h22M6 132h30', RIM, 2.5)}`,
   // Nackter Fuß von innen, das Gewölbe deutlich vom Boden gehoben.
   feet: () => `${shape('M20 137H192L202 150H10z', MID, rim)}
     ${shape('M64 8H102C102 40 100 60 110 74C126 92 150 100 172 108C192 114 196 134 180 136H146C132 134 130 104 110 104C92 104 92 134 76 136H62C44 136 40 116 54 98C68 80 68 46 64 8z', SKIN, rim)}
@@ -287,7 +288,7 @@ export function questArt(quest) {
 const ICONS = {
   flame: 'M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-2 1-4 2-5 0 2 1 3 2 3-1-4 0-7 2-9z',
   dumbbell: 'M7 6v12M4 9v6M17 6v12M20 9v6M7 12h10',
-  lock: 'M5 11h14v10H5zM8 11V8a4 4 0 018 0v3M12 15v2',
+  user: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 4-7 8-7s8 2 8 7',
   plus: 'M12 5v14M5 12h14',
   users: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0112 0v1M16 3.5a4 4 0 010 7.5M18 14a6 6 0 014 6v1',
 };

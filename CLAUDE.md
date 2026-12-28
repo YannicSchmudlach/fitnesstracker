@@ -241,13 +241,36 @@ Annahmen (von Claude, änderbar):
 - Varianten je Ort: fertige Pläne mit gleichem Typ, gleicher Zielperson und gleichen Trainingstagen an Gym, Zuhause, Büro,
   nur wenn je Ort eindeutig. Gym/Zuhause/Büro tauscht die Einheit, nicht den Wochenplan. Ein Training deckt auch den Termin
   einer Variante.
-- Vorschläge (`tips` in `/api/plans`) aus den letzten Sätzen: waren alle beim oberen Ziel, gibt es mehr Gewicht (2,5 kg ab
-  20 kg, sonst 1 kg), zuhause oder ohne Gewicht den Rat zur schwereren Ausführung. Keine Steigerung bei sanften Übungen,
+- Vorschläge (`tips` in `/api/plans`) aus den letzten Sätzen, genaue Regeln seit Version 13 dort. Mehr Gewicht heißt 2,5 kg
+  ab 20 kg, sonst 1 kg, zuhause oder ohne Gewicht der Rat zur schwereren Ausführung. Keine Steigerung bei sanften Übungen,
   unterstützten Maschinen und Übungen auf Zeit.
 - Im laufenden Training gilt ein Satz als erledigt, sobald Wiederholungen eingetragen sind. Der Haken übernimmt den grauen
   Vorschlag, beim Speichern wird ein leeres Gewicht eines erledigten Satzes ebenfalls damit gefüllt. Haken oder Eintragen
   startet die Pause.
 - „Beenden“ zeigt erst den Abschluss (Name, Datum, leere Übungen, Core anhängen, Speichern).
+
+## Umfang Version 13: einheitlicher Stil, Fortschritt neu
+Vom Nutzer festgelegt:
+- Einheitlichkeit ist sehr wichtig, der vorhandene Stil von „Heute“ und „Training“ bleibt. Die Punkte aus
+  `docs/ui-probleme.md` so umsetzen, wie in den Mockups gezeigt und beschrieben, nicht nur die Fehler.
+
+Annahmen (von Claude, änderbar):
+- Farben: Orange = jetzt dran, antippen, das bist du. Grün = erledigt, Tag zählt. Creme = ausgewählt und Tastaturfokus.
+  Gold = nur Rekord und Platz 1. Rot = löschen, verwerfen, Fehler. Schilder haben nur einen Rand.
+- Seitentitel immer breit und in Großbuchstaben, Anton nur auf Bildern, Listennamen normal und fett.
+- Bestleistung ist auch gleiches Gewicht mit mehr Wiederholungen. Beim Abhaken eines neuen Rekords gibt es einen kurzen
+  Goldmoment über dem Übungsbild. Beim Bearbeiten werden nur wirklich neue Rekorde gemeldet.
+- Vorschläge im Training zählen nur Sätze mit dem höchsten Gewicht (Aufwärmsätze nicht), je Zielbereich getrennt. Mehr Gewicht
+  gibt es erst, wenn alle geplanten Sätze am oberen Ziel sind, vorher „1 Wiederholung mehr“, nach 28 Tagen Pause nie.
+- Übungen auf Zeit haben eine Stoppuhr für den ersten offenen Satz, sie übersteht einen Reload.
+- „Heute“: Die Regel für die Streak bleibt, die Karte nennt, was fehlt. Der Zähler zählt Karten, die Supplements sind eine.
+  Wochen-Quests zeigen, an welchem Tag sie geschafft wurden.
+- „Training“ zeigt nach dem Speichern „Heute erledigt“ und getrennt davon das nächste Training.
+- Fortschritt hat die Bereiche Überblick, Körper und Übungen (am Desktop drei Spalten), dazu genau drei Meilensteine: 100 Trainings,
+  1 Jahr dabei, Level 40. Das Fitnessprofil zeigt den Verlauf je Monat und sinkt weiterhin nie.
+- Konto-Symbol in der Kopfzeile: Figur, Withings, Export/Import, Hilfe, Abmelden (`account.js`).
+- Verlauf nach Monaten, Pausen ab 28 Tagen sind sichtbar. Bestenliste mit „Letzte Woche“, kein Monats-Tab.
+- Pläne: oben der eigene oder ein passender Plan, Filter auf Person und Ort vorbelegt und eingeklappt.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
@@ -258,7 +281,7 @@ Annahmen (von Claude, änderbar):
 - Werte: Stärke = Anzahl Sätze, Disziplin = erledigte Quests, Konstanz = längste Streak.
 - Ein Tag zählt für die Streak, wenn ein Workout gespeichert wurde oder alle Quests des Tages erledigt sind.
   Ein noch offener heutiger Tag bricht die Streak nicht.
-- Bestleistung = höchstes Gewicht einer Übung bei mindestens 1 Wiederholung. Der allererste Eintrag zählt nicht als Rekord.
+- Bestleistung = höchstes Gewicht einer Übung, bei gleichem Gewicht die meisten Wiederholungen. Der allererste Eintrag zählt nicht als Rekord.
   Unterstützte Maschinen und sanfte Übungen (Mobility, Yoga, Faszienrolle, Füße) haben keine Bestleistungen.
 
 ## Design

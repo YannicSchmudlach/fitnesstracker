@@ -1,11 +1,11 @@
 import { render, setChips } from './app.js';
 import { icon } from './art.js';
-import { bestText, infoByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
+import { infoByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
 import { duoStart, fillWeights, guidedView, toDuo } from './guided.js';
-import { levelUpShown } from './levelup.js';
-import { detachPlanDraft, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
+import { levelUpShown, sparks } from './levelup.js';
+import { detachPlanDraft, go, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
 import { trainOverview } from './week.js';
-import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, today, toast } from './ui.js';
+import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, toDate, today, toast } from './ui.js';
 
 const LEGACY_KEY = 'iron-arc-draft'; // Entwurf aus der Zeit ohne Konten
 let storageKey;
@@ -110,9 +110,94 @@ export function repaint(focus) {
   $(`[data-key="${focus}"]`)?.focus({ preventScroll: true });
 }
 
-export const historyList = () => (data.workouts.length
-  ? h('ul', { class: 'history' }, data.workouts.map(historyItem))
-  : h('div', { class: 'empty' }, h('h2', {}, 'Noch kein Training'), h('p', {}, 'Dein erstes gespeichertes Workout bringt dir mindestens 50 XP.')));
+const monthOf = (w) => w.date.slice(0, 7);
+const opened = new Map(); // Monat -> auf/zu; ohne Eintrag ist nur der neueste offen
+const full = new Set(); // Monate, die alle Trainings zeigen
+const monthName = (month, options = { month: 'long', year: 'numeric' }) => niceDay(`${month}-01`, options);
+const kg = (list) => Math.round(list.reduce((sum, w) => sum + volume(w), 0));
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+/** Säulen der letzten 14 Monate seit dem ersten Training; antippen öffnet den Monat. */
+function monthBars(groups) {
+  const now = today().slice(0, 7);
+  const months = [];
+  const d = toDate(`${now}-01`);
+  for (let i = 0; i < 14; i++, d.setMonth(d.getMonth() - 1)) months.unshift(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+  const first = monthOf(data.workouts.at(-1));
+  const shown = months.filter((m) => m >= first);
+  const max = Math.max(1, ...shown.map((m) => groups.get(m)?.length ?? 0));
+  return h('section', { class: 'card bars' },
+    h('div', { class: 'row spread' }, h('h2', {}, 'Trainings pro Monat'), h('span', { class: 'hint' }, 'antippen springt hin')),
+    h('div', { class: 'barrow' }, shown.map((m, i) => {
+      const n = groups.get(m)?.length ?? 0;
+      return h('button', {
+        class: m === now ? 'now' : '', 'data-key': `bar${m}`, disabled: !n, 'aria-label': `${monthName(m)}: ${count(n, 'Training', 'Trainings')}`,
+        onclick: () => {
+          const el = $(`#m${m}`);
+          el.open = true;
+          opened.set(m, true);
+          el.scrollIntoView({ block: 'start' });
+          el.querySelector('summary').focus({ preventScroll: true });
+        },
+      }, h('span', {}, String(n)), h('i', { style: `height:${Math.round((n / max) * 56)}px` }),
+      h('b', {}, monthName(m, { month: 'narrow' })), h('small', {}, !i || m.endsWith('-01') ? m.slice(0, 4) : '\u00a0'));
+    })));
+}
+
+export function historyList() {
+  if (!data.workouts.length) return [h('div', { class: 'empty' }, h('h2', {}, 'Noch kein Training'), h('p', {}, 'Dein erstes gespeichertes Workout bringt dir mindestens 50 XP.'))];
+  const groups = new Map(); // neueste zuerst, wie die Liste
+  for (const w of data.workouts) groups.set(monthOf(w), [...(groups.get(monthOf(w)) ?? []), w]);
+  const months = [...groups.keys()];
+  return [
+    h('p', { class: 'hint since' }, h('strong', {}, count(data.workouts.length, 'Training', 'Trainings')), ` seit ${monthName(monthOf(data.workouts.at(-1)))}`),
+    monthBars(groups),
+    ...months.flatMap((month, i) => {
+      const list = groups.get(month);
+      const moved = kg(list);
+      const records = list.reduce((n, w) => n + w.records.length, 0);
+      const shown = full.has(month) ? list : list.slice(0, 4);
+      const older = groups.get(months[i + 1])?.[0];
+      const pause = older ? Math.round((toDate(list.at(-1).date) - toDate(older.date)) / 86400000) : 0;
+      return [
+        h('details', { class: 'card hmonth', id: `m${month}`, open: opened.get(month) ?? i === 0, ontoggle: (e) => opened.set(month, e.target.open) },
+          h('summary', { 'data-key': `m${month}` },
+            h('span', {}, h('h2', {}, monthName(month)),
+              h('span', { class: 'hint' }, [count(list.length, 'Training', 'Trainings'), moved > 0 && `${num(moved)} kg bewegt`, records > 0 && count(records, 'Rekord', 'Rekorde')].filter(Boolean).map((t) => t.replaceAll(' ', '\u00a0')).join(' · ')))),
+          h('ul', {}, shown.map(historyItem)),
+          shown.length < list.length && h('button', {
+            class: 'textlink', 'data-key': `more${month}`,
+            onclick: () => {
+              full.add(month);
+              $('#view').replaceChildren(...plansPage());
+              $(`[data-key="w${list[4].id}"]`)?.focus();
+            },
+          }, `${list.length - 4} weitere zeigen`)),
+        pause >= 28 && h('p', { class: 'gapline' }, `${Math.floor(pause / 7)} Wochen Pause`),
+      ].filter(Boolean);
+    }),
+  ];
+}
+
+/** Monat und Eintrag aufklappen, bevor die Liste gezeichnet wird. */
+function reveal(id, date) {
+  open.add(id);
+  opened.set(date.slice(0, 7), true);
+  full.add(date.slice(0, 7));
+}
+
+/** Zum Eintrag im Verlauf, aufgeklappt. */
+export async function showEntry(id) {
+  const entry = data.workouts.find((w) => w.id === id);
+  if (entry) reveal(id, entry.date);
+  await go({ name: 'history' });
+  focusEntry(id);
+}
+function focusEntry(id) {
+  const summary = $(`[data-key="w${id}"]`);
+  summary?.focus({ preventScroll: true });
+  summary?.scrollIntoView({ block: 'center' });
+}
 
 function historyItem(w) {
   return h('li', {}, h('details', {
@@ -120,9 +205,9 @@ function historyItem(w) {
     ontoggle: (e) => (e.target.open ? open.add(w.id) : open.delete(w.id)),
   },
     h('summary', { 'data-key': `w${w.id}` },
-      h('span', {}, h('strong', {}, w.name), h('span', { class: 'mono' }, `${niceDay(w.date, { weekday: 'short', ...SHORT_DATE })} · ${setTotal(w)} ${setTotal(w) === 1 ? 'Satz' : 'Sätze'}`)),
-      w.records.length ? h('span', { class: 'gold-badge' }, '★ Rekord') : null,
-      volume(w) > 0 && h('span', { class: 'badge' }, `${num(Math.round(volume(w)))} kg`)),
+      h('span', {}, h('strong', {}, w.name), h('span', { class: 'hint' },
+        [niceDay(w.date), count(setTotal(w), 'Satz', 'Sätze'), volume(w) > 0 && `${num(kg([w]))} kg`].filter(Boolean).join(' · '))),
+      w.records.length ? h('span', { class: 'gold', role: 'img', 'aria-label': 'Rekord' }, '★') : null),
     h('dl', {}, w.exercises.map((e) => [
       h('dt', {}, e.name, w.records.some((r) => r.name.toLowerCase() === e.name.toLowerCase()) ? h('span', { class: 'gold' }, ' ★') : null),
       h('dd', {}, e.sets.map((s) => setText(s, e.unit)).join(' · ')),
@@ -191,6 +276,11 @@ function parseList(list, prefix) {
 }
 
 const hasReps = (exercises) => exercises.some((e) => e.sets.some((s) => s.reps > 0));
+/** Was fehlt: Wiederholungen, Sekunden oder beides. */
+function nounOf(list) {
+  const timed = list.filter((e) => e.unit === 'seconds').length;
+  return !timed ? 'Wiederholungen' : timed === list.length ? 'Sekunden' : 'Wiederholungen oder Sekunden';
+}
 
 /** Ein angehängter Core-Tag zählt nur, wenn davon etwas eingetragen ist. */
 function coreOf(list) {
@@ -202,7 +292,7 @@ function parseDraft() {
   if (!draft.name.trim()) fail('wname', 'Gib dem Training einen Namen.');
   if (!draft.date || draft.date > today()) fail('wdate', 'Wähle ein Datum bis heute.');
   const exercises = parseList(draft.exercises, 'e');
-  if (!hasReps(exercises)) fail('e0r0', 'Trag mindestens einen Satz mit Wiederholungen ein.', { step: 0 });
+  if (!hasReps(exercises)) fail('e0r0', `Trag mindestens einen Satz mit ${nounOf(draft.exercises)} ein.`, { step: 0 });
   const { plan = null, plan_day = null } = draft;
   return { date: draft.date, today: today(), name: draft.name.trim(), exercises, plan, plan_day, core: coreOf(draft.exercises) };
 }
@@ -225,7 +315,7 @@ function showError(error, button) {
 /** Nach erfolgreichem Speichern: Entwurf weg, Rekorde feiern. */
 async function saved(result, message, date) {
   const { quest, id } = draft;
-  if (id) showPlansPage({ name: 'history' }); // Bearbeitet wird aus dem Verlauf
+  if (id) { showPlansPage({ name: 'history' }); reveal(id, date); } // Bearbeitet wird aus dem Verlauf
   draft = null;
   store();
   // Die Quest, aus der das Training gestartet wurde; vor dem Neuzeichnen, damit ein Level-up beides kennt.
@@ -236,13 +326,17 @@ async function saved(result, message, date) {
   }
   document.querySelectorAll('dialog.sheet').forEach((d) => d.close()); // Duo-Abfrage: nicht unter dem Level-up liegen lassen
   await render();
-  scrollTo(0, 0);
+  if (id) focusEntry(id);
+  else scrollTo(0, 0);
   await levelUpShown();
   if (!result.records.length) return toast(missed ?? message, !!missed);
   const dialog = modal('ask record',
+    h('div', { class: 'lv-flash', 'aria-hidden': 'true' }),
+    sparks(24, 130),
     h('p', { class: 'mono gold' }, '★ 新記録 ★'),
     h('h2', {}, 'Neue Bestleistung'),
-    result.records.map((r) => h('p', { class: 'big' }, `${r.name}: ${bestText(r)}`)),
+    result.records.map((r) => h('div', {}, h('p', {}, h('strong', {}, r.name)), h('p', { class: 'big' }, setText(r, r.unit)),
+      r.old && h('p', { class: 'hint' }, `vorher ${setText(r.old, r.unit)}`))),
     missed && h('p', { class: 'error' }, missed),
     h('button', { class: 'btn wide', autofocus: true, onclick: () => dialog.close() }, 'Weiter so'));
 }
@@ -286,7 +380,7 @@ function duoSave(body) {
         await send(body);
       } else {
         const exercises = parseList(draft.other, 'p');
-        if (!hasReps(exercises)) throw new Error(`${draft.duo.partner} hat noch keine Sätze mit Wiederholungen.`);
+        if (!hasReps(exercises)) throw new Error(`${draft.duo.partner} hat noch keine Sätze mit ${nounOf(draft.other)}.`);
         if (!name.value.trim() || !password.value) throw new Error('Name und Passwort deines Partners fehlen.');
         draft.key ??= crypto.randomUUID();
         store();

@@ -1,3 +1,4 @@
+import { openAccount } from './account.js';
 import { icon, questArt, trainingOf } from './art.js';
 import { showAuth } from './auth.js';
 import { showBoard } from './board.js';
@@ -115,25 +116,38 @@ function dayHead(date, now) {
     h('button', { class: 'square', 'data-key': 'next', 'aria-label': 'Nächster Tag', disabled: !age, onclick: () => go(shiftDay(date, 1)) }, '›'));
 }
 
+const dayCount = (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
+
+/** „Es fehlt: Lesen.“, ab sechs nur die ersten vier. */
+function missingText(missing) {
+  if (!missing.length) return '';
+  // Wie der Zähler: die gemeinsame Supplement-Karte ist eins.
+  const supps = grouped().filter((q) => missing.includes(q));
+  const names = supps.length > 1
+    ? missing.filter((q) => q === supps[0] || !supps.includes(q)).map((q) => (q === supps[0] ? 'Supplements' : q.name))
+    : missing.map((q) => q.name);
+  const list = names.length >= 6 ? `${names.slice(0, 4).join(', ')} und ${names.length - 4} weitere` : names.join(', ');
+  return ` Es ${names.length === 1 ? 'fehlt' : 'fehlen'}: ${list}.`;
+}
+
 function streakCard(data, past) {
   const missing = data.quests.filter((q) => !q.done);
   if (past) {
-    let text = 'Der Tag zählt für die Streak.';
-    if (!data.counts) {
-      text = `Der Tag zählt noch nicht für die Streak.${!missing.length ? ''
-        : missing.length > 3 ? ` Es fehlen ${missing.length} Quests.` : ` Es fehlt: ${missing.map((q) => q.name).join(', ')}.`}`;
-    }
+    const text = data.counts ? 'Der Tag zählt für die Streak.' : `Der Tag zählt noch nicht für die Streak.${missingText(missing)}`;
     return h('section', { class: 'card streak note-only' }, art(icon('flame'), 'ico'), h('p', {}, text));
   }
   let text = 'Heute zählt schon.';
   if (!data.counts) {
     text = !data.quests.length ? 'Heute zählt, sobald du trainierst.'
-      : `Heute zählt, sobald du trainierst oder noch ${missing.length} ${missing.length === 1 ? 'Quest' : 'Quests'} schaffst.`;
+      : `Heute zählt mit einem Training oder allen Quests.${missingText(missing)}`;
   }
+  const best = data.stats.consistency;
+  if (!data.streak && best) text = `Dein Rekord: ${dayCount(best)}. ${text}`;
+  const title = data.streak > 0 ? `${dayCount(data.streak)} Streak` : best ? 'Neue Streak starten' : 'Starte deine Streak';
   const counted = data.last7.filter((d) => d.counts).length;
   return h('section', { class: 'card streak' },
     h('div', { class: 'row spread' },
-      h('strong', {}, art(icon('flame'), 'ico'), data.streak > 0 ? ` ${data.streak} ${data.streak === 1 ? 'Tag' : 'Tage'} Streak` : ' Noch keine Streak'),
+      h('strong', {}, art(icon('flame'), 'ico'), ` ${title}`),
       h('div', { class: 'week7', role: 'img', 'aria-label': `Letzte 7 Tage: ${counted} zählen, heute ${data.counts ? 'auch' : 'noch nicht'}` },
         data.last7.map((d, i) => h('span', { class: d.counts ? 'on' : i === 6 ? 'open' : '' }, 'SMDMDFS'[toDate(d.date).getDay()])))),
     h('p', {}, text));
@@ -141,7 +155,10 @@ function streakCard(data, past) {
 
 const listLabel = (key, past) => (key === 'week' ? 'Woche' : past ? 'Tag' : 'Heute');
 function countText(key) {
-  const quests = key === 'day' ? shown.data.quests : shown.data.weekly;
+  let quests = key === 'day' ? shown.data.quests : shown.data.weekly;
+  // Gezählt werden Karten: die Supplements sind eine.
+  const supplements = key === 'day' ? grouped() : [];
+  if (supplements.length) quests = [...quests.filter((q) => !supplements.includes(q)), { done: supplements.every((q) => q.done) }];
   const done = quests.filter((q) => (key === 'day' ? q.done : q.count >= q.target)).length;
   return `${done}/${quests.length}`;
 }
@@ -184,7 +201,9 @@ function change(quest, value) {
   const was = quest.done;
   quest.value = value;
   quest.done = quest.period === 'week' ? value >= 1 : value >= quest.target - 1e-9;
-  if (quest.period === 'week') quest.count += quest.done - was;
+  if (quest.period !== 'week') return;
+  quest.count += quest.done - was;
+  quest.days = [...(quest.days ?? []).filter((d) => d !== shown.date), ...(quest.done ? [shown.date] : [])].sort();
 }
 
 function paint(quest) {
@@ -244,9 +263,13 @@ function questCard(quest) {
 
   const hint = quest.unit ? ` · ${quest.unit}` : '';
   let info = `Täglich${hint} · ${quest.xp} XP`;
-  const span = weekStart(shown.date) === weekStart(today()) ? 'diese Woche' : 'Mal';
-  const tally = weekly && `${Math.min(quest.count, quest.target)} / ${quest.target}`;
-  if (weekly) info = `${tally} ${span}${hint}`;
+  const current = weekStart(shown.date) === weekStart(today());
+  const span = current ? ' diese Woche' : '';
+  const tally = weekly && `${Math.min(quest.count, quest.target)} von ${quest.target}`;
+  const last = weekly && quest.days?.at(-1);
+  const on = last ? ` · am ${niceDay(last, { weekday: 'short' }).replace('.', '')}` : '';
+  if (weekly) info = last ? `${tally}${on}` : `${tally}${span}${hint}`;
+  if (weekly && reached) info = `${current ? 'Diese Woche' : 'Woche'} geschafft${on}`;
   if (amount) info = `${num(quest.value)} / ${num(quest.target)} ${auto ? '· Withings' : `${quest.unit} · ${quest.xp} XP`}`;
 
   const stepButton = (delta) => h('button', {
@@ -260,14 +283,19 @@ function questCard(quest) {
     h('div', { class: 'qrow' },
       thumb(quest),
       h('div', { class: 'qtext' },
-        qname(quest.name, `q${quest.id}:name`, pick ? `${quest.name}: Training wählen${quest.target > 1 ? `, ${tally} ${span}` : ''}` : `${quest.name} bearbeiten`, open, !pick),
-        pick && open ? h('p', { class: 'mono picktag', 'aria-hidden': 'true' }, quest.target > 1 && `${tally} · `, '▶ Training wählen') : h('p', { class: 'mono' }, info),
+        qname(quest.name, `q${quest.id}:name`, pick ? `${quest.name}: Training wählen${quest.target > 1 ? `, ${tally}${span}` : ''}` : `${quest.name} bearbeiten`, open, !pick),
+        pick && open && !reached
+          ? h('p', { class: 'mono picktag', 'aria-hidden': 'true' }, quest.target > 1 && `${quest.count} von ${quest.target} · `, '▶ Training wählen')
+          : h('p', { class: 'mono' }, info),
         amount && xpBar(quest.value, quest.target, `${quest.name}: Fortschritt`, 12)),
       auto && h('button', {
         class: 'square', 'data-key': `q${quest.id}:fold`, 'aria-expanded': String(!folded), 'aria-label': `${quest.name} von Hand ändern`,
         onclick: () => { if (!unfolded.delete(quest.id)) unfolded.add(quest.id); paint(quest); },
       }, '±'),
-      !amount && checkButton(`q${quest.id}:check`, quest.done, `${quest.name} erledigt`, () => book(quest, quest.done ? -1 : 1))),
+      // An einem anderen Tag geschafft: nur ein Haken, nichts zum Antippen.
+      !amount && (weekly && reached && !quest.done
+        ? h('span', { class: 'reached', role: 'img', 'aria-label': `${quest.name}: ${info}` }, '✓')
+        : checkButton(`q${quest.id}:check`, quest.done, `${quest.name} erledigt`, () => book(quest, quest.done ? -1 : 1)))),
     amount && !folded && h('div', { class: 'row steps' }, stepButton(-quest.steps[0]), quest.steps.map(stepButton)));
 }
 
@@ -280,7 +308,7 @@ function suppCard() {
       thumb({ art: 'creatine' }),
       h('div', { class: 'qtext' },
         qname('Supplements', 'supp:open', 'Supplements bearbeiten', () => suppSheet(all)),
-        h('p', { class: 'mono' }, `${taken}/${all.length} genommen · je ${all[0].xp} XP`)),
+        h('p', { class: 'mono' }, `${taken} von ${all.length} · je ${all[0].xp} XP`)),
       checkButton('supp:all', complete, 'Alle Supplements genommen',
         () => all.filter((q) => complete || !q.done).forEach((q) => book(q, complete ? -1 : 1)))),
     h('div', { class: 'supps' }, all.map((q) => h('button', {
@@ -426,6 +454,7 @@ function choosePerson() {
   const error = h('p', { class: 'error', role: 'alert' });
   const pick = (p) => {
     chosen = p;
+    error.textContent = '';
     pills.replaceChildren(personPills(chosen, pick));
     $(`[data-key="person-${p}"]`, pills).focus();
   };
@@ -480,12 +509,15 @@ async function start() {
   // Anderer Tab hat das Konto gewechselt: nichts vom alten weiter anzeigen.
   addEventListener('storage', (e) => { if (e.key === 'iron-arc-session') location.reload(); });
   if (!session.user) {
-    if (fromWithings) toast('Melde dich an und verbinde Withings dann unter Fortschritt neu.', true);
+    if (fromWithings) toast('Melde dich an und verbinde Withings dann im Konto-Menü neu.', true);
     return showAuth(session.unclaimed);
   }
   account = session.user;
   loadDraft(account);
   document.body.classList.remove('guest');
+  drawHero(); // angemeldet zeigt die Tafel die Stadtkarte
+  $('#account').append(art(icon('user'), 'ico'));
+  $('#account').addEventListener('click', openAccount);
   addEventListener('hashchange', () => { document.querySelectorAll('dialog:not(.must)').forEach((d) => d.close()); render(); scrollTo(0, 0); });
   // Editoren nicht neu zeichnen; die Trainingsübersicht schon, sie hängt an Tag und Uhrzeit.
   document.addEventListener('visibilitychange', () => { if (!document.hidden && (!location.hash.startsWith('#training') || (!draft && !onPlansPage()))) render(); });

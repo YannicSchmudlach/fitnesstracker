@@ -98,13 +98,13 @@ def test_points_per_axis_and_daily_cap():
 
 def test_now_never_below_start_nor_above_100():
     start = {"date": T, "start": dict.fromkeys(logic.AXES, 90) | {"strength": 10}}
-    assert [a["now"] for a in logic.fitness_view(start, [], [], [])["axes"]] == [90, 90, 90, 90, 10]
+    assert [a["now"] for a in logic.fitness_view(start, [], [], [], T)["axes"]] == [90, 90, 90, 90, 10]
     workouts = [{"date": f"2027-{m:02}-{d:02}", "exercises": [SETS("A", 40)]} for m in range(1, 13) for d in range(1, 29)]
-    view = logic.fitness_view(start, [], [], workouts[:100])
+    view = logic.fitness_view(start, [], [], workouts[:100], T)
     assert view["axes"][4] == {"key": "strength", "name": "Kraft", "start": 10, "now": 67}  # 100 Punkte: 63 % des Wegs
-    many = logic.fitness_view(start, [], [], [w | {"date": f"{y}{w['date'][4:]}"} for y in range(2027, 2047) for w in workouts])
+    many = logic.fitness_view(start, [], [], [w | {"date": f"{y}{w['date'][4:]}"} for y in range(2027, 2047) for w in workouts], T)
     assert all(a["start"] <= a["now"] <= 100 for a in many["axes"]) and many["axes"][4]["now"] == 100
-    assert logic.fitness_view(None, [], [], []) is None
+    assert logic.fitness_view(None, [], [], [], T) is None
 
 
 def test_private_and_separate(api):

@@ -54,7 +54,8 @@ def test_records():
         workout(2, "2026-01-02", (62.5, 3), (80, 0), name="bankdrücken"),
         workout(3, "2026-01-03", (62.5, 8)),
     ])
-    assert fresh[1] == [] and fresh[3] == []
-    assert fresh[2] == [{"name": "bankdrücken", "weight": 62.5, "reps": 3, "unit": "reps"}]
+    assert fresh[1] == []
+    assert fresh[2] == [{"name": "bankdrücken", "weight": 62.5, "reps": 3, "unit": "reps", "old": {"weight": 60, "reps": 5}}]
+    assert fresh[3][0]["reps"] == 8  # gleiches Gewicht, mehr Wiederholungen
     assert best["bankdrücken", "reps"]["weight"] == 62.5
     assert len(next(iter(history.values()))["points"]) == 3

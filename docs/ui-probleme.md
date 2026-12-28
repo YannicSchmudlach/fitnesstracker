@@ -1,8 +1,8 @@
 # Iron Arc: UI-Probleme und Ideen
 
-Auftrag für einen Design-Agenten. Grundlage sind zwei Nutzbarkeitstests vom 28.12.2026 mit je drei Testern: einmal als
-neuer Nutzer, einmal mit 5, 8 und 14 Monaten simulierter Nutzung. Getestet am Handy (375 × 812) und kurz am Desktop
-(1280 × 800).
+Auftrag für einen Design-Agenten. Stand: zweiter Test am 28.12.2026, Commit `013290f`. Getestet haben vier Tester, als
+neue Nutzer und mit 3, 5, 8 und 14 Monaten simulierter Nutzung, am Handy (375 × 812) und am Desktop (1280 × 800).
+Einer davon hat nur Stil und Einheitlichkeit geprüft.
 
 ## Die App in Kürze
 
@@ -13,68 +13,122 @@ XP und Level. Vier Tabs in der unteren Leiste: **Heute**, **Training**, **Fortsc
 - Dunkler, warmer Look mit Orange als Akzent, breite fette Titel, Mono-Labels, leicht gekippte Karten.
 - Mobile first ab 360 px, am Desktop die Breite nutzen. HTML/CSS/JS ohne Framework.
 - Tastaturbedienbar, sichtbarer Fokus, ausreichender Kontrast, `prefers-reduced-motion` beachten.
-- Oberfläche auf Deutsch, eigene Zeichnungen, nichts von Life Reset kopieren.
+- Oberfläche auf Deutsch, eigene Zeichnungen, nichts von fremden Marken kopieren.
 
-**Das kam gut an und soll bleiben:** Quest-Karten mit großem Abhak-Kreis, das geführte Training mit Bildern,
-„Letztes Mal“ über den Sätzen, der Dialog „Woche planen“, der Wochenkalender am Desktop, Rückfragen vor dem Löschen.
+**„Heute“ und „Training“ sind neu gestaltet und kamen gut an.** Sie sind der Maßstab für die übrigen Seiten. Ebenso
+bleiben: Level-up-Szene, Trainingskarten mit Figur, Übungsfiguren, Quest-Formular mit Vorschau, Wochenleiste, Kalender,
+Abschluss „Fertig für heute?“ mit leeren Übungen, drei Spalten am Desktop.
 
 Legende: **[bestätigt]** = im Code oder in der App nachgeprüft, **[beobachtet]** = von Testern gemeldet,
-**[Entscheidung]** = ändert eine Spielregel, der Besitzer muss erst zustimmen.
+**[Entscheidung]** = ändert eine Spielregel, der Besitzer muss erst zustimmen, **[Code]** = Programmfehler, braucht kein
+Design. Nr. 1–31 stammen aus der ersten Liste, ab Nr. 32 ist neu.
 
-## Priorität 1
+## Größter Auftrag: die älteren Seiten angleichen
 
-| Nr. | Ort | Problem | Idee |
-|---|---|---|---|
-| 1 | Heute | Der Tab „Heute“ führt nach dem Zurückblättern nicht zum heutigen Tag. Man hakt leicht den falschen Tag ab. [bestätigt] | Tab-Tipp springt immer zu heute. Vergangene Tage deutlich kennzeichnen, dazu ein Knopf „Zu heute“. |
-| 2 | Heute | Nach dem Abhaken werden weitere Tipps gut 0,6 s lang ignoriert, Einträge fehlen dann. [bestätigt] | Rückmeldung, die nichts blockiert: Haken sofort, Animation läuft nebenher. |
-| 3 | Heute | „DONNERSTAG“ und „MITTWOCH“ brechen am Handy mitten im Wort um. [bestätigt] | Überschrift kleiner oder Pfeile in eine eigene Zeile. |
-| 4 | Heute | Das für heute geplante oder laufende Training ist nicht zu sehen. [beobachtet] | Oben eine Karte „Heute: Ganzkörper A“ mit Starten oder Fortsetzen. |
-| 5 | Training, Verlauf | Eine endlose Liste ohne Monate, Suche oder Filter: 141 Trainings ergeben 12.300 px. Trainingspausen sind nicht erkennbar. [bestätigt] | Nach Monaten gruppieren und aufklappen, zuerst nur die neuesten zeigen. |
-| 6 | Heute | Alte Tage erreicht man nur Tag für Tag, drei Monate zurück sind rund 90 Tipps. [bestätigt] | Datum antippbar machen, Monatsraster mit erledigten Tagen und Trainings. |
-| 7 | Training, Fortschritt | Mehr Wiederholungen bei gleichem Gewicht zählen nicht als Rekord, das Diagramm bleibt flach. Mit zwei 10-kg-Hanteln sieht man so keinen Fortschritt. [bestätigt] [Entscheidung] | Bestleistung als „75 kg × 12“ feiern, im Diagramm zwischen Gewicht und Wiederholungen umschalten. |
-| 8 | Heute | Die Streak ist kaum zu halten: An Tagen ohne Training müssen alle Tages-Quests erledigt sein. In 14 simulierten Monaten waren es höchstens 4 Tage (die Simulation übertreibt das etwas). [bestätigt] [Entscheidung] | Eine offene Quest pro Tag erlauben. In jedem Fall zeigen, was heute noch für die Streak fehlt. |
-
-## Priorität 2
+„Fortschritt“, „Bestenliste“ und „Pläne“ wirken eine Generation älter als „Heute“ und „Training“.
 
 | Nr. | Ort | Problem | Idee |
 |---|---|---|---|
-| 9 | Heute | Am Handy fast vier Bildschirme lang, die Wochen-Quests liegen ganz unten. [beobachtet] | Kompaktere Karten, Supplements zusammenfassen, Sprungmarke zu den Wochen-Quests. |
-| 10 | Heute | Der Filter Offen/Erledigt gilt nur für Tages-Quests, Wochen-Quests bleiben immer sichtbar und zählen nicht mit. [bestätigt] | Filter auf beide anwenden oder nur über die Tages-Quests setzen. |
-| 11 | Training | Übungen auf Zeit und Pausen haben keinen Timer. [bestätigt] | Timer mit Start/Stopp, der das Feld selbst ausfüllt, dazu ein Pausen-Countdown. |
-| 12 | Training | Leer speichern verlangt „Wiederholungen“, obwohl das Feld „Sek.“ heißt. [bestätigt] | Text an die Übung anpassen. |
-| 13 | Training | Felder starten leer, es gibt keinen Vorschlag zum Steigern. Der Starthinweis „10–14 kg“ steht weiter neben „Letztes Mal 75 kg“. [beobachtet] | „Werte vom letzten Mal übernehmen“, kurzer Steigerungstipp, Bestleistung anzeigen, Starthinweis nur beim ersten Mal. |
-| 14 | Training | „Training speichern“ sieht aus wie „Weiter“ und steht direkt darunter. Auch halb leere Trainings werden ohne Hinweis gespeichert. [beobachtet] | Speichern anders gewichten, vorher „4 Übungen noch leer“ anzeigen. |
-| 15 | Training, Verlauf | Ein altes Training erneut speichern feiert überholte Werte als „Neue Bestleistung“. Danach landet man ganz oben statt am Eintrag. [bestätigt] | Beim Bearbeiten nur „Gespeichert“ melden und zum Eintrag zurückkehren. |
-| 16 | Pläne | 59 Pläne ohne Empfehlung, die Filter füllen fast den ersten Bildschirm. Für „Sie“ erscheinen auch Pläne „Für ihn“. [beobachtet] | Oben „Für dich empfohlen“, Filter einklappen, passend vorfiltern. |
-| 17 | Training, Plan eintragen | Vier Plannamen stehen doppelt in der Liste, weil „für ihn/für sie“ fehlt. [bestätigt] | Zusatz „für ihn“ oder „für sie“ anzeigen. |
-| 18 | Neue Quest | „Schrittweite (1 oder 2 Werte, mit Leerzeichen)“ ist unverständlich. [bestätigt] | Zwei vorausgefüllte Felder „Plus-Knopf 1“ und „Plus-Knopf 2“ mit Vorschau der Karte. |
-| 19 | Fortschritt | Konto und Abmelden stehen ganz unten. [beobachtet] | Konto-Symbol in der Kopfzeile. |
-| 20 | Fortschritt | Diagramme zeigen beim Antippen keinen Wert, nur das erste und letzte Datum sind beschriftet. Übungsdiagramme haben keine Zeitraumwahl. [beobachtet] | Wert beim Antippen, Monatsmarken, dieselbe Zeitraumwahl wie beim Körpergewicht. |
-| 21 | Fortschritt | Das Fitnessprofil sinkt nie, auch nicht nach fünf Wochen Pause, und nähert sich nach Jahren 100. Ein Verlauf fehlt. [bestätigt] [Entscheidung] | Nur die letzten rund 180 Tage zählen, Verlauf über die Monate zeigen. |
+| 5 | Verlauf | Endlose Liste ohne Monate, Suche oder Filter: 141 Trainings ergeben 11.270 px. Pausen sind nicht erkennbar. [bestätigt] | Nach Monaten gruppieren und aufklappen, zuerst nur die neuesten zeigen. |
+| 16 | Pläne | 59 Pläne ohne Empfehlung in der Liste, die Filter füllen den ersten Bildschirm. [beobachtet] | „Für dich empfohlen“ oben, Filter einklappen, nach Er/Sie vorfiltern. |
+| 19 | Fortschritt | Konto und Abmelden stehen ganz unten, bei etwa 3.600 von 3.860 px. [beobachtet] | Konto-Symbol in der Kopfzeile. |
+| 20 | Fortschritt | Antippen zeigt keinen Einzelwert, Übungsdiagramme haben keine Zeitraumwahl. [beobachtet] | Wert beim Antippen, Monatsmarken, dieselbe Zeitraumwahl wie beim Körpergewicht. |
+| 22 | Fortschritt | Der Tab heißt „Fortschritt“, die Seite „Dein Rating“. [bestätigt] | Seite „FORTSCHRITT“ nennen. |
+| 23 | Fortschritt | 233 Gewichtseinträge ungekürzt, Bestleistungen alphabetisch. [beobachtet] | Zuerst die neuesten, dann „Mehr anzeigen“. |
+| 24 | Verlauf | „10.938 KG“ ohne Erklärung wirkt wie ein gehobenes Gewicht. [bestätigt] | „10.938 kg insgesamt bewegt“. |
+| 28 | Bestenliste | „Gesamt“ belohnt vor allem lange Mitgliedschaft, das Ergebnis der Vorwoche ist montags weg. [beobachtet] | Reiter „Monat“, Sieger der Vorwoche. |
+| 32 | Bestenliste | Seit dem Umbau sind die Zeilen 94 px hoch, Flamme und Level verrutschen, die eigene Zeile bricht um. Ursache: Die Abstände von `.streak` gelten auch für `.board .streak`. [bestätigt] [Code] | In `.board .streak` Außen- und Innenabstand auf 0, eigene Zeile einzeilig. |
+| 33 | Desktop | Fortschritt, Bestenliste, Pläne und laufendes Training zeigen die alte Heldentafel, die neuen Seiten die orange Stadtkarte. [beobachtet] | Eine gemeinsame Bildwelt. |
 
-## Priorität 3
+## Neue Probleme auf „Heute“ und „Training“
 
 | Nr. | Ort | Problem | Idee |
 |---|---|---|---|
-| 22 | Fortschritt | Der Tab heißt „Fortschritt“, die Seite „Dein Rating“. [bestätigt] | Einen Namen für beides. |
-| 23 | Fortschritt | Lange Listen: 136 Gewichtseinträge ergeben rund 5.500 px, 18 Bestleistungen stehen alphabetisch. [beobachtet] | Zuerst die neuesten, dann „Mehr anzeigen“. |
-| 24 | Training, Verlauf | „1.625 kg“ ohne Erklärung wirkt wie ein gehobenes Gewicht. [bestätigt] | „1.625 kg insgesamt bewegt“. |
-| 25 | Überall | Unklare Begriffe: Push/Pull/Split, „Core anhängen“, „Wiederholungen in Reserve“, Streak, Tractus, „Vorziehen“, Cardio neben Ausdauer. Die Flamme oben ist unbeschriftet. [beobachtet] | Einfachere Wörter oder eine kurze Erklärung beim Antippen. |
-| 26 | Heute | Eine neue Quest landet ohne Bestätigung am Ende der Liste. „Obst essen“ bekam ein Schuh-Bild. [beobachtet] | Zur neuen Karte scrollen, Bild wählbar oder neutral. |
-| 27 | Level | Level werden zäh: Level 9 nach einem Monat, 32 nach einem Jahr. Weitere Belohnungen fehlen. [beobachtet] | Wenige Meilensteine, z. B. 100 Trainings. |
-| 28 | Bestenliste | „Gesamt“ belohnt vor allem lange Mitgliedschaft, das Ergebnis der Vorwoche ist montags weg. [beobachtet] | Reiter „Monat“, Sieger der Vorwoche anzeigen. |
-| 29 | Abmelden | Die Seite bleibt etwa zwei Sekunden leer. [beobachtet, einmal] | Ladeanzeige. |
-| 30 | Überall | Meldungen am oberen Rand verdecken kurz Logo und Kopfzeile. [beobachtet] | Meldungen unter der Kopfzeile oder über der Tab-Leiste zeigen. |
-| 31 | Registrierung | „Bitte wähle Er oder Sie“ bleibt nach der Auswahl stehen. [beobachtet, einmal] | Fehler nach der Auswahl ausblenden. |
+| 34 | Training | Nach dem Speichern steht „Heute erledigt ✓“ direkt über dem **nächsten** Training. Das liest sich, als wäre dieses schon erledigt. [bestätigt] | Zwei Bereiche: „Heute erledigt: Ganzkörper C“ und darunter „Als Nächstes am Mittwoch: Ganzkörper A“. |
+| 35 | Kalender | Die Monatspfeile verschieben sich je nach Wochenzahl um etwa 50 px, man tippt daneben. [beobachtet, zwei Tester] | Feste Höhe mit sechs Wochen, Monatsname antippbar für die Monatswahl. |
+| 36 | Fertig für heute? | Lange Übungsnamen laufen in den Knopf „Eintragen“. [beobachtet, drei Tester] | Name umbrechen, Knopf mit fester Breite. |
+| 37 | Fertig für heute? | ✓ steht auch bei 1 von 3 Sätzen. [beobachtet] | „1 von 3 Sätzen“. |
+| 38 | Heute | Offene Supplements zeigen ein graues ✓ und sehen erledigt aus. [beobachtet] | Offen = leeres Kästchen, Haken nur bei erledigt. |
+| 39 | Heute, Woche | Eine an einem anderen Tag erledigte Wochen-Quest ist grün, das Kästchen aber leer, darunter „Training wählen“. [beobachtet] | „Diese Woche geschafft ✓“. |
+| 40 | Heute | „Heute 1/8“, obwohl weniger Karten zu sehen sind, weil Supplements einzeln zählen. [beobachtet] | Sammelkarte mit eigenem Zähler, z. B. „2 von 4“. |
+| 41 | Training wählen | „Abbrechen“ steht erst ganz unten, der Dialog ist 1.948 px lang. [beobachtet] | × oben fest. |
+| 42 | Laufendes Training, Desktop | Die Übung ist nur 132 px hoch, die Tafel daneben riesig. [beobachtet] | Übung groß in die linke Spalte. |
+| 43 | Training | Die Übersicht zeigt weniger Sätze als der Plan, „Einstiegsphase“ wird erst im Training erklärt. [beobachtet] | Kleiner Hinweis „Einstieg: 1 Satz weniger“ schon in der Übersicht. |
+| 44 | Heute | „Noch keine Streak“ auch nach 14 Monaten. [beobachtet] | „Neue Streak starten · Rekord 4 Tage“. |
+| 45 | Training | Wochenplanung ist ohne Plan unter „Lieber etwas anderes?“ versteckt, „LOS“ in der Pause ist unklar. [beobachtet] | „Woche planen“ sichtbar anbieten, „Pause beenden“. |
+
+## Noch offen aus der ersten Liste
+
+| Nr. | Ort | Stand | Idee |
+|---|---|---|---|
+| 7 | Training, Fortschritt | Das Training zeigt jetzt „67,5 kg × 11“, Rekord, Bestleistungsliste und Diagramm werten nur das Gewicht. [bestätigt] [Entscheidung] | Mehr Wiederholungen feiern, im Diagramm umschalten. |
+| 8 | Heute | Die Streak-Karte zeigt, wie viele Quests fehlen, nicht welche. Regel unverändert. [beobachtet] [Entscheidung] | Fehlende nennen, eine offene Quest pro Tag erlauben. |
+| 11 | Training | Pausen-Countdown ist da, für Übungen auf Zeit fehlt ein Timer. [beobachtet] | Start/Stopp, der das Feld ausfüllt. |
+| 17 | Plan eintragen | Vier Plannamen stehen doppelt in der Liste. [bestätigt] | Zusatz „für ihn“ oder „für sie“. |
+| 21 | Fortschritt | Das Fitnessprofil sinkt nie und hat keinen Verlauf. [bestätigt] [Entscheidung] | Nur die letzten rund 180 Tage zählen, Verlauf zeigen. |
+| 25 | Überall | „Vorziehen“, Core und die Flamme sind nicht erklärt. [beobachtet] | Einfachere Wörter oder Erklärung beim Antippen. |
+| 27 | Level | Level 34 nach 14 Monaten, keine weiteren Belohnungen. [beobachtet] | Wenige Meilensteine, z. B. 100 Trainings. |
+| 30 | Überall | Meldungen verdecken am Handy das Logo, Fehler bleiben 7 s stehen, auch nach der Korrektur. [beobachtet] | Unter der Kopfzeile zeigen, nach der Korrektur ausblenden. |
+| 31 | Registrierung | „Bitte wähle Er oder Sie“ bleibt nach der Auswahl stehen. [bestätigt] | Nach der Auswahl ausblenden. |
+
+Nr. 29 (leere Seite nach dem Abmelden) wurde nicht erneut geprüft.
+
+## Stil und Einheitlichkeit
+
+Noten: Farben 3, Schrift 3+, Komponenten 3, Bilder 2+, Animationen 2, Einheitlichkeit 3.
+
+### Wichtig
+
+| Nr. | Thema | Problem | Idee |
+|---|---|---|---|
+| 46 | Orange | Heißt in der Streak „Tag zählt“, im Kalender „Training“. Derselbe Tag ist oben orange und im Kalender grün. | Überall gleiche Bedeutung, Hantel oder Haken als Zusatz. |
+| 47 | Schilder | Sehen aus wie aktive Filter, beide sind creme gefüllt. In „Pläne“ wirken so vier Knöpfe je Karte aktiv. | Schilder nur mit Rand und grauer Schrift, Creme heißt „ausgewählt“. |
+| 48 | Gold | Steht für Rekord, vergangenen Tag, „noch leer“, eigene Zeile und Tastaturfokus. | Gold nur für Rekord und Rang 1. |
+| 49 | Löschen | Auslöser rot, Bestätigung im Dialog orange. | Bestätigung beim Löschen und Verwerfen ebenfalls rot. |
+| 50 | Titel | Vier Titelstile, Listennamen in zwei Schriften. | Seitentitel immer groß und breit, Anton nur auf Bildern, eine Regel für Listennamen. |
+| 51 | Rekord | Wirkt neben dem Level-up blass. | Kurzer Goldblitz und Funken aus dem Level-up. |
+| 52 | Tractus-Bild | Der orange Schwung am Schuh erinnert an ein bekanntes Sportlogo. | Zwei gerade Streifen. |
+
+### Feinschliff
+
+- **Farbwerte:** 53 verschiedene Hex-Werte in `style.css`, nur 9 Farbvariablen. Variablen ergänzen für Text auf Orange, tiefe Fläche, starken Rand und dunkles Grün.
+- **Schriftgrößen:** 26 verschiedene, die kleinste 9,9 px. Ziel: etwa 8 Stufen, mindestens 11 px.
+- **Radien:** zwölf Werte. Ziel: 6, 10 und 16 px.
+- **Antippflächen:** Filter- und Zurück-Knöpfe 40 px, Vorlagen löschen 28 px, aufklappbare Zeilen 42 px. Ziel: 44 px.
+- **Kontrast:** „Ruhetag“ etwa 3,2 und offene Häkchen 3,4. Text braucht 4,5.
+- **Balken:** in „Heute“ und im Quiz schräg, in „Fortschritt“ gerade.
+- **Rangzahlen:** ab Platz 2 grün, obwohl Grün „erledigt“ heißt.
+- **Yogamatten:** in drei Perspektiven gezeichnet, von vorn wirken sie wie eine Kiste. Als flaches Trapez zeichnen.
+- **Quest-Bilder:** Wasser hat als einziges eine blaue Kontur, Schritte sind klein schwer lesbar, Meditieren zeigt auch bei „Er“ eine Frau.
+- **„Wähle einen Plan“:** Der Titel läuft bei 360 px in die Figur.
+- **Geschmackssache:** Funken schweben vor Zahlen und Knöpfen, dahinter wären sie ruhiger. Nur Tages-Quests sind gekippt.
+
+## Programmfehler ohne Design
+
+| Nr. | Ort | Problem | Lösung |
+|---|---|---|---|
+| 53 | Gewichtsvorschlag, `tips`/`_raise` in `app/logic.py` | **Schlägt teils zu viel Gewicht vor.** Aufwärmsätze zählen mit: 20, 47,5 und 47,5 kg ergeben 3 × 50 kg. Auch Monate nach dem letzten Training wird gesteigert. Ein einziger geschaffter Satz genügt. [bestätigt] | Nur Sätze mit dem höchsten Gewicht werten, Satzzahl des Plans prüfen, nach langer Pause nicht steigern. |
+| 54 | Gewichtsvorschlag | Dieselbe Übung mit zwei Zielbereichen im Plan mischt leichte und schwere Tage. [beobachtet] | Letzte Werte je Plantag. |
+| 55 | Gewichtsvorschlag | Innerhalb des Zielbereichs wird derselbe Wert ohne Hinweis wiederholt. [beobachtet] | „Heute 1 Wiederholung mehr“. |
+| 15 | Verlauf | Ein altes Training unverändert speichern meldet „Neue Bestleistung“ und springt nach oben. [bestätigt] | Nur melden, wenn der heutige Rekord übertroffen ist, zum Eintrag zurückkehren. |
+| 12 | Training | Leeres Speichern verlangt „Wiederholungen“, auch bei Sekunden. [bestätigt] | Text an die Übung anpassen. |
+
+## Erledigt, bitte nicht wieder verlieren
+
+Nr. 1 (Tab springt zu heute), 2 (schnelle Tipps gehen nicht verloren), 3 (Wochentage brechen nicht um), 4 (heutiges
+Training auf „Heute“), 6 (Kalender), 9 (kürzere Seite „Heute“), 10 (Filter entfernt), 13 (letzte Werte, Vorschlag und
+Bestleistung im Training), 14 (Abschluss zeigt leere Übungen), 18 (Plus-Knöpfe im Quest-Formular), 26 (Quest-Bild wählbar).
 
 ## Womit anfangen
 
-1. **Heute:** heutiges Training, kompakte Quest-Karten, Streak-Hinweis, Rücksprung zu heute, Kalender (Nr. 1–4, 6, 8–10).
-2. **Training:** Übungsansicht mit letzten Werten, Steigerung und Timer (Nr. 7, 11–14).
-3. **Verlauf und Fortschritt:** Monatsgruppen, Diagramme, Bestleistungen, Konto (Nr. 5, 15, 19–24).
+1. **Programmfehler:** Nr. 53 zuerst, dann 32 und 15.
+2. **Regeln festlegen:** Farben, Schilder, Titel, Größen (Nr. 46–50 und Feinschliff).
+3. **Verlauf und Fortschritt** im neuen Stil (Nr. 5, 19, 20, 22–24), danach Bestenliste und Pläne.
+4. **Kleine Korrekturen** auf „Heute“ und „Training“ (Nr. 34–45).
 
 Bitte jeden Entwurf auch mit vollen Daten zeigen (über 100 Trainings, 14 Monate), nicht nur mit leerem Konto.
 
 ## Noch nicht getestet
 
-Duo-Training, eigene Pläne, Export/Import, Withings und ein echtes Handy.
+Duo-Training, eigene Pläne, Export/Import, Withings und ein echtes Handy. Wie flüssig die Animationen laufen, wurde nur
+aus Code und Einzelbildern beurteilt.

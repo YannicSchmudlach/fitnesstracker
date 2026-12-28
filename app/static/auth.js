@@ -29,6 +29,7 @@ export function showAuth(unclaimed) {
     const figure = register && h('div');
     const drawFigure = () => figure.replaceChildren(personPills(person, (p) => {
       person = p;
+      error.textContent = '';
       drawFigure();
       drawHero(person);
       $(`[data-key="person-${p}"]`, figure).focus();
@@ -67,7 +68,7 @@ export function showAuth(unclaimed) {
 
     $('#view').replaceChildren(...[
       h('h1', {}, register ? 'NEUES KONTO' : 'ANMELDEN'),
-      h('p', { class: 'slogan auth-slogan' }, register ? 'Deine Story beginnt jetzt.' : 'Zurück ins Training.'),
+      h('p', { class: 'hint auth-slogan' }, register ? 'Deine Story beginnt jetzt.' : 'Zurück ins Training.'),
       expired && h('p', { class: 'notice', role: 'status' }, 'Deine Sitzung ist abgelaufen. Melde dich wieder an, ein angefangenes Workout bleibt gemerkt.'),
       register && unclaimed && h('p', { class: 'notice' }, 'Das erste Konto übernimmt die bisherigen Einträge.'),
       h('form', { class: 'card auth', method: 'post', novalidate: true, onsubmit: (e) => { e.preventDefault(); send(); } },

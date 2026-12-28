@@ -51,7 +51,7 @@ function radar(axes, grow = false) {
 const summary = (fitness) => h('p', { class: 'now' },
   h('strong', {}, String(fitness.now)), h('span', { class: 'mono' }, `Start ${fitness.start}`));
 
-export function fitnessSection(fitness, quiz) {
+export function fitnessSection(fitness, quiz, months) {
   const title = h('h2', { class: 'label' }, 'Dein Fitnessprofil');
   if (!fitness) {
     return [title, h('section', { class: 'card fitness' },
@@ -65,6 +65,7 @@ export function fitnessSection(fitness, quiz) {
     summary(fitness),
     radar(fitness.axes),
     h('p', { class: 'row legend mono' }, h('span', {}, h('i'), `Start · ${niceDay(fitness.date, SHORT_DATE)}`), h('span', {}, h('i'), 'Jetzt')),
+    months || null,
     h('details', {},
       h('summary', { 'data-key': 'fithow' }, 'So steigen deine Werte'),
       h('ul', {}, [

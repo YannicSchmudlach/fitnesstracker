@@ -33,11 +33,22 @@ export function shiftDay(day, by) {
 export const weekStart = (day) => shiftDay(day, -((toDate(day).getDay() + 6) % 7));
 export const niceDay = (day, options = { weekday: 'short', day: '2-digit', month: '2-digit' }) =>
   toDate(day).toLocaleDateString('de-DE', options);
+/** Trennstellen selbst setzen: nicht jeder Browser trennt Deutsch. */
+export const soft = (name) => name.replace(/(?<=\p{L}{3})(?=körper|wirbel|säule)/gu, '\u00ad');
 export const SHORT_DATE = { day: '2-digit', month: '2-digit', year: '2-digit' };
 export const num = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 3, useGrouping: true });
 
+// Als Popover liegt die Meldung in der obersten Ebene, auch über Dialogen.
+$('#toast')?.showPopover();
+/** Eine Fehlermeldung ist mit der nächsten Eingabe oder Auswahl erledigt. */
+for (const type of ['input', 'change', 'click']) {
+  addEventListener(type, () => { const el = $('#toast'); if (el?.classList.contains('bad')) el.className = 'toast'; }, true);
+}
+
 export function toast(message, bad = false) {
   const el = $('#toast');
+  // Ein später geöffneter Dialog läge darüber: neu nach oben holen.
+  if ($('dialog[open]')) { el.hidePopover(); el.showPopover(); }
   el.textContent = message;
   el.className = `toast show${bad ? ' bad' : ''}`;
   clearTimeout(el.timer);
@@ -126,7 +137,10 @@ export function ask(title, text, yes = 'Löschen') {
       h('p', {}, text),
       h('div', { class: 'row end' },
         h('button', { class: 'btn ghost', autofocus: true, onclick: () => dialog.close() }, 'Abbrechen'),
-        h('button', { class: 'btn', onclick: () => { answer = true; dialog.close(); } }, yes)),
+        h('button', {
+          class: `btn${['Löschen', 'Verwerfen', 'Entfernen', 'Ersetzen'].includes(yes) ? ' red' : ''}`,
+          onclick: () => { answer = true; dialog.close(); },
+        }, yes)),
     );
     dialog.addEventListener('close', () => resolve(answer));
   });

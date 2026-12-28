@@ -1,67 +1,107 @@
-import { account, render, setChips, toNumber, xpBar } from './app.js';
-import { backdropArt, icon } from './art.js';
-import { bestText, P, PERSON, person } from './catalog.js';
+import { render, setChips, toNumber, xpBar } from './app.js';
+import { bannerArt } from './art.js';
+import { fig, keyByName, loadPlans, person, setText } from './catalog.js';
 import { fitnessSection } from './fitness.js';
-import { detachDraft } from './training.js';
-import { api, art, ask, attempt, h, niceDay, num, once, SHORT_DATE, shiftDay, signalSession, toDate, today, toast } from './ui.js';
+import { $, api, art, ask, attempt, h, niceDay, num, once, SHORT_DATE, shiftDay, toDate, today, toast } from './ui.js';
 
+const RANGES = [[30, '1 Mon.'], [91, '3 Mon.'], [365, '1 Jahr'], [0, 'Alles']]; // Tage, 0 = alles
+const range = { weight: null, lift: null }; // null: 3 Monate, oder alles, wenn dort nichts liegt
+let tab = 'over';
 let selected = null;
+let mode = null; // 'weight' | 'reps'; null: je nach Übung
+let typed = { kg: '', date: null }; // übersteht ein Neuzeichnen; date null = heute
+let weightsShown = 5;
+let recordsShown = 5;
 
-const UNITS = { kg: ['kg', 'Höchstes Gewicht'], reps: ['Wdh.', 'Meiste Wiederholungen'], seconds: ['s', 'Längste Zeit'], weight: ['kg', 'Körpergewicht'] };
+const kgText = (kg) => kg.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const since = (all, days) => (days ? all.filter((w) => w.date > shiftDay(today(), -days)) : all);
+const daysOf = (key, all) => range[key] ?? (since(all, 91).length ? 91 : 0);
+const gapDays = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
 
-function chart({ kind, points }, name) {
-  const [unitText, title] = UNITS[kind];
+const rangePills = (key, days) => h('div', { class: 'row filters', role: 'group', 'aria-label': 'Zeitraum' }, RANGES.map(([value, label]) =>
+  h('button', { class: 'pill', 'data-key': `range-${key}${value}`, 'aria-pressed': String(days === value), onclick: () => { range[key] = value; render(); } }, label)));
+
+/** Linie über die Zeit. Antippen oder Pfeiltasten wählen einen Wert; gaps: ab 28 Tagen Pause reißt die Linie. */
+function chart(points, { label, text = (p) => num(p.value), least = 0, gaps = false }) {
   const [W, H, L, R, T, B] = [340, 180, 42, 12, 12, 24];
-  const weights = points.map((p) => p.value);
-  let [min, max] = [Math.min(...weights), Math.max(...weights)];
+  const values = points.map((p) => p.value);
+  let [min, max] = [Math.min(...values), Math.max(...values)];
   // Körpergewicht: kleine Tagesschwankungen nicht zu Bergen aufblasen.
-  if (kind === 'weight' && max - min < 4) [min, max] = [(min + max) / 2 - 2, (min + max) / 2 + 2];
+  if (max - min < least) [min, max] = [(min + max) / 2 - least / 2, (min + max) / 2 + least / 2];
   // Achse auf runde Werte: Schrittweite 1, 2, 2,5 oder 5 mal Zehnerpotenz.
   const raw = (max - min || 10) / 3;
   const unit = 10 ** Math.floor(Math.log10(raw));
   const step = unit * [1, 2, 2.5, 5, 10].find((f) => f * unit >= raw);
   [min, max] = [Math.floor(min / step) * step, Math.ceil(max / step) * step];
   if (min === max) [min, max] = [Math.max(0, min - step), max + step];
-  const days = points.map((p) => toDate(p.date).getTime());
-  const x = (i) => (points.length === 1 ? (L + W - R) / 2 : L + ((days[i] - days[0]) * (W - L - R)) / (days.at(-1) - days[0]));
+  const times = points.map((p) => toDate(p.date).getTime());
+  const single = points.length === 1;
+  const x = (t) => (single ? (L + W - R) / 2 : L + ((t - times[0]) * (W - L - R)) / (times.at(-1) - times[0]));
   const y = (v) => T + ((max - v) * (H - T - B)) / (max - min);
-  const el = (tag, attrs, text) => {
+  const el = (tag, attrs, content) => {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-    if (text !== undefined) node.textContent = text;
+    if (content !== undefined) node.textContent = content;
     return node;
   };
-  const dayText = (date) => niceDay(date, kind === 'weight' ? SHORT_DATE : undefined);
-  const valueText = (v) => `${num(v)} ${unitText}`;
-  // Körpergewicht hat schnell hunderte Werte: nur zusammenfassen.
-  const spoken = kind === 'weight'
-    ? `${dayText(points[0].date)} bis ${dayText(points.at(-1).date)}, erster Wert ${valueText(weights[0])}, letzter ${valueText(weights.at(-1))}, kleinster ${valueText(Math.min(...weights))}, größter ${valueText(Math.max(...weights))}`
-    : points.map((p) => `${dayText(p.date)} ${valueText(p.value)}`).join(', ');
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `${[title, name].filter(Boolean).join(' ')}: ${spoken}` });
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'slider', tabindex: 0, 'aria-label': label, 'aria-valuemin': 1, 'aria-valuemax': points.length });
   for (let i = 0; i <= Math.round((max - min) / step); i++) {
     const v = min + i * step;
     svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }),
       el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, num(v)));
   }
-  const line = points.map((p, i) => `${x(i)},${y(p.value)}`).join(' ');
-  svg.append(el('polygon', { points: `${x(0)},${H - B} ${line} ${x(points.length - 1)},${H - B}`, class: 'area' }), el('polyline', { points: line, class: 'line' }));
-  points.forEach((p, i) => {
-    const dot = el('circle', { cx: x(i), cy: y(p.value), r: points.length > 100 ? 0 : points.length > 40 ? 1.5 : 3.5 });
-    dot.append(el('title', {}, `${dayText(p.date)}: ${valueText(p.value)}`));
-    svg.append(dot);
+  const months = [];
+  for (const d = new Date(times[0]), end = times.at(-1); ;) {
+    d.setMonth(d.getMonth() + 1, 1);
+    if (d > end) break;
+    months.push(new Date(d));
+  }
+  if (months.length > 1) {
+    const every = Math.ceil(months.length / 6);
+    months.filter((_, i) => i % every === 0).forEach((d) => svg.append(el('text', { x: x(d.getTime()), y: H - 6, 'text-anchor': 'middle' }, d.toLocaleDateString('de-DE', { month: 'short' }).replace('.', ''))));
+  } else {
+    svg.append(el('text', { x: L, y: H - 6 }, niceDay(points[0].date, SHORT_DATE)));
+    if (!single) svg.append(el('text', { x: W - R, y: H - 6, 'text-anchor': 'end' }, niceDay(points.at(-1).date, SHORT_DATE)));
+  }
+  const path = points.map((p, i) => {
+    const at = `${x(times[i])} ${y(p.value)}`;
+    return !i || (gaps && gapDays(points[i - 1].date, p.date) >= 28) ? `M${at}L${at}` : `L${at}`;
+  }).join('');
+  svg.append(el('path', { d: path, class: 'line' }));
+  if (points.length <= 40) points.forEach((p, i) => svg.append(el('circle', { cx: x(times[i]), cy: y(p.value), r: 3, class: 'dot' })));
+  const cursor = el('line', { y1: T, y2: H - B, class: 'cursor' });
+  const mark = el('circle', { r: 6 });
+  svg.append(cursor, mark);
+
+  const value = h('strong', {});
+  const date = h('span', { class: 'hint' });
+  let at;
+  const pick = (i) => {
+    at = Math.max(0, Math.min(points.length - 1, i));
+    const p = points[at];
+    value.textContent = text(p);
+    date.textContent = niceDay(p.date, SHORT_DATE);
+    for (const [node, name] of [[cursor, 'x1'], [cursor, 'x2'], [mark, 'cx']]) node.setAttribute(name, x(times[at]));
+    mark.setAttribute('cy', y(p.value));
+    svg.setAttribute('aria-valuenow', at + 1);
+    svg.setAttribute('aria-valuetext', `${date.textContent}: ${value.textContent}`);
+  };
+  const point = (e) => {
+    const box = svg.getBoundingClientRect();
+    const px = ((e.clientX - box.left) / box.width) * W;
+    pick(times.reduce((best, t, i) => (Math.abs(x(t) - px) < Math.abs(x(times[best]) - px) ? i : best), 0));
+  };
+  svg.addEventListener('pointerdown', point);
+  svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) point(e); });
+  svg.addEventListener('keydown', (e) => {
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: points.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(to);
   });
-  svg.append(el('text', { x: L, y: H - 6 }, niceDay(points[0].date, SHORT_DATE)));
-  if (points.length > 1) svg.append(el('text', { x: W - R, y: H - 6, 'text-anchor': 'end' }, niceDay(points.at(-1).date, SHORT_DATE)));
-  return svg;
+  pick(points.length - 1);
+  return [h('p', { class: 'now spread' }, value, date), svg];
 }
-
-const RANGES = [[30, '1 Monat'], [91, '3 Monate'], [365, '1 Jahr'], [0, 'Alles']]; // Tage, 0 = alles
-let range = null; // null: 3 Monate, oder alles, wenn dort nichts liegt
-let typed = { kg: '', date: null }; // übersteht ein Neuzeichnen; date null = heute
-let listOpen = false;
-
-const kgText = (kg) => kg.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const since = (all, days) => (days ? all.filter((w) => w.date > shiftDay(today(), -days)) : all);
 
 const saveWeight = once(async (all) => {
   const kg = toNumber(typed.kg);
@@ -74,154 +114,125 @@ const saveWeight = once(async (all) => {
   await render();
 });
 
-async function removeWeight({ date, kg }) {
+async function removeWeight({ date, kg }, i) {
   if (!(await ask('Eintrag löschen?', `${kgText(kg)} kg vom ${niceDay(date, SHORT_DATE)} werden gelöscht.`))) return;
   if (!(await attempt(() => api(`/api/weights/${date}`, 'DELETE')))) return;
   await render();
-  // Der Löschen-Knopf ist weg: zurück zur Liste, nach dem letzten Eintrag zum Eingabefeld.
-  (document.querySelector('[data-key="weights"]') || document.querySelector('[data-key="wkg"]'))?.focus();
+  // Der Löschen-Knopf ist weg: der nachgerückte, sonst der davor, sonst das Eingabefeld.
+  ($(`[data-key="wx${i}"]`) || $(`[data-key="wx${i - 1}"]`) || $('[data-key="wkg"]'))?.focus();
 }
 
-async function disconnect() {
-  if (!(await ask('Withings trennen?', 'Deine Gewichte und Schritte bleiben erhalten. Den Zugriff kannst du zusätzlich in deinem Withings-Konto entziehen.', 'Trennen'))) return;
-  if (!(await attempt(() => api('/api/withings', 'DELETE')))) return;
-  await render();
-  document.querySelector('[data-key="withings"]')?.focus();
-}
+const more = (key, rest, show) => rest > 0 && h('button', { class: 'btn ghost wide', 'data-key': key, onclick: () => { show(); render(); } }, `Mehr anzeigen (noch ${rest})`);
+const listHead = (title) => h('div', { class: 'row spread listhead' }, h('h2', { class: 'label' }, title), h('span', { class: 'hint' }, 'neueste zuerst'));
 
-function withingsBlock(link) {
-  if (!link) return null;
-  const connect = (text, key) => h('a', { class: 'btn ghost', href: link.url, 'data-key': key }, text);
-  const about = h('p', { class: 'hint' }, 'Gewicht und Schritte kommen von selbst, die Schritte landen in Quests mit der Einheit „Schritte“. Die Waage zählt keine Schritte. Dafür brauchst du eine Withings-Uhr oder du verknüpfst in der Withings-App die Schrittzählung deines Handys (Apple Health, Health Connect oder Samsung Health).');
-  if (!link.connected) {
-    return h('div', { class: 'withings' },
-      about,
-      connect('Mit Withings verbinden', 'withings'));
-  }
-  const last = link.synced
-    ? `Letzter Abruf ${new Date(link.synced * 1000).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
-    : 'Noch kein Abruf';
-  return h('div', { class: 'withings' },
-    h('p', { class: 'hint' }, `Withings verbunden · ${last}`),
-    link.failed && h('p', { class: 'error' }, 'Der letzte Abruf hat nicht geklappt, wir versuchen es weiter. Bleibt es dabei, verbinde neu.'),
-    about,
-    !link.activity && h('p', { class: 'notice' }, 'Für die Schritte braucht Withings einmal deine neue Erlaubnis.'),
-    h('div', { class: 'row' },
-      (link.failed || !link.activity) && connect('Neu verbinden', 'wreconnect'),
-      h('button', { class: 'btn ghost', 'data-key': 'withings', onclick: disconnect }, 'Trennen')));
-}
-
-function weightSection(all, link) {
+function weightBlock(all) {
   const field = (label, props, key) => h('label', {}, h('span', { class: 'mono' }, label),
     h('input', { ...props, 'data-key': `w${key}`, oninput: (e) => { typed[key] = e.target.value; } }));
-  const days = range ?? (since(all, 91).length ? 91 : 0);
+  const days = daysOf('weight', all);
   const points = since(all, days).map((w) => ({ date: w.date, value: w.kg }));
-  const last = all.at(-1);
   const diff = points.length > 1 ? Math.round((points.at(-1).value - points[0].value) * 10) / 10 : null;
+  const newest = all.toReversed();
   return [
-    h('h2', { class: 'label' }, 'Körpergewicht'),
-    h('section', { class: 'card weight' },
-      h('form', { novalidate: true, onsubmit: (e) => { e.preventDefault(); saveWeight(all); } },
-        field('Gewicht (kg)', { value: typed.kg, inputmode: 'decimal', maxlength: 6, autocomplete: 'off' }, 'kg'),
-        field('Datum', { type: 'date', value: typed.date ?? today(), min: '2000-01-01', max: today() }, 'date'),
-        h('button', { class: 'btn', 'data-key': 'wsave' }, 'Eintragen')),
-      !last ? h('p', { class: 'hint' }, 'Trag deinen ersten Wert ein, dann wächst hier deine Kurve.') : [
-        h('p', { class: 'now' }, h('strong', {}, `${kgText(last.kg)} kg`), h('span', { class: 'mono' }, `Stand ${niceDay(last.date, SHORT_DATE)}`)),
-        h('div', { class: 'row planfilter', role: 'group', 'aria-label': 'Zeitraum' }, RANGES.map(([value, label]) =>
-          h('button', { class: 'pill', 'data-key': `range${value}`, 'aria-pressed': String(days === value), onclick: () => { range = value; render(); } }, label))),
-        diff !== null && h('p', { class: 'hint' }, `Veränderung im Zeitraum: ${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${kgText(Math.abs(diff))} kg`),
-        points.length ? chart({ kind: 'weight', points }, '') : h('p', { class: 'hint' }, 'In diesem Zeitraum gibt es keinen Eintrag.'),
-        h('details', { open: listOpen, ontoggle: (e) => { listOpen = e.target.open; } },
-          h('summary', { 'data-key': 'weights' }, `Einträge (${all.length})`),
-          h('ul', {}, all.toReversed().map((w) => h('li', {},
-            h('span', {}, niceDay(w.date, SHORT_DATE)), h('strong', {}, `${kgText(w.kg)} kg`),
-            h('button', { class: 'x', 'aria-label': `Eintrag vom ${niceDay(w.date, SHORT_DATE)} löschen`, onclick: () => removeWeight(w) }, '×'))))),
-      ],
-      withingsBlock(link)),
+    h('section', { class: 'card' },
+      h('h2', {}, 'Körpergewicht'),
+      !all.length ? h('p', { class: 'hint' }, 'Trag deinen ersten Wert ein, dann wächst hier deine Kurve.') : [
+        points.length ? chart(points, { label: 'Körpergewicht', text: (p) => `${kgText(p.value)} kg`, least: 4 }) : h('p', { class: 'hint' }, 'In diesem Zeitraum gibt es keinen Eintrag.'),
+        diff !== null && h('p', { class: 'hint' }, `${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${kgText(Math.abs(diff))} kg seit ${niceDay(points[0].date, SHORT_DATE)}`),
+        rangePills('weight', days),
+      ]),
+    h('form', { class: 'card weight', novalidate: true, onsubmit: (e) => { e.preventDefault(); saveWeight(all); } },
+      field('Gewicht (kg)', { value: typed.kg, inputmode: 'decimal', maxlength: 6, autocomplete: 'off' }, 'kg'),
+      field('Datum', { type: 'date', value: typed.date ?? today(), min: '2000-01-01', max: today() }, 'date'),
+      h('button', { class: 'btn', 'data-key': 'wsave' }, 'Eintragen')),
+    all.length > 0 && [
+      listHead('Einträge'),
+      h('ul', { class: 'card entries' }, newest.slice(0, weightsShown).map((w, i) => h('li', {},
+        h('span', {}, niceDay(w.date, SHORT_DATE)), h('strong', {}, `${kgText(w.kg)} kg`),
+        h('button', { class: 'x', 'data-key': `wx${i}`, 'aria-label': `Eintrag vom ${niceDay(w.date, SHORT_DATE)} löschen`, onclick: () => removeWeight(w, i) }, '×')))),
+      more('wmore', newest.length - weightsShown, () => { weightsShown += 20; }),
+    ],
   ];
 }
 
-async function importFile(event) {
-  const input = event.target;
-  const [file] = input.files;
-  input.value = '';
-  if (!file) return;
-  await attempt(async () => {
-    let backup;
-    try {
-      if (file.size > 10_000_000) throw new Error();
-      backup = JSON.parse(await file.text());
-    } catch {
-      throw new Error('Das ist keine gültige Iron-Arc-Backup-Datei.');
-    }
-    if (!(await ask('Backup importieren?', `„${file.name}“ ersetzt ALLE Daten deines Kontos.${backup?.weights ? '' : ' Dein Körpergewicht bleibt erhalten, die Datei enthält keins.'}`, 'Ersetzen'))) return;
-    await api(`/api/import?today=${today()}`, 'POST', backup);
-    detachDraft();
-    toast('Backup importiert.');
-    await render();
-  });
+function liftBlock(history) {
+  const names = Object.keys(history).sort((a, b) => a.localeCompare(b, 'de'));
+  if (!names.length) return h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Daten'), h('p', {}, 'Speichere ein Krafttraining, dann siehst du hier deine Kurve.'));
+  if (!names.includes(selected)) selected = names[0];
+  const { kind, points } = history[selected];
+  const weighted = kind === 'kg';
+  const fixed = weighted && points.every((p) => p.value === points[0].value);
+  const show = weighted ? mode ?? (fixed ? 'reps' : 'weight') : 'reps';
+  const days = daysOf('lift', points);
+  const unit = selected.endsWith('(Sekunden)') || kind === 'seconds' ? 'seconds' : 'reps';
+  const shown = since(points, days).map((p) => ({
+    date: p.date, value: weighted && show === 'weight' ? p.value : p.reps,
+    text: setText({ weight: weighted ? p.value : 0, reps: p.reps }, unit),
+  }));
+  return h('section', { class: 'card lift' },
+    h('div', { class: 'row pickex' },
+      fig(keyByName(selected.replace(/ \((Sekunden|Wdh\.)\)$/, '')), person()),
+      h('select', { 'aria-label': 'Übung', 'data-key': 'exercise', onchange: (e) => { selected = e.target.value; mode = null; render(); } },
+        names.map((n) => h('option', { value: n, selected: n === selected }, n)))),
+    weighted && h('div', { class: 'row filters', role: 'group', 'aria-label': 'Wert' }, [['weight', 'Gewicht'], ['reps', 'Wiederholungen']].map(([key, label]) =>
+      h('button', { class: 'pill', 'data-key': `mode-${key}`, 'aria-pressed': String(show === key), onclick: () => { mode = key; render(); } }, label))),
+    shown.length ? chart(shown, { label: `${selected}, ${show === 'weight' ? 'Gewicht in kg' : unit === 'seconds' ? 'Sekunden' : 'Wiederholungen'}`, text: (p) => p.text, gaps: true })
+      : h('p', { class: 'hint' }, 'In diesem Zeitraum gibt es keinen Eintrag.'),
+    rangePills('lift', days),
+    fixed && show === 'reps' && h('p', { class: 'hint' }, `Dein Gewicht blieb bei ${num(points[0].value)} kg. Darum zeigen wir zuerst die Wiederholungen.`));
 }
 
-async function logout() {
-  if (!(await attempt(() => api('/api/logout', 'POST')))) return;
-  signalSession();
-  history.replaceState(null, '', location.pathname);
-  location.reload();
+const recordBlock = (records) => [
+  listHead('Bestleistungen'),
+  records.length
+    ? h('ul', { class: 'records' }, records.slice(0, recordsShown).map((r) => h('li', {},
+      h('span', { class: 'gold', 'aria-hidden': 'true' }, '★'),
+      h('span', {}, h('strong', {}, r.name), h('span', { class: 'mono' }, niceDay(r.date, SHORT_DATE))),
+      h('b', {}, setText(r, r.unit)))))
+    : h('p', { class: 'hint' }, 'Noch keine Bestleistungen.'),
+  more('rmore', records.length - recordsShown, () => { recordsShown += 20; }),
+];
+
+function showTab(key) {
+  tab = key;
+  for (const el of $('#view').querySelectorAll('.col')) el.classList.toggle('sel', el.dataset.tab === key);
+  for (const el of $('#view').querySelectorAll('[data-show]')) el.setAttribute('aria-pressed', String(el.dataset.show === key));
 }
 
 export async function showProgress() {
-  const data = await api(`/api/progress?today=${today()}`);
+  const [data] = await Promise.all([api(`/api/progress?today=${today()}`), loadPlans()]);
   setChips(data);
-  const { level, stats, records, history } = data;
-  const names = Object.keys(history).sort((a, b) => a.localeCompare(b, 'de'));
-  if (!names.includes(selected)) selected = names[0];
+  const { level, stats, records, history, fitness, milestones } = data;
+  const block = (on, name, ...children) => h('div', { class: `col ${name}${tab === on ? ' sel' : ''}`, 'data-tab': on }, ...children);
+  const stat = (value, label) => h('li', {}, h('strong', {}, value), h('span', { class: 'hint' }, label));
+  const months = fitness?.history.length > 1 && [h('h3', {}, 'Verlauf über die Monate'),
+    chart(fitness.history, { label: 'Fitnessprofil über die Monate' })];
 
-  const stat = (name, label, value, hint) => h('li', {},
-    art(icon(name), 'ico'),
-    h('span', {}, h('span', { class: 'label' }, label), h('span', { class: 'hint' }, hint)),
-    h('strong', {}, num(value)));
-
-  return [
-    h('h1', {}, 'Dein Rating'),
-    h('section', { class: 'plaque card' },
-      h('div', { class: 'row spread' },
-        h('div', { class: 'levelbox' }, h('strong', {}, String(level.level)), h('span', { class: 'mono' }, 'Level')),
-        h('div', { class: 'xptotal' }, h('strong', {}, num(level.xp)), h('span', { class: 'mono' }, 'XP gesamt'))),
-      xpBar(level.into, level.need, 'XP bis zum nächsten Level', 28),
-      h('p', { class: 'mono center' }, `${level.need - level.into} XP bis Level ${level.level + 1}`)),
-    ...fitnessSection(data.fitness, data.quiz),
-    h('div', { class: 'statwrap' }, art(backdropArt(person()), 'art backdrop'),
-      h('ul', { class: 'stats' },
-        stat('dumbbell', 'Stärke', stats.strength, 'Sätze'),
-        stat('lock', 'Disziplin', stats.discipline, 'erledigte Quests'),
-        stat('flame', 'Konstanz', stats.consistency, 'längste Streak in Tagen'))),
-    ...weightSection(data.weights, data.withings),
-    h('h2', { class: 'label' }, 'Verlauf je Übung'),
-    names.length
-      ? h('section', { class: 'card' },
-        h('select', { 'aria-label': 'Übung', 'data-key': 'exercise', onchange: (e) => { selected = e.target.value; render(); } },
-          names.map((n) => h('option', { value: n, selected: n === selected }, n))),
-        chart(history[selected], selected),
-        h('p', { class: 'hint' }, `${UNITS[history[selected].kind][1]} pro Trainingstag in ${UNITS[history[selected].kind][0]}`))
-      : h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Daten'), h('p', {}, 'Speichere ein Krafttraining, dann siehst du hier deine Kurve.')),
-    h('h2', { class: 'label' }, 'Bestleistungen'),
-    records.length
-      ? h('ul', { class: 'records' }, records.map((r) => h('li', {},
-        h('span', { class: 'gold', 'aria-hidden': 'true' }, '★'),
-        h('span', {}, h('strong', {}, r.name), h('span', { class: 'mono' }, r.weight > 0 ? `${niceDay(r.date, SHORT_DATE)} · ${r.reps} ${r.unit === 'seconds' ? 's' : 'Wdh.'}` : niceDay(r.date, SHORT_DATE))),
-        h('b', {}, bestText(r)))))
-      : h('p', { class: 'hint' }, 'Noch keine Bestleistungen.'),
-    h('h2', { class: 'label' }, 'Backup'),
-    h('section', { class: 'card' },
-      h('p', { class: 'hint' }, 'Deine Daten als JSON-Datei sichern oder wiederherstellen.'),
-      h('div', { class: 'row' },
-        h('a', { class: 'btn', href: '/api/export', download: `iron-arc-${today()}.json` }, 'Exportieren'),
-        h('label', { class: 'btn ghost file' }, 'Importieren', h('input', { type: 'file', accept: '.json,application/json', onchange: importFile })))),
-    h('h2', { class: 'label' }, 'Konto'),
-    h('section', { class: 'card' },
-      h('div', { class: 'row spread' },
-        h('p', {}, 'Angemeldet als ', h('strong', {}, account.name)),
-        h('button', { class: 'btn ghost', 'data-key': 'logout', onclick: logout }, 'Abmelden')),
-      h('p', { class: 'hint' }, `Figur: ${PERSON[P.person] ?? 'noch nicht festgelegt'}`)),
-  ];
+  return [h('div', { class: 'prog' },
+    h('div', { class: 'city' },
+      art(bannerArt(person())),
+      block('over', 'level', h('section', { class: 'plaque card' },
+        h('div', { class: 'row spread' },
+          h('div', { class: 'levelbox' }, h('strong', {}, String(level.level)), h('span', { class: 'mono' }, 'Level')),
+          h('div', { class: 'xptotal' }, h('strong', {}, num(level.xp)), h('span', { class: 'mono' }, 'XP gesamt'))),
+        xpBar(level.into, level.need, 'XP bis zum nächsten Level', 28),
+        h('p', { class: 'hint center' }, `${num(level.need - level.into)} XP bis Level ${level.level + 1}`))),
+      block('over', 'values', h('ul', { class: 'stats' },
+        stat(num(stats.strength), 'Sätze'),
+        stat(num(stats.discipline), 'Quests'),
+        stat(`${num(stats.consistency)} ${stats.consistency === 1 ? 'Tag' : 'Tage'}`, 'längste Streak')))),
+    h('div', { class: 'mid' },
+      h('h1', {}, 'FORTSCHRITT'),
+      h('div', { class: 'switcher' }, h('div', { class: 'row', role: 'group', 'aria-label': 'Bereich' }, [['over', 'Überblick'], ['body', 'Körper'], ['lifts', 'Übungen']].map(([key, label]) =>
+        h('button', { class: 'pill', 'data-key': `tab-${key}`, 'data-show': key, 'aria-pressed': String(tab === key), onclick: () => showTab(key) }, label)))),
+      block('body', 'bodyweight', weightBlock(data.weights)),
+      block('lifts', 'lifts', liftBlock(history))),
+    h('div', { class: 'aside' },
+      block('over', 'profile', fitnessSection(fitness, data.quiz, months)),
+      block('over', 'miles',
+        h('h2', { class: 'label' }, 'Meilensteine'),
+        h('ul', { class: 'card miles-list' }, milestones.map((m) => h('li', { class: m.done ? 'done' : '' },
+          h('span', { 'aria-hidden': 'true' }, m.done ? '✓' : '›'),
+          h('strong', {}, m.name, m.done && h('span', { class: 'sr' }, ' erreicht')),
+          h('span', { class: 'hint' }, m.done ? niceDay(m.date, SHORT_DATE) : m.left))))),
+      block('lifts', 'bests', recordBlock(records))))];
 }

@@ -20,7 +20,7 @@ def test_variant_groups():
 def test_next_day_across_variants(api):
     api.post("/api/workouts", json=body(plan="mann-home-split", plan_day="push"))
     state = plans(api)["state"]
-    assert state["mann-gym-split"] == state["mann-home-split"] == {"next": "pull", "starter": True}
+    assert state["mann-gym-split"] == state["mann-home-split"] == {"next": "pull", "starter": True, "last": {"date": T, "day": "push"}}
     assert state["mann-gym-ganzkoerper"]["next"] == "a"
 
 
@@ -35,27 +35,27 @@ def plan(place, *exercises):
 
 
 def test_tips():
-    done = workout(("Squats", [(57.5, 10), (50, 10), (40, 0)], {}), ("Plank", [(0, 45)], {"unit": "seconds"}),
-                   ("Crunches", [(0, 15)], {}), ("Katze-Kuh", [(0, 12)], {}), ("Latzug", [(10, 12)], {}), ("Eigene", [(5, 5)], {}))
+    done = workout(("Squats", [(57.5, 10), (57.5, 10), (57.5, 10), (50, 10), (40, 0)], {}), ("Plank", [(0, 45)], {"unit": "seconds"}),
+                   ("Crunches", [(0, 15)] * 3, {}), ("Katze-Kuh", [(0, 12)], {}), ("Latzug", [(10, 12)] * 3, {}), ("Eigene", [(5, 5)], {}))
     exercises = (("squats", [6, 10]), ("plank", [20, 45]), ("crunches", [10, 15]), ("katze-kuh", [8, 12]), ("latzug", [8, 12]))
-    result = logic.tips(plan("gym", *exercises), done)
-    squats = result["squats|reps|6-10|"]
-    assert squats["up"] == "kg" and squats["sets"] == [{"weight": 60, "reps": 6}] * 2 and len(squats["last"]) == 2
+    result = logic.tips(plan("gym", *exercises), done, T)
+    squats = result["squats|reps|6-10||3"]
+    assert squats["up"] == "kg" and squats["sets"] == [{"weight": 60, "reps": 6}] * 3 + [{"weight": 50, "reps": 10}] and len(squats["last"]) == 4
     assert squats["best"] == {"weight": 57.5, "reps": 10} and squats["date"] == T
-    assert result["latzug|reps|8-12|"]["sets"] == [{"weight": 11, "reps": 8}]  # unter 20 kg in 1-kg-Schritten
-    assert result["crunches|reps|10-15|"]["up"] == "reps"
-    assert result["plank|seconds|20-45|"]["up"] is None  # auf Zeit
-    assert result["katze-kuh|reps|8-12|"]["up"] is None and result["katze-kuh|reps|8-12|"]["best"] is None  # sanft
+    assert result["latzug|reps|8-12||3"]["sets"] == [{"weight": 11, "reps": 8}] * 3  # unter 20 kg in 1-kg-Schritten
+    assert result["crunches|reps|10-15||3"]["up"] == "reps"
+    assert result["plank|seconds|20-45||3"]["up"] is None  # auf Zeit
+    assert result["katze-kuh|reps|8-12||3"]["up"] is None and result["katze-kuh|reps|8-12||3"]["best"] is None  # sanft
     # Trainiert, aber in keinem Plan: nur der schlichte Schlüssel, ohne Steigerung.
     assert result["eigene|reps"]["up"] is None and result["squats|reps"]["sets"] == squats["last"]
-    home = logic.tips(plan("home", *exercises), done)["squats|reps|6-10|home"]
+    home = logic.tips(plan("home", *exercises), done, T)["squats|reps|6-10|home|3"]
     assert home["up"] == "reps" and home["sets"] == home["last"]
-    assert "squats|reps|8-12|" not in result and logic.tips(plan("gym", *exercises), []) == {}
+    assert "squats|reps|8-12||3" not in result and logic.tips(plan("gym", *exercises), [], T) == {}
 
 
 def test_tips_best_counts_later_reps():
     done = workout(("Squats", [(57.5, 6)], {}), date="2026-01-01") + workout(("Squats", [(57.5, 10)], {}), date="2026-01-02")
-    assert logic.tips([], done)["squats|reps"]["best"] == {"weight": 57.5, "reps": 10}
+    assert logic.tips([], done, T)["squats|reps"]["best"] == {"weight": 57.5, "reps": 10}
 
 
 def test_tips_only_own_data(api):
