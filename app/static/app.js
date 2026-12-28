@@ -3,8 +3,9 @@ import { showAuth } from './auth.js';
 import { showBoard } from './board.js';
 import { drawHero, P, personPills } from './catalog.js';
 import { showProgress } from './progress.js';
-import { leavePlans } from './plans.js';
-import { loadDraft, showTraining } from './training.js';
+import { checkLevel } from './levelup.js';
+import { leavePlans, onPlansPage } from './plans.js';
+import { draft, loadDraft, showTraining } from './training.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, toast, today, weekStart } from './ui.js';
 
 const view = $('#view');
@@ -20,6 +21,7 @@ export function setChips(data) {
     h('span', { class: 'chip fire', title: 'Streak in Tagen' }, art(icon('flame'), 'ico'), String(streak)),
     h('span', { class: 'chip', title: `${level.xp} XP gesamt` }, `LVL ${level.level}`),
   );
+  if (level.need) checkLevel(level, account.name); // die Bestenliste liefert nur Level und XP
 }
 
 export function xpBar(value, max, label, segments = 24) {
@@ -305,7 +307,8 @@ async function start() {
   loadDraft(account);
   document.body.classList.remove('guest');
   addEventListener('hashchange', () => { document.querySelectorAll('dialog:not(.must)').forEach((d) => d.close()); render(); scrollTo(0, 0); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !location.hash.startsWith('#training')) render(); });
+  // Editoren nicht neu zeichnen; die Trainingsübersicht schon, sie hängt an Tag und Uhrzeit.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (!location.hash.startsWith('#training') || (!draft && !onPlansPage()))) render(); });
   $('.tabs a[href="#training"]').addEventListener('click', () => {
     if (location.hash !== '#training' || !leavePlans()) return;
     render();

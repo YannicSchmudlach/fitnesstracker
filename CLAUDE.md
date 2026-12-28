@@ -70,7 +70,8 @@ Annahmen (von Claude, änderbar):
 - Erfahrung der Frau ist unbekannt, geplant wird wie für Einsteiger/Rückkehrer. Die Hanteln sind nicht verstellbar.
 - Pläne und Übungskatalog stehen als Daten in `app/plans.json`, nicht im Code. Die Pläne speichern keine Körpermaße.
 - Die Pläne für alle nutzen nur vorhandene Übungen aus dem Katalog.
-- Ein Plan hat Trainingstage. Der aktive Plan schlägt den nächsten Tag vor (der nach dem zuletzt gespeicherten).
+- Ein Plan hat Trainingstage. Als nächster gilt der nach dem zuletzt gespeicherten; was wann dran ist, sagt seit
+  Version 9 der Wochenplan.
 - Einstiegsphase: Bei fertigen Plänen ist in den ersten 14 Tagen jede Übung einen Satz kürzer (mindestens 1). Sie beginnt
   mit dem ersten Training des Plans und nach 28 oder mehr Tagen Pause erneut. Eigene Pläne und sanfte Pläne (Mobility,
   Yoga, Faszienrolle, Füße) haben keine Einstiegsphase.
@@ -167,6 +168,27 @@ Annahmen (von Claude, änderbar):
   Rollen und Dehnen sind umstritten.
 - Plantyp Faszienrolle, daher ohne Einstiegsphase.
 - Backups vor Version 6 bekommen die Quest beim Import dazu.
+
+## Umfang Version 9: Wochenplan und Level-up
+Vom Nutzer festgelegt:
+- Level-up-Animation.
+- Trainingsseite: oben ein Wochenkalender, in den man Trainingspläne einträgt, darunter „Training planen“ (eigene Pläne).
+  „Training starten“ öffnet nach Tag und Uhrzeit das richtige Training mit den Übungen. Ein Plan gilt länger,
+  seine Trainings werden auf die Woche verteilt.
+
+Annahmen (von Claude, änderbar):
+- Der Wochenplan wiederholt sich jede Woche (höchstens 28 Termine, Uhrzeit freiwillig). Ein Termin hat einen festen
+  Trainingstag oder läuft „im Wechsel“.
+- Erledigt ist ein Termin durch ein Training desselben Plans (und bei festem Tag desselben Tags), jedes Training deckt
+  höchstens einen. Zuerst zählt dasselbe Datum, sonst der nächste offene Termin derselben Woche (Vorziehen und
+  Nachholen, bei Gleichstand der frühere), angezeigt mit „am Mo“. Verpasste Termine werden nur gedimmt.
+- „Woche planen“: stehen schon andere normale Pläne in der Woche, wählt man „Dazu eintragen“ (Vorgabe, aktiver Plan
+  bleibt) oder „Bisherige ersetzen“. Sonst wird der Plan der aktive. Sanfte Pläne kommen nur dazu. Ohne geänderte
+  Wochentage bleiben die Termine, wie sie sind.
+- Am Desktop (ab 1100 px) ist die Woche ein Kalender mit 7 Spalten, darunter eine Liste.
+- Vorlagen und leeres Training stehen zugeklappt unter „Freies Training“.
+- Der Wochenplan ist in Export und Import. Ältere Backups behalten die Termine auf fertige Pläne.
+- Level-up: je Konto und Browser zählt das höchste gesehene Level, Ab- und Anhaken wiederholt nichts.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

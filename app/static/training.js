@@ -1,9 +1,11 @@
 import { render, setChips } from './app.js';
-import { bannerArt, icon } from './art.js';
+import { icon } from './art.js';
 import { bestText, infoByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
 import { duoStart, guidedView, toDuo } from './guided.js';
-import { activeCard, detachPlanDraft, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
+import { levelUpShown } from './levelup.js';
+import { detachPlanDraft, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, today, toast } from './ui.js';
+import { weekSections } from './week.js';
 
 const LEGACY_KEY = 'iron-arc-draft'; // Entwurf aus der Zeit ohne Konten
 let storageKey;
@@ -84,8 +86,8 @@ function overview() {
   const tile = (template) => h('li', {},
     h('button', { class: 'tile', 'data-key': `t${template?.id ?? 'new'}`, onclick: () => start(fromTemplate(template)) },
       art(icon(template ? 'dumbbell' : 'plus'), `swatch sw-${!template ? 'new' : template.builtin ? template.id : 'own'}`),
-      h('strong', {}, template?.name ?? 'Neu'),
-      h('span', { class: 'mono' }, template ? `${template.exercises.length} ${template.exercises.length === 1 ? 'Übung' : 'Übungen'}` : 'Leer')),
+      h('strong', {}, template?.name ?? 'Leer starten'),
+      template && h('span', { class: 'mono' }, `${template.exercises.length} ${template.exercises.length === 1 ? 'Übung' : 'Übungen'}`)),
     template && !template.builtin && h('button', {
       class: 'x', 'aria-label': `Vorlage ${template.name} löschen`,
       onclick: async () => {
@@ -95,27 +97,17 @@ function overview() {
       },
     }, '×'));
 
-  const last = data.workouts[0];
-  const fact = (label, value) => h('div', {}, h('dt', { class: 'mono' }, label), h('dd', {}, String(value)));
-
   return [
     h('h1', {}, 'TRAINING'),
-    activeCard(),
-    h('section', { class: 'banner' },
-      h('div', { class: 'scene' }, art(bannerArt(person())),
-        last && h('div', { class: 'badges' }, h('span', { class: 'badge' }, `Zuletzt: ${last.name}`), h('span', { class: 'badge' }, niceDay(last.date, SHORT_DATE))),
-        h('p', { class: 'bigtitle' }, 'Train hard. ', h('em', {}, 'Level up.'))),
-      h('div', { class: 'bannerbody' },
-        last && h('dl', { class: 'facts', 'aria-label': 'Letztes Training' },
-          fact('Übungen', last.exercises.length), fact('Sätze', setTotal(last)), fact('kg bewegt', num(Math.round(volume(last))))),
-        h('button', { class: 'btn wide', 'data-key': 'start', onclick: () => start(fromTemplate()) }, '▶ Training starten'))),
-    h('h2', { class: 'label' }, 'Schnellstart'),
-    h('ul', { class: 'tiles' }, tile(), data.templates.map(tile)),
+    ...weekSections(),
+    h('details', { class: 'card free', open: open.has('free'), ontoggle: (e) => (e.target.open ? open.add('free') : open.delete('free')) },
+      h('summary', { 'data-key': 'free' }, 'Freies Training'),
+      h('ul', { class: 'tiles' }, tile(), data.templates.map(tile))),
     h('h2', { class: 'label' }, 'Verlauf'),
     data.workouts.length
       ? h('ul', { class: 'history' }, data.workouts.map(historyItem))
       : h('div', { class: 'empty' }, h('h2', {}, 'Noch kein Training'), h('p', {}, 'Dein erstes gespeichertes Workout bringt dir mindestens 50 XP.')),
-  ].filter(Boolean);
+  ];
 }
 
 function historyItem(w) {
@@ -229,8 +221,10 @@ function showError(error, button) {
 async function saved(result, message) {
   draft = null;
   store();
+  document.querySelectorAll('dialog.sheet').forEach((d) => d.close()); // Duo-Abfrage: nicht unter dem Level-up liegen lassen
   await render();
   scrollTo(0, 0);
+  await levelUpShown();
   if (!result.records.length) return toast(message);
   const dialog = modal('ask record',
     h('p', { class: 'mono gold' }, '★ 新記録 ★'),

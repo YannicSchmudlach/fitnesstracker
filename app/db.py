@@ -99,6 +99,11 @@ INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
     SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND lower(trim(q.name)) = 'tractus-training');
 PRAGMA user_version = 9;
 """
+# Wochenplan: wiederkehrende Termine eines Kontos als JSON-Liste.
+MIGRATION_10 = """
+ALTER TABLE users ADD COLUMN schedule TEXT NOT NULL DEFAULT '[]';
+PRAGMA user_version = 10;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -119,11 +124,12 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 9:
+        if version < 10:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
             steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "")
-            steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "") + MIGRATION_9
+            steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "")
+            steps += (MIGRATION_9 if version < 9 else "") + MIGRATION_10
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

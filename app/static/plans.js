@@ -2,6 +2,7 @@
 import { render } from './app.js';
 import { careInfo, fig, GENTLE, howTo, P, PERSON, person, targetText } from './catalog.js';
 import { duoStart, startDay } from './guided.js';
+import { planSheet } from './week.js';
 import { $, api, ask, attempt, h, modal, once, toast } from './ui.js';
 
 let page = null; // null | {name: 'list'} | {name: 'detail', key} | {name: 'edit', key, plan, original}
@@ -35,45 +36,32 @@ export function leavePlans() {
 }
 
 export const showPlansPage = (next) => { page = next; keep(); };
-const go = async (next) => { showPlansPage(next); await render(); scrollTo(0, 0); };
+export const go = async (next) => { showPlansPage(next); await render(); scrollTo(0, 0); };
 
 const PLACES = { gym: 'Gym', home: 'Zuhause', office: 'Büro', any: 'Überall' };
 const WHO = { all: 'Für alle', m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
-const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße' };
+export const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße' };
 const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
-  [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.active === plan.key && '✓ Aktiv']
+  [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.schedule.some((s) => s.plan === plan.key) ? '✓ In deiner Woche' : P.active === plan.key && '✓ Aktiv']
     .filter(Boolean).map((t) => h('span', { class: 'badge' }, t)));
-const dayButtons = (plan, key) => plan.days.length > 1 && h('div', { class: 'row' }, plan.days.filter((d) => d.key !== key).map((d) =>
+export const dayButtons = (plan, key) => plan.days.length > 1 && h('div', { class: 'row' }, plan.days.filter((d) => d.key !== key).map((d) =>
   h('button', { class: 'pill', 'data-key': `start-${d.key}`, onclick: () => startDay(plan, d.key) }, d.name)));
 
 /** Allein und zu zweit; bei Duo-Plänen steht „zu zweit“ vorn. */
-function startButtons(plan, day, label, size, key) {
+export function startButtons(plan, day, label, size, key) {
   const duo = plan.for === 'duo';
   const buttons = [
-    h('button', { class: `btn${duo ? ' ghost' : ''}${size}`, 'data-key': key, onclick: () => startDay(plan, day) }, duo ? 'Allein' : label),
-    h('button', { class: `btn${duo ? '' : ' ghost'}${size}`, onclick: () => duoStart(plan, (partner) => startDay(plan, day, partner)) }, duo ? '▶ Zu zweit' : 'Zu zweit'),
+    h('button', { class: `btn${duo ? ' ghost' : ''}${size}`, 'data-key': key, onclick: () => startDay(plan, day) }, duo ? 'Allein starten' : label),
+    h('button', { class: `btn${duo ? '' : ' ghost'}${size}`, onclick: () => duoStart(plan, (partner) => startDay(plan, day, partner)) }, duo ? '▶ Zu zweit starten' : 'Zu zweit'),
   ];
   return duo ? buttons.reverse() : buttons;
 }
 
-/** Oben auf der Trainingsseite: der nächste Tag des aktiven Plans. */
-export function activeCard() {
-  const plan = planOf(P.active);
-  if (!plan) {
-    return h('section', { class: 'card plancard' }, h('h2', {}, 'Trainingspläne'), h('p', { class: 'hint' }, 'Wähle einen fertigen Plan oder baue deinen eigenen.'),
-      h('button', { class: 'btn wide', 'data-key': 'plans', onclick: () => go({ name: 'list' }) }, 'Pläne ansehen'));
-  }
-  const next = plan.days.find((d) => d.key === P.state[plan.key].next);
-  return h('section', { class: 'card plancard' },
-    h('p', { class: 'mono accent' }, `Dein Plan · ${plan.name}`),
-    h('h2', {}, plan.days.length > 1 ? `Als Nächstes: ${next.name}` : next.name),
-    startButtons(plan, next.key, `▶ ${next.name} starten`, ' wide', 'nextday'),
-    dayButtons(plan, next.key),
-    h('div', { class: 'row spread' },
-      h('button', { class: 'pill', 'data-key': 'plandetail', onclick: () => go({ name: 'detail', key: plan.key }) }, 'Plan ansehen'),
-      h('button', { class: 'pill', 'data-key': 'plans', onclick: () => go({ name: 'list' }) }, 'Alle Pläne')));
-}
+export const planItem = (p) => h('li', {}, h('button', { class: 'card planitem', 'data-key': p.key, onclick: () => go({ name: 'detail', key: p.key }) },
+  h('strong', {}, p.name), badges(p), h('span', { class: 'hint' }, p.days.map((d) => d.name).join(' · '))));
+
+export const newPlan = () => edit(null, { name: 'Mein Plan', person: null, days: [newDay(1)] });
 
 const back = (to, label, after) => h('button', { class: 'pill', 'data-key': 'back', onclick: async () => { await go(to); after?.(); } }, `‹ ${label}`);
 
@@ -94,8 +82,6 @@ function list() {
   // Pläne für alle zuerst, sonst Reihenfolge wie in der Datei.
   const first = (p) => p.for === 'all' && p.type !== 'core';
   const ready = P.plans.filter((p) => !p.own && fits(p)).sort((a, b) => first(b) - first(a));
-  const item = (p) => h('li', {}, h('button', { class: 'card planitem', 'data-key': p.key, onclick: () => go({ name: 'detail', key: p.key }) },
-    h('strong', {}, p.name), badges(p), h('span', { class: 'hint' }, p.days.map((d) => d.name).join(' · '))));
   const own = P.plans.filter((p) => p.own);
   return [
     back(null, 'Training'),
@@ -103,10 +89,10 @@ function list() {
     h('h2', { class: 'label planlabel' }, 'Training'), pills('type', 'Training', TYPES),
     h('h2', { class: 'label planlabel' }, 'Ort'), pills('place', 'Ort', { gym: 'Gym', home: 'Zuhause', office: 'Büro' }),
     h('h2', { class: 'label planlabel' }, 'Person'), pills('who', 'Person', WHO),
-    h('button', { class: 'btn ghost wide', 'data-key': 'newplan', onclick: () => edit(null, { name: 'Mein Plan', person: null, days: [newDay(1)] }) }, '+ Eigenen Plan anlegen'),
-    own.length ? [h('h2', { class: 'label' }, 'Deine Pläne'), h('ul', { class: 'planlist' }, own.map(item))] : null,
+    h('button', { class: 'btn ghost wide', 'data-key': 'newplan', onclick: newPlan }, '+ Eigenen Plan anlegen'),
+    own.length ? [h('h2', { class: 'label' }, 'Deine Pläne'), h('ul', { class: 'planlist' }, own.map(planItem))] : null,
     h('h2', { class: 'label' }, `Fertige Pläne · ${ready.length}`),
-    h('ul', { class: 'planlist' }, ready.map(item)),
+    h('ul', { class: 'planlist' }, ready.map(planItem)),
     !ready.length && h('p', { class: 'hint' }, `Kein fertiger Plan für diese Auswahl.${filter.who === 'duo' ? ' Jeder Plan geht auch zu zweit.' : ''}`),
     h('p', { class: 'hint note' }, P.note),
   ];
@@ -131,26 +117,21 @@ function detail(plan) {
   const duo = plan.for === 'duo';
   const who = person();
   const state = P.state[plan.key];
-  const use = async () => {
-    if (await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) {
-      toast(`„${plan.name}“ ist jetzt dein Plan.`);
-      await go(null);
-    }
-  };
   return [
     back({ name: 'list' }, 'Alle Pläne', () => showPlan(plan.key)),
     h('h1', {}, plan.name),
     badges(plan),
     plan.summary && h('p', {}, plan.summary),
     h('div', { class: 'planactions' },
-    h('button', { class: 'btn wide', 'data-key': 'use', onclick: use }, 'Diesen Plan nutzen'),
+    h('button', { class: 'btn wide', 'data-key': 'use', onclick: () => planSheet(plan) }, 'Diesen Plan nutzen'),
     h('button', { class: 'btn ghost wide', 'data-key': 'copy', onclick: () => edit(null, copyOf(plan)) }, 'Kopieren & anpassen'),
     plan.own && h('div', { class: 'row spread' },
       h('button', { class: 'btn ghost', 'data-key': 'edit', onclick: () => edit(plan.key, copyOf(plan, plan.name)) }, 'Bearbeiten'),
       h('button', {
         class: 'btn danger', 'data-key': 'delplan',
         onclick: async () => {
-          if (!(await ask('Plan löschen?', `„${plan.name}“ wird gelöscht. Gespeicherte Trainings bleiben.`))) return;
+          const planned = P.schedule.some((s) => s.plan === plan.key) ? ' Seine Termine verschwinden aus der Woche.' : '';
+          if (!(await ask('Plan löschen?', `„${plan.name}“ wird gelöscht.${planned} Gespeicherte Trainings bleiben.`))) return;
           if (await attempt(() => api(`/api/plans/${plan.id}`, 'DELETE'))) await go({ name: 'list' });
         },
       }, 'Löschen'))),
@@ -321,10 +302,10 @@ function editor() {
       $(`[data-key="d${di}x${to}m${items[to + by] ? by : -by}"]`)?.focus();
     },
   }, by < 0 ? '↑' : '↓');
-  const remove = (items, i, label, filled) => h('button', {
+  const remove = (items, i, label, filled, note = '') => h('button', {
     class: 'square', 'aria-label': `${label} entfernen`,
     onclick: async () => {
-      if (filled && !(await ask('Entfernen?', `„${label}“ wird aus dem Plan genommen.`, 'Entfernen'))) return;
+      if ((filled || note) && !(await ask('Entfernen?', `„${label}“ wird aus dem Plan genommen.${note}`, 'Entfernen'))) return;
       items.splice(i, 1);
       render();
     },
@@ -378,7 +359,8 @@ function editor() {
     h('label', { class: 'stack' }, h('span', { class: 'mono' }, 'Name des Plans'), bind(plan, 'name', { maxlength: 60, 'data-key': 'planname' })),
     plan.days.map((d, di) => h('section', { class: 'planday' },
       h('div', { class: 'row dayname' }, bind(d, 'name', { maxlength: 60, 'aria-label': `Name von Tag ${di + 1}`, 'data-key': `day${di}` }),
-        plan.days.length > 1 && remove(plan.days, di, d.name, d.exercises.length > 0)),
+        plan.days.length > 1 && remove(plan.days, di, d.name, d.exercises.length > 0,
+          P.schedule.some((s) => s.plan === key && s.day === d.key) ? ' Die Termine für diesen Tag verschwinden beim Speichern aus der Woche.' : '')),
       h('ul', { class: 'exercises' }, d.exercises.map(row(d, di))),
       h('button', {
         class: 'btn ghost wide', 'data-key': `add${di}`, disabled: d.exercises.length >= 40,
@@ -395,6 +377,8 @@ function editor() {
     }, 'Abbrechen'),
   ];
 }
+
+export const onPlansPage = () => !!page;
 
 export function plansPage() {
   if (!page) return null;

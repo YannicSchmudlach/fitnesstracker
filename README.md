@@ -58,6 +58,10 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 
 ### 🏋️ Training
+- **Deine Woche:** Trainings auf Wochentage legen, mit Uhrzeit, wenn du willst. Die Karte oben startet das Training,
+  das heute und zu dieser Zeit dran ist. Erledigte Termine werden grün, auch vorgezogen oder nachgeholt in derselben Woche. „Im Wechsel“ nimmt immer den nächsten
+  Trainingstag. Mehrere Pläne passen in eine Woche.
+- **Freies Training:** ohne Plan, leer oder aus einer Vorlage (zugeklappt unter der Planung).
 - **Fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core, Mobility, Yoga, Faszienrolle und Füße.
 - **Großer Übungskatalog** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß), jede Übung
   mit eigener animierter Zeichnung, Anleitung und typischem Fehler.
@@ -66,6 +70,7 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Eigene Pläne bauen oder einen fertigen kopieren und anpassen.
 
 ### 📈 Fortschritt
+- Level-up mit Animation, sobald du ein neues Level erreichst.
 - Level, XP, Streak und Bestleistungen (keine bei Mobility, Yoga, Faszienrolle und Füßen).
 - Gewichtsverlauf je Übung und dein Körpergewicht als Kurve, von einem Monat bis „Alles“.
 

@@ -286,9 +286,104 @@ class PlanData(Model):
         return self
 
 
+def _time(value: str) -> str:
+    if not re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", value):
+        raise ValueError("Ungültige Uhrzeit")
+    return value
+
+
+class Slot(Model):
+    """Ein Termin im Wochenplan."""
+
+    weekday: int = Field(ge=0, le=6)  # 0 = Montag
+    time: Annotated[str, AfterValidator(_time)] | None = None
+    plan: Key
+    day: Key | None = None  # ohne: im Wechsel, immer der nächste Tag des Plans
+
+
+def _schedule(slots: list[Slot]) -> list[Slot]:
+    if len({(s.weekday, s.plan, s.day) for s in slots}) != len(slots):
+        raise ValueError("Dieses Training steht an dem Wochentag schon im Plan.")
+    return sorted(slots, key=lambda s: (s.weekday, s.time or "99"))  # ohne Uhrzeit zuletzt
+
+
+Schedule = Annotated[list[Slot], Field(max_length=28), AfterValidator(_schedule)]
+
+
+def plan_days(own: list[dict]) -> dict[str, set[str]]:
+    """Alle Pläne eines Kontos (fertige und eigene) mit ihren Tagen."""
+    plans = [*BUILTIN_PLANS.values(), *({**p, "key": f"own-{p['id']}"} for p in own)]
+    return {p["key"]: {d["key"] for d in p["days"]} for p in plans}
+
+
+def known_slots(slots: list[dict], days: dict[str, set[str]]) -> list[dict]:
+    """Termine mit unbekanntem Plan oder Tag fallen weg."""
+    return [s for s in slots if s["plan"] in days and (s["day"] is None or s["day"] in days[s["plan"]])]
+
+
+def occurrences(slots: list[dict], workouts: list[dict], plans: list[dict], state: dict, today: str) -> list[dict]:
+    """Termine und Trainings dieser und der nächsten Woche (Mo–So), nach Tag geordnet.
+
+    slots: nach Wochentag und Uhrzeit sortiert, wie Schedule sie liefert.
+    """
+    now = date.fromisoformat(today)
+    monday = now - timedelta(days=now.weekday())
+    by_key = {p["key"]: p for p in plans}
+    turns = Counter()  # je Plan: wie viele offene Wechsel-Termine schon einen Tag haben
+    result = []
+    for start in (monday, monday + timedelta(days=7)):
+        dates = [(start + timedelta(days=i)).isoformat() for i in range(7)]
+        free = sorted((w for w in workouts if w["date"] in dates), key=lambda w: (w["date"], w["id"]))
+        planned = [(d, s) for i, d in enumerate(dates) for s in slots if s["weekday"] == i and s["plan"] in by_key]
+        covered = {}  # Index in planned -> Training; jedes Training deckt höchstens einen Termin
+
+        def fits(i, workout):
+            slot = planned[i][1]
+            return i not in covered and workout.get("plan") == slot["plan"] and slot["day"] in (None, workout.get("plan_day"))
+
+        # Erst am selben Datum, feste Tage zuerst.
+        for i in sorted(range(len(planned)), key=lambda i: planned[i][1]["day"] is None):
+            match = next((w for w in free if w["date"] == planned[i][0] and fits(i, w)), None)
+            if match:
+                covered[i] = match
+                free.remove(match)
+        # Vorziehen und Nachholen: der zeitlich nächste offene Termin der Woche, bei Gleichstand der frühere.
+        for w in free:
+            day = date.fromisoformat(w["date"])
+            near = [i for i in range(len(planned)) if fits(i, w)]
+            if near:
+                covered[min(near, key=lambda i: (abs(date.fromisoformat(planned[i][0]) - day), planned[i][0],
+                                                 planned[i][1]["day"] is None))] = w
+        items = []
+        for i, (when, slot) in enumerate(planned):
+            plan, workout = by_key[slot["plan"]], covered.get(i)
+            names = {d["key"]: d["name"] for d in plan["days"]}
+            key = slot["day"] or state[plan["key"]]["next"]
+            if not workout and not slot["day"] and when >= today:
+                keys = list(names)
+                key = keys[(keys.index(key) + turns[plan["key"]]) % len(keys)]
+                turns[plan["key"]] += 1
+            # Vergangene offene Wechsel-Termine haben keinen bestimmten Tag.
+            name = workout["name"] if workout else plan["name"] if not slot["day"] and when < today else names[key]
+            items.append({"date": when, "slot": slot, "plan": plan["key"], "day": key, "name": name, "time": slot["time"],
+                          "done": bool(workout), "done_on": workout["date"] if workout and workout["date"] != when else None})
+        # Trainings ohne Termin am selben Datum erscheinen an ihrem Tag.
+        items += [{"date": w["date"], "slot": None, "plan": w.get("plan"), "day": w.get("plan_day"), "name": w["name"],
+                   "time": None, "done": True, "done_on": None} for w in free]
+        result += sorted(items, key=lambda o: o["date"])
+    return result
+
+
 class Settings(Model):
     plan: Key | None = None
     person: Person | None = None
+    schedule: Schedule | None = None
+
+    @model_validator(mode="after")
+    def no_null_schedule(self):
+        if "schedule" in self.model_fields_set and self.schedule is None:
+            raise ValueError("Der Wochenplan fehlt")
+        return self
 
 
 def workout_row(workout: WorkoutData, exercises: list[Exercise] | None = None) -> dict:
@@ -383,10 +478,11 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3, 4, 5, 6]
+    version: Literal[1, 2, 3, 4, 5, 6, 7]
     weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None
+    schedule: Schedule | None = None  # fehlt vor Version 7
     person: Person | None = None
     quests: list[BackupQuest] = Field(max_length=1000)
     entries: list[BackupEntry] = Field(max_length=100_000)

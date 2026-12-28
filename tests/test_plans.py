@@ -266,7 +266,7 @@ def test_migration_to_4(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 9
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 10
     assert con.execute("SELECT name, plan FROM workouts").fetchall() == [("Alt", None)]
     assert json.loads(con.execute("SELECT exercises FROM workouts").fetchone()[0])[0]["name"] == "Kniebeugen"
 

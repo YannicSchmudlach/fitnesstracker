@@ -142,7 +142,7 @@ const FIGURE_F = `
   ${shape('M178 40L196 46 200 66 184 70 172 56z', RIM)}${line('M182 46L192 64', '#ffc178', 2)}`;
 
 const FIGURES = { m: FIGURE, f: FIGURE_F };
-const figure = (who) => svg('300 300', FIGURES[who], 'xMaxYMin meet', 'fg');
+export const figure = (who) => svg('300 300', FIGURES[who], 'xMaxYMin meet', 'fg');
 
 export function heroArt(who) {
   return bg(400, 520, `${sky('hero', 400, 520, '.62', '.4')}

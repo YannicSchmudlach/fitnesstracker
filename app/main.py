@@ -290,6 +290,16 @@ def own_plans(con, user: int) -> set[str]:
     return {f"own-{p['id']}" for p in db.rows(con, "plans", user)}
 
 
+def schedule_of(con, user: int) -> list[dict]:
+    return json.loads(con.execute("SELECT schedule FROM users WHERE id = ?", (user,)).fetchone()[0])
+
+
+def save_schedule(con, user: int, slots: list[dict]) -> None:
+    """Nur Termine, deren Plan und Tag es für dieses Konto gibt."""
+    slots = logic.known_slots(slots, logic.plan_days(db.rows(con, "plans", user)))
+    con.execute("UPDATE users SET schedule = ? WHERE id = ?", (json.dumps(slots), user))
+
+
 def write_workout(con, user: int, row: dict, key: str | None, workout_id: int | None = None) -> dict:
     """Innerhalb einer offenen Schreib-Transaktion."""
     row = logic.clean_refs(row, own_plans(con, user))
@@ -453,17 +463,22 @@ def get_plans(user: User, today: logic.Day):
         own = db.rows(con, "plans", user)
         workouts = db.rows(con, "workouts", user)
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
+        # Termine auf verschwundene Pläne oder Tage würden sonst jedes Speichern blockieren.
+        schedule = logic.known_slots(schedule_of(con, user), logic.plan_days(own))
     plans = logic.PLANS["plans"] + [
         {"key": f"own-{p['id']}", "id": p["id"], "own": True, "name": p["name"], "for": p["person"], "days": p["days"]}
         for p in own
     ]
+    state = {p["key"]: logic.plan_state(p, workouts, today) for p in plans}
     return {
         **{k: logic.PLANS[k] for k in ("note", "warmup", "progression", "care")},
         "plans": plans,
-        "state": {p["key"]: logic.plan_state(p, workouts, today) for p in plans},
+        "state": state,
         "core": logic.CORE["key"],
         "active": me["plan"],
         "person": me["person"],
+        "schedule": schedule,
+        "week": logic.occurrences(schedule, workouts, plans, state, today),
     }
 
 
@@ -478,6 +493,11 @@ def update_settings(user: User, settings: logic.Settings):
             values["person"] is None or con.execute("SELECT person FROM users WHERE id = ?", (user,)).fetchone()[0]
         ):
             raise HTTPException(409, "Dein Geschlecht ist schon festgelegt und lässt sich nicht ändern.")
+        if settings.schedule is not None:
+            slots = [s.model_dump() for s in settings.schedule]  # values ließe nicht gesetzte Felder weg
+            if logic.known_slots(slots, logic.plan_days(db.rows(con, "plans", user))) != slots:
+                raise HTTPException(404, "Plan oder Trainingstag nicht gefunden")
+            values["schedule"] = json.dumps(slots)
         for column, value in values.items():  # nur die Feldnamen des Modells
             con.execute(f"UPDATE users SET {column} = ? WHERE id = ?", (value, user))
         if values.get("person") == "m":  # oben geprüft: nur beim ersten Festlegen
@@ -497,23 +517,27 @@ def create_plan(user: User, plan: logic.PlanData):
 def update_plan(user: User, plan_id: logic.Id, plan: logic.PlanData):
     data = plan.model_dump()
     with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
         changed = con.execute(
             "UPDATE plans SET name = ?, person = ?, days = ? WHERE id = ? AND user_id = ?",
             (plan.name, plan.person, json.dumps(data["days"]), plan_id, user),
         ).rowcount
         if not changed:
             raise HTTPException(404, "Plan nicht gefunden")
+        save_schedule(con, user, schedule_of(con, user))  # Termine auf entfernte Tage fallen weg
     return {"key": f"own-{plan_id}"}
 
 
 @app.delete("/api/plans/{plan_id}", status_code=204)
 def delete_plan(user: User, plan_id: logic.Id):
     with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
         if not con.execute("DELETE FROM plans WHERE id = ? AND user_id = ?", (plan_id, user)).rowcount:
             raise HTTPException(404, "Plan nicht gefunden")
         # SQLite vergibt die höchste ID neu: keine Verweise stehen lassen.
         con.execute("UPDATE workouts SET plan = NULL, plan_day = NULL WHERE user_id = ? AND plan = ?", (user, f"own-{plan_id}"))
         con.execute("UPDATE users SET plan = NULL WHERE id = ? AND plan = ?", (user, f"own-{plan_id}"))
+        save_schedule(con, user, schedule_of(con, user))
 
 
 @app.get("/api/export")
@@ -521,7 +545,8 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        return {"app": "iron-arc", "version": 6, "active_plan": me["plan"], "person": me["person"]} | {
+        head = {"app": "iron-arc", "version": 7, "active_plan": me["plan"], "person": me["person"]}
+        return head | {"schedule": schedule_of(con, user)} | {
             table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")
         }
 
@@ -559,6 +584,15 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
             con.execute("UPDATE withings SET since = 0 WHERE user_id = ?", (user,))
         active = plans.get(backup.active_plan, backup.active_plan if backup.active_plan in logic.BUILTIN_PLANS else None)
         con.execute("UPDATE users SET plan = ? WHERE id = ?", (active, user))
+        if data["schedule"] is None:  # ältere Backups: Termine auf eigene Pläne fallen weg, deren IDs sind neu
+            slots = [s for s in schedule_of(con, user) if not s["plan"].startswith("own-")]
+        else:
+            slots = [
+                s | {"plan": plans.get(s["plan"], s["plan"])}
+                for s in data["schedule"]
+                if s["plan"] in plans or not s["plan"].startswith("own-")
+            ]
+        save_schedule(con, user, slots)
         # Alte Backups kennen keine Wochen-Quests.
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])
