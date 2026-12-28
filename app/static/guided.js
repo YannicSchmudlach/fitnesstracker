@@ -111,6 +111,11 @@ function card(i, who) {
   const side = draft.duo ? (who ? other(draft.person) : draft.person) : person(draft.person);
   const prefix = who ? 'p' : 'e';
   const owner = draft.duo ? (who ? draft.duo.partner : 'Du') : '';
+  // Werte des Partners kennt dieses Gerät nicht.
+  const last = who ? '' : lastValues(exercise.name, exercise.unit);
+  const home = P.plans.find((p) => p.key === draft.plan)?.place === 'home';
+  // Kein Satz zuhause (feste Hanteln) oder wenn der Hinweis schon ein Gewicht nennt.
+  const pickWeight = info?.load === 'kg' && !home && !/\d[\s-]*kg/i.test(t.hint ?? '') && !last.startsWith('Letztes Mal');
   return h('section', { class: 'exercise focus', 'data-who': String(who) },
     owner && h('p', { class: 'row spread' }, h('strong', { class: 'owner' }, `${owner} · ${PERSON[side]}`), h('span', { class: 'badge turnbadge' })),
     fig(t.figure, side, 'big', exercise.name),
@@ -118,8 +123,8 @@ function card(i, who) {
     h('p', { class: 'target' }, targetText(exercise.sets.length, t.reps, exercise.unit, info?.per_side)),
     h('p', { class: 'mono' }, [t.rest != null && `Pause ${t.rest} s`, t.optional && 'Optional'].filter(Boolean).join(' · ')),
     t.hint && h('p', { class: 'hint' }, t.hint),
-    // Werte des Partners kennt dieses Gerät nicht.
-    !who && h('p', { class: 'hint' }, lastValues(exercise.name, exercise.unit)),
+    !who && h('p', { class: 'hint' }, last),
+    pickWeight && h('p', { class: 'hint' }, `Wähle ein Gewicht, bei dem am Satzende noch ${draft.starter ? 'etwa 4' : '2–3'} saubere Wiederholungen möglich wären.`),
     info?.load_hint && h('p', { class: 'hint' }, `kg: ${info.load_hint}`),
     setRows(exercise, `${prefix}${i}`, { weight: info?.load !== 'bodyweight', label: owner ? `${owner}: ${exercise.name}` : exercise.name }),
     h('div', { class: 'row' },

@@ -1,7 +1,7 @@
 // Animierte Übungsbilder: ein Skelett, Posen als Daten, Körperformen darüber. Alles fest im Code, keine Nutzerdaten.
 // Koordinaten: x nach rechts, y = Höhe über dem Boden, z zum Betrachter; Winkel in Grad, 0 = rechts, 90 = oben.
 const INK = '#14100e', MID = '#3a2119', SKIN = '#8a4a2a', RIM = '#ff8a2a', CREAM = '#f3ead9';
-const METAL = '#8d8078', STEEL = '#4a423d', PAD = '#2c2420';
+const METAL = '#8d8078', STEEL = '#4a423d', PAD = '#2c2420', WOOD = '#5a3420';
 const FLOOR = 194, THIGH = 40, SHIN = 38, UPPER = 27, FORE = 24, BACK1 = 22, BACK2 = 24, NECK = 17;
 
 const BODY = {
@@ -267,10 +267,17 @@ const disc = (p, r, fill = STEEL) => (pr) => [path(circleD(round(pr, p, r), r), 
 const box = (x1, y1, x2, y2, fill = PAD, o = 1) => (pr) => [path(`${lineD(pr([x1, y1]), pr([x2, y1]), pr([x2, y2]), pr([x1, y2]))}z`, fill, RIM, 0.8, o)];
 // Die Matte zählt nicht zum Bildausschnitt, sie darf über den Rand laufen.
 const mat = (x1 = 24, x2 = 216) => (pr) => bar([x1, 1], [x2, 1], 4, '#6b2a12', 0.4)(pr.free);
+// Matte in schräger Ansicht, von oben sichtbar.
+const plane = (x1, x2, y, z) => (pr) => [path(`${lineD(pr([x1, y, -z]), pr([x2, y, -z]), pr([x2, y, z]), pr([x1, y, z]))}z`, '#46200f', RIM, 0.8)];
 const bench = (x1, x2, top = 40) => [
   bar([x1 + 10, top - 8], [x1 + 6, 2], 5), bar([x2 - 10, top - 8], [x2 - 6, 2], 5), bar([x1 + 4, 2], [x1 + 18, 2], 3),
   bar([x2 - 18, 2], [x2 - 4, 2], 3), bar([x1, top - 4], [x2, top - 4], 8, PAD, 0.9),
 ];
+// Kleiner Pfeil am Boden, zeigt auf b.
+const inward = (a, b) => (pr) => {
+  const [p, q] = [pr(a), pr(b)], back = (Math.atan2(p[1] - q[1], p[0] - q[0]) * 180) / Math.PI;
+  return [stroke(`${lineD(p, q)}${lineD(polar(q, back + 40, 6), q, polar(q, back - 40, 6))}`, CREAM, 2.2)];
+};
 const chair = (x1, x2, top, backX) => [
   bar([x1 + 3, top - 4], [x1, 1], 3.5), bar([x2 - 3, top - 4], [x2, 1], 3.5), bar([x1, top - 3], [x2, top - 3], 6, PAD, 0.9),
   ...(backX ? [bar([backX, top - 3], [backX - 2, top + 38], 4), bar([backX - 2, top + 22], [backX - 2, top + 40], 7, PAD, 0.9)] : []),
@@ -379,6 +386,19 @@ const EX = {
   'erhoehte-liegestuetze': { down: true, hot: 'chest', tip: 'chest', pose: (u) => pushup(lerp(36.5, 28.5, u), 32, [163, 43.5], {
     back: [box(154, 0, 196, 40), bar([154, 40], [196, 40], 3, METAL)],
   }) },
+  'enge-liegestuetze': { down: true, hot: 'arms chest', tip: 'head', pose: (u) => {
+    // Schräg von vorn: nur so ist zu sehen, dass die Hände unter der Brust fast zusammenstehen.
+    const P = prone(lerp(21.3, 11.5, u), 48), floor = 15;
+    return { ...P, hip: add(P.hip, [0, floor]).slice(0, 2), skew: 0.8, tilt: 0.65, arm: to(163, floor + 4, [-1, 0.25, 0.3], 3),
+      back: [plane(26, 206, floor, 24), ...[1, -1].map((s) => inward([163, floor, 21 * s], [163, floor, 10 * s]))] };
+  } },
+  'pike-liegestuetze': { down: true, hot: 'shoulders arms', tip: 'chest', pose: (u) => {
+    const ankle = [66, 12, 0], leg = lerp(64, 48, u), hip = polar(ankle, leg, THIGH + SHIN);
+    return {
+      hip: hip.slice(0, 2), a: lerp(-54, -51, u), n: lerp(-52, -40, u), leg: fk(leg + 180, leg + 180), foot: -50,
+      arm: to(157, 4, [-1, 0.3, 0.6], 11), back: [mat()],
+    };
+  } },
   bodendruecken: { down: true, hot: 'chest arms', pose: (u) => ({
     hip: [135, 12], a: 180, leg: feet(186), arm: press([0.65, -0.2, 0.73])(u), hold: 'db', rest: ON_MAT, back: [mat(52, 206)],
   }) },
@@ -428,8 +448,19 @@ const EX = {
     return {
       top: true, hip: [108, floor + 9], a, n: a, tilt: 0.95, skew: 0.12, leg: fk(180, 180), foot: 185,
       arm: vec(lerp([-0.5, -0.06, 0.9], [-0.55, 0.15, 0.85], u), lerp([1, -0.02, 0.1], [1, 0.22, 0.12], u)),
-      back: [(pr) => [path(`${lineD(pr([14, floor, -60]), pr([214, floor, -60]), pr([214, floor, 60]), pr([14, floor, 60]))}z`, '#46200f', RIM, 0.8)]],
+      back: [plane(14, 214, floor, 60)],
       shadow: floor,
+    };
+  } },
+  rueckenstrecken: { hot: 'back glutes', tip: 'head', pose: (u) => {
+    const b = lerp(9, 30, u), arm = 180 + lerp(5, 22, u);
+    return { hip: [112, 12], a: lerp(2, 10, u), b, n: lerp(8, 20, u), leg: fk(181.5, 181.5), foot: 188, arm: fk(arm, arm), back: [mat()] };
+  } },
+  tischrudern: { hot: 'back arms', tip: 'chest', pose: (u) => {
+    const line = lerp(5, 20, u), hip = polar([196, 8, 0], 180 - line, THIGH + SHIN);
+    return {
+      hip: hip.slice(0, 2), a: 180 - line, leg: fk(-line, -line), foot: 78, arm: to(88, 66, [0.4, -0.6, 0.8], 13),
+      back: [bar([96, 64], [96, 2], 6, WOOD), bar([200, 64], [200, 2], 6, WOOD), bar([88, 66], [208, 66], 6, WOOD, 0.9)],
     };
   } },
   'face-pulls': { hot: 'back shoulders', pose: (u) => ({
@@ -453,6 +484,10 @@ const EX = {
   } },
   beinbeuger: { hot: 'legs', tip: 'foot', pose: (u) => legSeat(u, lerp(-14, -102, u), -1) },
   beinstrecker: { hot: 'legs', tip: 'foot', pose: (u) => legSeat(u, lerp(-96, -8, u), 1) },
+  kniebeugen: { down: true, hot: 'legs glutes', tip: 'hip', pose: (u) => {
+    const arm = lerp(-86, -5, u);
+    return { ...stance(u, [117, 82.7], [92, 45], 89, 62), n: lerp(89, 78, u), arm: fk(arm, arm) };
+  } },
   'goblet-squat': { down: true, hot: 'legs glutes', tip: 'hip', pose: (u) => {
     const P = stance(u, [117, 82.7], [95, 47], 89, 70);
     const s = shoulderOf([...P.hip, 0], P.a);

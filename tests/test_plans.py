@@ -1,5 +1,7 @@
 import json
+import re
 import sqlite3
+from pathlib import Path
 
 import pytest
 from conftest import PASSWORD, client, register
@@ -27,20 +29,56 @@ def export(api):
     return api.get("/api/export").json()
 
 
+KG = re.compile(r"\d[\s-]*kg", re.I)
+# Gespeicherte Trainings verweisen auf diese Schlüssel.
+OLD_KEYS = {"core-kurz"} | {f"{who}-{place}-{kind}" for who, places in (
+    ("duo", ("gym", "home")), ("frau", ("gym", "home")), ("mann", ("gym", "home", "buero")),
+) for place in places for kind in ("ganzkoerper", "split")}
+
+
 def test_plans_json_is_consistent():
+    keys = [p["key"] for p in logic.PLANS["plans"]]
+    assert len(set(keys)) == len(keys)
+    assert len(OLD_KEYS) == 15 and OLD_KEYS <= set(keys)
+    names = {p["name"] for p in logic.PLANS["plans"]}
     for plan in logic.PLANS["plans"]:
+        key = plan["key"]
+        assert plan["type"] in {"fullbody", "split", "push", "pull", "legs", "core"}, key
+        assert plan["for"] in {"m", "f", "duo", "all"}, key
+        assert plan["place"] in {"gym", "home", "office", "any"}, key
+        summary = plan.get("summary") or ""
+        if plan["for"] == "all":
+            assert not KG.search(summary), (key, summary)
+        assert set(re.findall("„(.+?)“", summary)) <= names, (key, summary)
+        needed = {"gym", "home", "office"} if plan["place"] == "any" else {plan["place"]}
+        for day in plan["days"]:
+            for who in ("m", "f"):
+                used = [s["exercise"] or s["name"] for x in day["exercises"] for s in [x.get(who, x)]]
+                assert len(set(used)) == len(used), (key, day["key"])
         assert len({d["key"] for d in plan["days"]}) == len(plan["days"])
         for day in plan["days"]:
             for x in day["exercises"]:
                 for side in [x["m"], x["f"]] if plan["for"] == "duo" else [x]:
-                    for key in filter(None, (side["exercise"], side.get("alternative"))):
-                        places = logic.CATALOG[key]["places"]
-                        assert plan["place"] == "any" or plan["place"] in places, (plan["key"], key)
+                    for exercise in filter(None, (side["exercise"], side.get("alternative"))):
+                        assert needed <= set(logic.CATALOG[exercise]["places"]), (key, exercise)
+                    if plan["for"] == "all":
+                        assert not KG.search(side.get("hint") or ""), (key, side["hint"])
                     assert 1 <= side["sets"] <= 20 and side["reps"][0] <= side["reps"][1]
         logic.PlanData.model_validate({"name": plan["name"], "days": [
             {"key": d["key"], "name": d["name"], "exercises": [
                 {**(x["m"] | {"rest": x["rest"]} if plan["for"] == "duo" else x)} for x in d["exercises"]]}
             for d in plan["days"]]})
+
+
+def test_every_exercise_has_its_own_figure():
+    source = (Path(logic.__file__).parent / "static/figures.js").read_text(encoding="utf-8")
+    drawn = re.findall(r"^  '?([a-z-]+)'?: \{.*pose:", source, re.M)
+    assert sorted(drawn) == sorted(logic.CATALOG)
+
+
+@pytest.mark.parametrize("kind", ["fullbody", "push", "pull", "legs", "split"])
+def test_plans_for_everyone(kind):
+    assert any(p["for"] == "all" and p["type"] == kind for p in logic.PLANS["plans"])
 
 
 def test_next_day_and_start_phase(api):
@@ -186,7 +224,7 @@ def test_migration_to_4(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 4
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 5
     assert con.execute("SELECT name, plan FROM workouts").fetchall() == [("Alt", None)]
     assert json.loads(con.execute("SELECT exercises FROM workouts").fetchone()[0])[0]["name"] == "Kniebeugen"
 

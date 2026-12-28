@@ -91,7 +91,7 @@ def test_week_board_skips_last_weeks_daily_quest(api, monkeypatch):
     server_date(monkeypatch, T)
     tick(api, 1, "2026-12-27", T)  # Sonntag der Vorwoche
     board = api.get("/api/leaderboard", params={"today": T}).json()
-    assert (board["week"][0]["xp"], board["total"][0]["xp"]) == (0, 20)
+    assert (board["week"][0]["xp"], board["total"][0]["xp"]) == (0, 5)
 
 
 @pytest.mark.parametrize("today, status", [
@@ -274,7 +274,8 @@ def test_old_backup_still_imports(api):
     }
     assert api.post("/api/import", params={"today": T}, json=old).status_code == 204
     result = day(api, T, T)
-    assert result["quests"][0]["done"] and [q["name"] for q in result["weekly"]] == ["Mobility Training"]
+    assert result["quests"][0]["done"] and result["quests"][0]["xp"] == 5
+    assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining"]
 
 
 def test_leaderboard(api, monkeypatch):
@@ -310,4 +311,4 @@ def test_new_accounts_get_supplements(monkeypatch):
             result = day(first, T, T)
             names = [q["name"] for q in result["quests"]]
             assert names == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12"]
-            assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Meditieren"]
+            assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren"]

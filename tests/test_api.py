@@ -23,7 +23,7 @@ def test_quests(api):
     add(api, 1, 1), add(api, 1, 1), add(api, 2, 0.5), add(api, 2, -0.25)
     result = day(api)
     assert [q["value"] for q in result["quests"]] == [1, 0.25]
-    assert result["level"]["xp"] == 20
+    assert result["level"]["xp"] == 5  # Kreatin ist ein Supplement
     assert add(api, 1, 1, date="2026-03-03").status_code == 422
 
     water = {"name": "Wasser", "kind": "amount", "target": 4, "unit": "l", "steps": [0.25], "today": T}
@@ -86,7 +86,7 @@ def test_import_roundtrip_and_rollback(api, monkeypatch):
 
     orphan = backup | {"entries": [{"quest_id": 99, "date": T, "value": 1}]}
     assert post(orphan).status_code == 422
-    assert post(backup | {"version": 4}).status_code == 422
+    assert post(backup | {"version": 5}).status_code == 422
 
     real = db.insert
 
@@ -112,7 +112,7 @@ def test_calculation_example(api):
     for d, sets in [(21, 2), (23, 20), (23, 20), (25, 1), (26, 1)]:
         assert api.post("/api/workouts", json=workout(f"2026-12-{d}", sets)).status_code == 201
     result = api.get("/api/progress", params={"today": today}).json()
-    assert result["level"] == {"level": 3, "xp": 490, "into": 190, "need": 300}
+    assert result["level"] == {"level": 3, "xp": 430, "into": 130, "need": 300}
     assert result["streak"] == 4
     assert result["stats"] == {"strength": 44, "discipline": 6, "consistency": 4}
     later = api.get("/api/progress", params={"today": "2026-12-29"}).json()
@@ -190,7 +190,7 @@ def test_first_account_takes_over_old_data(tmp_path, monkeypatch, version):
     for _ in range(2):  # zweiter Start: nichts zu tun
         with client() as api:
             pass
-    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 4
+    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 5
     assert api.get("/api/session").json() == {"user": None, "unclaimed": True}
     second = client()
     with ThreadPoolExecutor(2) as pool:  # gleichzeitig: nur eines darf die Daten bekommen

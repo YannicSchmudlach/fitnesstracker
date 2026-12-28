@@ -5,7 +5,7 @@ import { duoStart, startDay } from './guided.js';
 import { $, api, ask, attempt, h, modal, once, toast } from './ui.js';
 
 let page = null; // null | {name: 'list'} | {name: 'detail', key} | {name: 'edit', key, plan, original}
-const filter = { place: '', who: '' };
+const filter = { type: '', place: '', who: '' };
 let storageKey; // Editor-Entwurf, je Konto wie beim Trainingsentwurf
 
 const keep = () => (page?.name === 'edit' ? localStorage.setItem(storageKey, JSON.stringify(page)) : localStorage.removeItem(storageKey));
@@ -38,13 +38,13 @@ export const showPlansPage = (next) => { page = next; keep(); };
 const go = async (next) => { showPlansPage(next); await render(); scrollTo(0, 0); };
 
 const PLACES = { gym: 'Gym', home: 'Zuhause', office: 'Büro', any: 'Überall' };
-const WHO = { m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
-const TYPES = { split: '3er-Split', fullbody: 'Ganzkörper', core: 'Bauch' };
+const WHO = { all: 'Für alle', m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
+const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch' };
 const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
-  [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], P.active === plan.key && '✓ Aktiv']
+  [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.active === plan.key && '✓ Aktiv']
     .filter(Boolean).map((t) => h('span', { class: 'badge' }, t)));
-const dayButtons = (plan, key) => h('div', { class: 'row' }, plan.days.filter((d) => d.key !== key).map((d) =>
+const dayButtons = (plan, key) => plan.days.length > 1 && h('div', { class: 'row' }, plan.days.filter((d) => d.key !== key).map((d) =>
   h('button', { class: 'pill', 'data-key': `start-${d.key}`, onclick: () => startDay(plan, d.key) }, d.name)));
 
 /** Allein und zu zweit; bei Duo-Plänen steht „zu zweit“ vorn. */
@@ -67,7 +67,7 @@ export function activeCard() {
   const next = plan.days.find((d) => d.key === P.state[plan.key].next);
   return h('section', { class: 'card plancard' },
     h('p', { class: 'mono accent' }, `Dein Plan · ${plan.name}`),
-    h('h2', {}, `Als Nächstes: ${next.name}`),
+    h('h2', {}, plan.days.length > 1 ? `Als Nächstes: ${next.name}` : next.name),
     startButtons(plan, next.key, `▶ ${next.name} starten`, ' wide', 'nextday'),
     dayButtons(plan, next.key),
     h('div', { class: 'row spread' },
@@ -75,26 +75,39 @@ export function activeCard() {
       h('button', { class: 'pill', 'data-key': 'plans', onclick: () => go({ name: 'list' }) }, 'Alle Pläne')));
 }
 
-const back = (to, label) => h('button', { class: 'pill', 'data-key': 'back', onclick: () => go(to) }, `‹ ${label}`);
+const back = (to, label, after) => h('button', { class: 'pill', 'data-key': 'back', onclick: async () => { await go(to); after?.(); } }, `‹ ${label}`);
+
+/** Zurück aus der Detailseite: wieder beim Plan landen, falls der Filter ihn zeigt. */
+function showPlan(key) {
+  const el = $(`[data-key="${CSS.escape(key)}"]`);
+  el?.focus({ preventScroll: true });
+  el?.scrollIntoView({ block: 'center' });
+}
 
 function list() {
-  const pills = (field, options) => h('div', { class: 'row filters' }, Object.entries({ '': 'Alle', ...options }).map(([value, label]) =>
+  const pills = (field, label, options) => h('div', { class: 'row planfilter', role: 'group', 'aria-label': label }, Object.entries({ '': 'Alle', ...options }).map(([value, label]) =>
     h('button', { class: 'pill', 'data-key': `${field}-${value}`, 'aria-pressed': String(filter[field] === value), onclick: () => { filter[field] = value; render(); } }, label)));
-  const fits = (p) => p.own || ((!filter.place || p.place === filter.place || p.place === 'any')
-    && (!filter.who || p.for === filter.who || p.for === 'all'));
+  // Pläne für alle gehören auch zu „ihn“ und „sie“; „Duo“ meint nur Pläne mit zwei Varianten.
+  const fits = (p) => (!filter.type || p.type === filter.type)
+    && (!filter.place || p.place === filter.place || p.place === 'any')
+    && (!filter.who || p.for === filter.who || (p.for === 'all' && filter.who !== 'duo'));
+  // Pläne für alle zuerst, sonst Reihenfolge wie in der Datei.
+  const first = (p) => p.for === 'all' && p.type !== 'core';
+  const ready = P.plans.filter((p) => !p.own && fits(p)).sort((a, b) => first(b) - first(a));
   const item = (p) => h('li', {}, h('button', { class: 'card planitem', 'data-key': p.key, onclick: () => go({ name: 'detail', key: p.key }) },
     h('strong', {}, p.name), badges(p), h('span', { class: 'hint' }, p.days.map((d) => d.name).join(' · '))));
   const own = P.plans.filter((p) => p.own);
   return [
     back(null, 'Training'),
     h('h1', {}, 'PLÄNE'),
-    h('h2', { class: 'label' }, 'Ort'), pills('place', { gym: 'Gym', home: 'Zuhause', office: 'Büro' }),
-    h('h2', { class: 'label' }, 'Person'), pills('who', WHO),
+    h('h2', { class: 'label planlabel' }, 'Training'), pills('type', 'Training', TYPES),
+    h('h2', { class: 'label planlabel' }, 'Ort'), pills('place', 'Ort', { gym: 'Gym', home: 'Zuhause', office: 'Büro' }),
+    h('h2', { class: 'label planlabel' }, 'Person'), pills('who', 'Person', WHO),
     h('button', { class: 'btn ghost wide', 'data-key': 'newplan', onclick: () => edit(null, { name: 'Mein Plan', person: null, days: [newDay(1)] }) }, '+ Eigenen Plan anlegen'),
     own.length ? [h('h2', { class: 'label' }, 'Deine Pläne'), h('ul', { class: 'planlist' }, own.map(item))] : null,
-    h('h2', { class: 'label' }, 'Fertige Pläne'),
-    h('ul', { class: 'planlist' }, P.plans.filter((p) => !p.own && fits(p)).map(item)),
-    !P.plans.some((p) => !p.own && fits(p)) && h('p', { class: 'hint' }, 'Kein fertiger Plan für diese Auswahl.'),
+    h('h2', { class: 'label' }, `Fertige Pläne · ${ready.length}`),
+    h('ul', { class: 'planlist' }, ready.map(item)),
+    !ready.length && h('p', { class: 'hint' }, `Kein fertiger Plan für diese Auswahl.${filter.who === 'duo' ? ' Jeder Plan geht auch zu zweit.' : ''}`),
     h('p', { class: 'hint note' }, P.note),
   ];
 }
@@ -125,7 +138,7 @@ function detail(plan) {
     }
   };
   return [
-    back({ name: 'list' }, 'Alle Pläne'),
+    back({ name: 'list' }, 'Alle Pläne', () => showPlan(plan.key)),
     h('h1', {}, plan.name),
     badges(plan),
     plan.summary && h('p', {}, plan.summary),
@@ -141,13 +154,13 @@ function detail(plan) {
           if (await attempt(() => api(`/api/plans/${plan.id}`, 'DELETE'))) await go({ name: 'list' });
         },
       }, 'Löschen'))),
-    (duo || !plan.for) && personPills(who, async (p) => { await attempt(() => setPerson(p)); render(); }, duo ? 'Allein trainiere ich als' : 'Figur'),
+    (duo || !plan.for || plan.for === 'all') && personPills(who, async (p) => { await attempt(() => setPerson(p)); render(); }, duo ? 'Allein trainiere ich als' : 'Figur'),
     plan.start_phase && h('p', { class: 'notice' }, h('strong', {}, state.starter ? 'Einstiegsphase läuft. ' : 'Einstieg: '), plan.start_phase),
     h('details', { class: 'card info' }, h('summary', {}, 'Aufwärmen & Steigerung'),
       h('div', {}, h('p', {}, h('strong', {}, 'Aufwärmen: '), P.warmup), h('p', {}, h('strong', {}, 'Steigerung: '), P.progression))),
     plan.days.map((d) => h('section', { class: 'planday' },
       h('h2', {}, d.name),
-      h('p', { class: 'mono' }, [d.minutes && `ca. ${d.minutes} Min.`, `${d.exercises.length} ${d.exercises.length === 1 ? 'Übung' : 'Übungen'}`, state.next === d.key && 'Als Nächstes dran'].filter(Boolean).join(' · ')),
+      h('p', { class: 'mono' }, [d.minutes && `ca. ${d.minutes} Min.`, `${d.exercises.length} ${d.exercises.length === 1 ? 'Übung' : 'Übungen'}`, plan.days.length > 1 && state.next === d.key && 'Als Nächstes dran'].filter(Boolean).join(' · ')),
       h('ul', { class: 'card' }, d.exercises.map((x) => h('li', {}, x.m
         ? ['m', 'f'].map((p) => exerciseRow(x[p], x.rest, p, PERSON[p]))
         : exerciseRow(x, x.rest, who)))),

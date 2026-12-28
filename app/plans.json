@@ -280,6 +280,7 @@
     "Trizeps"
    ],
    "places": [
+    "gym",
     "home"
    ],
    "equipment": "Eine Kurzhantel, stabiler Stuhl",
@@ -377,6 +378,79 @@
      "bench"
     ],
     "moving": "Der gerade Körper dreht sich um die Zehen, die Arme beugen und strecken. Hände und Zehen bleiben am Platz."
+   }
+  },
+  "enge-liegestuetze": {
+   "name": "Enge Liegestütze",
+   "group": "push",
+   "muscles": [
+    "Trizeps",
+    "Brust",
+    "Schultern",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell die Hände unter die Brust, sodass sie sich fast berühren.",
+    "Halte den Körper gerade und senke die Brust zu den Händen. Die Ellbogen bleiben nah am Körper.",
+    "Drücke dich hoch, bis die Arme gestreckt sind.",
+    "Zu schwer? Knie ablegen. Zwicken die Handgelenke, stell die Hände etwas weiter."
+   ],
+   "mistake": "Die Ellbogen gehen weit nach außen.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Schräge Ansicht: Liegestützposition, Hände dicht nebeneinander unter der Brust, Ellbogen 180°. Kopf, Hüfte und Fersen in einer Linie, Zehen am Boden.",
+    "end": "Brust knapp über den Händen, Ellbogen etwa 80° und eng am Körper nach hinten gerichtet, Körper weiter in einer Linie.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Der gerade Körper dreht sich als Ganzes um die Zehen, die Arme beugen und strecken. Hände und Zehen bleiben am Platz."
+   }
+  },
+  "pike-liegestuetze": {
+   "name": "Pike-Liegestütze",
+   "group": "push",
+   "muscles": [
+    "Schultern",
+    "Trizeps",
+    "Brust"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh in die Liegestützposition und lauf mit den Füßen nach vorn, bis der Po der höchste Punkt ist.",
+    "Beuge die Ellbogen und senke den Kopf langsam schräg nach vorn zum Boden.",
+    "Stoppe kurz über dem Boden und drücke dich zurück. Der Po bleibt oben.",
+    "Zu schwer? Knie leicht beugen und nur ein Stück absenken."
+   ],
+   "mistake": "Der Po sinkt ab, dann wird es ein normaler Liegestütz.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Umgedrehtes V: Hände und Fußballen am Boden, Po ist der höchste Punkt, Beine gestreckt, Arme fast gestreckt in Verlängerung des Rückens, Kopf zwischen den Armen.",
+    "end": "Kopf knapp über dem Boden vor den Händen, Ellbogen etwa 80° und nach hinten gerichtet, Po weiter oben, Beine gestreckt.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Der Oberkörper senkt sich schräg nach vorn, die Beine kippen um die Fußballen mit. Hände und Füße bleiben am Platz."
    }
   },
   "bodendruecken": {
@@ -580,6 +654,39 @@
     "moving": "Der ganze Körper bewegt sich senkrecht nach oben. Hände bleiben fest an der Stange, Rumpf und Beine bleiben gerade."
    }
   },
+  "tischrudern": {
+   "name": "Tischrudern",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Bizeps"
+   ],
+   "places": [
+    "home"
+   ],
+   "equipment": "Schwerer, standfester Tisch",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Nimm nur einen schweren, standfesten Tisch. Kein Glas-, Klapp- oder Ausziehtisch. Zieh vorher kräftig an der Kante: Er darf nicht kippen oder rutschen, und die Platte muss fest sein.",
+    "Leg dich darunter, die Brust unter der Kante. Greif die Kante schulterbreit, nah an den Tischbeinen.",
+    "Spanne Bauch und Po an und zieh die Brust zur Kante. Der Körper bleibt gerade.",
+    "Lass dich langsam ab. Zu schwer? Knie beugen und die Füße aufstellen."
+   ],
+   "mistake": "Die Hüfte hängt durch.",
+   "figure": {
+    "view": "side",
+    "posture": "supine",
+    "start": "Rückenlage unter dem Tisch, Kopf links vor der Kante, Hände an der Tischkante, Arme fast gestreckt. Körper gerade knapp über dem Boden, Fersen am Boden.",
+    "end": "Brust an der Tischkante, Ellbogen etwa 40° neben dem Rumpf, Körper weiter gerade von der Schulter bis zur Ferse.",
+    "props": [
+     "table"
+    ],
+    "moving": "Der gerade Körper dreht sich um die Fersen nach oben. Hände und Fersen bleiben am Platz, der Tisch steht still."
+   }
+  },
   "bizepscurls": {
    "name": "Bizepscurls",
    "group": "pull",
@@ -687,6 +794,7 @@
     "Schultern"
    ],
    "places": [
+    "gym",
     "home"
    ],
    "equipment": "Zwei Kurzhanteln",
@@ -719,6 +827,7 @@
     "Brust"
    ],
    "places": [
+    "gym",
     "home"
    ],
    "equipment": "Eine Kurzhantel, Matte",
@@ -752,6 +861,7 @@
     "Schultern"
    ],
    "places": [
+    "gym",
     "home"
    ],
    "equipment": "Matte",
@@ -774,6 +884,41 @@
      "mat"
     ],
     "moving": "Oberkörper und Arme heben sich gemeinsam wenig an. Becken und Beine bleiben am Boden."
+   }
+  },
+  "rueckenstrecken": {
+   "name": "Rückenstrecken",
+   "group": "pull",
+   "muscles": [
+    "Rücken",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Bauch, Arme neben dem Körper, Blick zum Boden.",
+    "Spanne den Po an und hebe die Brust langsam wenige Zentimeter an. Die Füße bleiben am Boden.",
+    "Halte oben zwei Sekunden und senke langsam ab, ohne Schwung.",
+    "Der Nacken bleibt lang. Hör auf, wenn es im Rücken schmerzt."
+   ],
+   "mistake": "Mit Schwung hochreißen oder den Kopf in den Nacken nehmen.",
+   "figure": {
+    "view": "side",
+    "posture": "prone",
+    "start": "Bauchlage, Beine gestreckt am Boden, Arme gestreckt neben dem Körper, Gesicht knapp über der Matte.",
+    "end": "Brust angehoben, oberer Rücken etwa 30° zum Boden, Hände neben der Hüfte in der Luft, Nacken lang, Blick schräg zum Boden.",
+    "props": [
+     "mat"
+    ],
+    "moving": "Nur der Oberkörper hebt und senkt sich, die Arme gehen mit. Becken, Beine und Füße bleiben am Boden."
    }
   },
   "face-pulls": {
@@ -975,6 +1120,39 @@
     "moving": "Knie und Hüfte beugen gemeinsam. Füße, Arme und Hantel bleiben relativ zum Oberkörper gleich."
    }
   },
+  "kniebeugen": {
+   "name": "Kniebeugen ohne Gewicht",
+   "group": "legs",
+   "muscles": [
+    "Quadrizeps",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Keine Geräte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell dich etwa schulterbreit hin, Fußspitzen leicht nach außen.",
+    "Schieb die Hüfte nach hinten unten und streck die Arme zum Ausgleich nach vorn.",
+    "Geh so tief, wie die Fersen am Boden bleiben, und steh wieder ganz auf.",
+    "Zu schwer? Setz dich auf einen festen Stuhl und steh wieder auf."
+   ],
+   "mistake": "Die Fersen heben ab oder die Knie fallen nach innen.",
+   "figure": {
+    "view": "side",
+    "posture": "standing",
+    "start": "Aufrechter Stand, Knie fast gestreckt, Arme hängen neben dem Körper, Hände leer.",
+    "end": "Oberschenkel etwa waagerecht, Oberkörper leicht vorgeneigt, Arme waagerecht nach vorn gestreckt, Füße flach am Boden.",
+    "props": [],
+    "moving": "Die Hüfte senkt sich nach hinten unten, gleichzeitig heben sich die Arme nach vorn. Füße bleiben am Platz."
+   }
+  },
   "rumaenisches-kreuzheben-kurzhanteln": {
    "name": "Rumänisches Kreuzheben (Kurzhanteln)",
    "group": "legs",
@@ -1086,6 +1264,7 @@
     "Beinbeuger"
    ],
    "places": [
+    "gym",
     "home"
    ],
    "equipment": "Sofa oder Stuhl an der Wand, optional zwei Kurzhanteln",
@@ -1119,6 +1298,7 @@
     "Beinbeuger"
    ],
    "places": [
+    "gym",
     "home"
    ],
    "equipment": "Matte",
@@ -1283,6 +1463,7 @@
     "Waden"
    ],
    "places": [
+    "gym",
     "home",
     "office"
    ],
@@ -5900,6 +6081,4000 @@
        ],
        "rest": 45,
        "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-ganzkoerper-klassiker",
+   "name": "Ganzkörper Klassiker",
+   "for": "all",
+   "place": "gym",
+   "type": "fullbody",
+   "days_per_week": 2,
+   "summary": "Zwei große Tage mit den klassischen Grundübungen. Ideal, wenn du zweimal pro Woche Zeit hast. Wer dreimal kann, wechselt A, B, A und in der nächsten Woche B, A, B.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Klassiker A",
+     "minutes": 55,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 4,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 180,
+       "hint": "Sicherungsablagen knapp unter der tiefsten Position einstellen. Zum Üben erst nur die leere Stange.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "bankdruecken",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Allein nur mit Sicherungsablagen. Leere Stange noch zu schwer? Nimm die Kurzhanteln.",
+       "optional": false,
+       "alternative": "kurzhantel-bankdruecken"
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Klassiker B",
+     "minutes": 55,
+     "exercises": [
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Rücken gerade halten. Nur so tief gehen, wie das ohne Rundrücken klappt.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Bauch anspannen, nicht ins Hohlkreuz gehen.",
+       "optional": false,
+       "alternative": "schraegbank"
+      },
+      {
+       "exercise": "rudern",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "goblet-squat"
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-ganzkoerper-maschinen",
+   "name": "Maschinen & Kabel",
+   "for": "all",
+   "place": "gym",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Geführte Bewegungen an Maschinen und am Kabelzug, dazu Liegestütze und etwas Bauch. Leicht zu lernen und auch allein gut machbar. A und B im Wechsel.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Maschinen A",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 90,
+       "hint": "Nur so tief, wie das Becken am Polster bleibt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "breites-rudern"
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "crunches",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Maschinen B",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht einstellen und die Ellbogen hoch halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "reverse-crunches",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-ganzkoerper-30min",
+   "name": "Ganzkörper in 30 Min.",
+   "for": "all",
+   "place": "gym",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Vier Übungen, eine Bank, Kurzhanteln: Du musst nicht durchs ganze Gym laufen. A und B im Wechsel, gut für volle Tage.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "30 Minuten A",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 60,
+       "hint": "Ellbogen zwischen die Knie, Fersen bleiben am Boden.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "kurzhantel-bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten. Die Bank muss rutschfest stehen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "30 Minuten B",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "ausfallschritte",
+       "sets": 3,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 60,
+       "hint": "Erst ohne Hanteln.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "schraegbank"
+      },
+      {
+       "exercise": "vorgebeugtes-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Rücken gerade halten. Strengt der untere Rücken an, nimm die Alternative.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-ganzkoerper-hantel",
+   "name": "Körpergewicht & Hantel",
+   "for": "all",
+   "place": "home",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Dein Körper macht die Hauptarbeit, eine Hantel und ein schwerer, standfester Tisch helfen bei Rücken und Hüfte. Du brauchst immer nur eine Hantel; zu zweit kann also jeder eine nehmen.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Körper & Hantel A",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 3,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 90,
+       "hint": "Ohne Hanteln. Zu leicht: 3 Sekunden absenken, unten kurz halten.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Hände höher stellen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten, langsam absenken. Lieber weniger Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: beide Füße aufstellen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "bizepscurl-beidhaendig",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Körper & Hantel B",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "einbeiniges-kreuzheben",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "Erst ohne Hantel die Balance üben. Die Hand an der Wand hilft.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 75,
+       "hint": "Noch zu schwer: Hände an die Wand. Zu leicht: niedrigere Kante.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "tischrudern",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 75,
+       "hint": "Zu schwer: Knie beugen, Füße aufstellen. Kein standfester Tisch: Tausche gegen einarmiges Rudern.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "kniebeugen",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "Fersen bleiben am Boden. Zu leicht: 3 Sekunden absenken, unten kurz halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-ganzkoerper-20min",
+   "name": "20-Minuten-Training",
+   "for": "all",
+   "place": "home",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Drei Übungen pro Tag, fast alles mit dem eigenen Körper. Nur zum Rudern brauchst du Hanteln (meist reicht eine) und an einem Tag einen schweren, standfesten Tisch. Besser kurz und regelmäßig als lang und selten.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "20 Minuten A",
+     "minutes": 20,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Hände höher stellen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "kniebeugen",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "Fersen bleiben am Boden. Zu leicht: 3 Sekunden absenken, unten kurz halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 30,
+       "hint": "Oben 1 Sekunde halten, langsam absenken. Lieber weniger Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "20 Minuten B",
+     "minutes": 20,
+     "exercises": [
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 45,
+       "hint": "Noch zu schwer: Hände an die Wand. Zu leicht: niedrigere Kante.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger-handtuch",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 45,
+       "hint": "Am Anfang nur ausschieben und das Becken danach ablegen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "20 Minuten C",
+     "minutes": 20,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Hände höher stellen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "tischrudern",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie beugen, Füße aufstellen. Kein standfester Tisch: Tausche gegen vorgebeugtes Rudern.",
+       "optional": false,
+       "alternative": "vorgebeugtes-rudern"
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 2,
+       "reps": [
+        20,
+        60
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: etwas höher sitzen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-ganzkoerper-ohne",
+   "name": "Nur Körpergewicht",
+   "for": "all",
+   "place": "home",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Ganz ohne Hanteln: Matte, Wand, ein fester Stuhl, ein Handtuch und ein schwerer, standfester Tisch zum Rudern. Ohne passenden Tisch tauschst du Tischrudern gegen W-Heben; dann kommt der Rücken etwas zu kurz.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Körpergewicht A",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "kniebeugen",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "Fersen bleiben am Boden. Zu leicht: 3 Sekunden absenken, unten kurz halten.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Hände höher stellen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "tischrudern",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Knie beugen, Füße aufstellen. Kein standfester Tisch: Tausche gegen W-Heben.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "glute-bridge",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 45,
+       "hint": "Zu leicht: abwechselnd ein Bein.",
+       "optional": false,
+       "alternative": "einbeinige-glute-bridge"
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Körpergewicht B",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 90,
+       "hint": "Ohne Hanteln, anders als im Bild. Zu leicht: 3 Sekunden absenken, unten kurz halten.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "pike-liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: nur ein Stück absenken. Alternativ gehen erhöhte Liegestütze.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "beinbeuger-handtuch",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 75,
+       "hint": "Am Anfang nur ausschieben und das Becken danach ablegen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "rueckenstrecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Ohne Schwung, oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "mountain-climbers",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Körpergewicht C",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 4,
+       "reps": [
+        4,
+        10
+       ],
+       "rest": 90,
+       "hint": "Heute besonders langsam: 4 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 3,
+       "reps": [
+        20,
+        60
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: etwas höher sitzen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: beide Füße aufstellen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "tischrudern",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Knie beugen, Füße aufstellen. Kein standfester Tisch: Tausche gegen W-Heben.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 30,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-buero-ganzkoerper-mittag",
+   "name": "Mittagspause",
+   "for": "all",
+   "place": "office",
+   "type": "fullbody",
+   "days_per_week": 3,
+   "summary": "Kurzer Ganzkörpertag an den Geräten im Büro. Kein langes Aufbauen, kurze Pausen, rechtzeitig zurück am Platz. A und B im Wechsel.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Mittagspause A",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "squats"
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Mittagspause B",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Bauch anspannen, nicht ins Hohlkreuz gehen.",
+       "optional": false,
+       "alternative": "schraegbank"
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "breites-rudern"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Oben kurz halten, langsam absenken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-push-brust",
+   "name": "Push: Brust-Fokus",
+   "for": "all",
+   "place": "gym",
+   "type": "push",
+   "days_per_week": 2,
+   "summary": "Ein schwerer und ein lockerer Brusttag für alle, die schon regelmäßig trainieren. Kombiniere den Plan mit „Pull: Rückendicke“ und einem Beine-Plan. Wird es zu viel, reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "schwer",
+     "name": "Brust schwer",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "bankdruecken",
+       "sets": 4,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 150,
+       "hint": "Allein nur mit Sicherungsablagen. Leere Stange noch zu schwer? Nimm die Kurzhanteln.",
+       "optional": false,
+       "alternative": "kurzhantel-bankdruecken"
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorne kurz zusammendrücken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "volumen",
+     "name": "Brust Volumen",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "schraegbank",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kurzhantel-bankdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 90,
+       "hint": "Unten kurz halten, ohne abzulegen.",
+       "optional": false,
+       "alternative": "butterfly"
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Ellbogen zeigen nach vorn.",
+       "optional": false,
+       "alternative": "trizepsdruecken"
+      },
+      {
+       "exercise": "liegestuetze",
+       "sets": 2,
+       "reps": [
+        6,
+        20
+       ],
+       "rest": 75,
+       "hint": "Zum Abschluss. Hör auf, bevor die Technik leidet.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-push-schultern",
+   "name": "Push: Schulter-Fokus",
+   "for": "all",
+   "place": "gym",
+   "type": "push",
+   "days_per_week": 2,
+   "summary": "Mehr Arbeit für die Schultern, auch hinten durch Face Pulls. Kombiniere den Plan mit „Pull: Rückenbreite“ und einem Beine-Plan. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "schwer",
+     "name": "Schultern schwer",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "schulterdruecken",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Bauch anspannen, nicht ins Hohlkreuz gehen.",
+       "optional": false,
+       "alternative": "schraegbank"
+      },
+      {
+       "exercise": "kurzhantel-bankdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "butterfly"
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 4,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht einstellen und die Ellbogen hoch halten.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "volumen",
+     "name": "Schultern Volumen",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 4,
+       "reps": [
+        15,
+        20
+       ],
+       "rest": 45,
+       "hint": "Leichter als am schweren Tag, langsam absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Ellbogen zeigen nach vorn.",
+       "optional": false,
+       "alternative": "trizepsdruecken"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-buero-push-30min",
+   "name": "Push in 30 Minuten",
+   "for": "all",
+   "place": "office",
+   "type": "push",
+   "days_per_week": 2,
+   "summary": "Zwei kurze Push-Tage für die Pause, mit Langhantel und Kurzhanteln. Dazu passen „Klimmzug-Aufbau“ und „Beine an Geräten“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Push kurz A",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "bankdruecken",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Allein nur mit Sicherungsablagen. Leere Stange noch zu schwer? Nimm erhöhte Liegestütze.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Bauch anspannen, nicht ins Hohlkreuz gehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 45,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Push kurz B",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "liegestuetze"
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Vorne kurz zusammendrücken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 45,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-push-hantel",
+   "name": "Push: Körper & Hantel",
+   "for": "all",
+   "place": "home",
+   "type": "push",
+   "days_per_week": 2,
+   "summary": "Verschiedene Liegestütze tragen den Plan, Hanteln ergänzen Brust und Trizeps. Kombiniere den Plan mit „Pull: Körper & Hantel“ und „Beine: Körper & Hantel“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "kraft",
+     "name": "Liegestütz-Kraft",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 4,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Hände höher stellen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "pike-liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: nur ein Stück absenken. Alternativ geht Schulterdrücken mit einer Hantel.",
+       "optional": false,
+       "alternative": "schulterdruecken-eine-hantel"
+      },
+      {
+       "exercise": "bodendruecken",
+       "sets": 2,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 75,
+       "hint": "Zu schwer: Tausche gegen die Variante mit einer Hantel.",
+       "optional": false,
+       "alternative": "enges-bodendruecken"
+      },
+      {
+       "exercise": "mountain-climbers",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "ausdauer",
+     "name": "Liegestütz-Ausdauer",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "enge-liegestuetze",
+       "sets": 3,
+       "reps": [
+        4,
+        10
+       ],
+       "rest": 90,
+       "hint": "Langsam und sauber. Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": "liegestuetze"
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 60,
+       "hint": "Ruhiges Tempo, der Körper bleibt gerade.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: enges Bodendrücken ist leichter.",
+       "optional": false,
+       "alternative": "enges-bodendruecken"
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-ueberall-push-liegestuetz",
+   "name": "Liegestütz-Aufbau",
+   "for": "all",
+   "place": "any",
+   "type": "push",
+   "days_per_week": 3,
+   "summary": "Drei kurze Liegestütz-Tage ohne Gewichte, mit je einem Tag Pause dazwischen. Mach unbedingt einen Pull- und einen Beine-Plan dazu. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "langsam",
+     "name": "Liegestütz langsam",
+     "minutes": 25,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 5,
+       "reps": [
+        3,
+        8
+       ],
+       "rest": 90,
+       "hint": "4 Sekunden absenken, unten kurz halten. Zu schwer: Hände höher stellen.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "plank",
+       "sets": 3,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "viele",
+     "name": "Viele Wiederholungen",
+     "minutes": 25,
+     "exercises": [
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 4,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 60,
+       "hint": "So hoch greifen, dass 10 saubere Wiederholungen klappen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "mountain-climbers",
+       "sets": 3,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "reverse-crunches",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "mix",
+     "name": "Liegestütz-Mix",
+     "minutes": 25,
+     "exercises": [
+      {
+       "exercise": "pike-liegestuetze",
+       "sets": 3,
+       "reps": [
+        4,
+        10
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: nur ein Stück absenken. Alternativ gehen normale Liegestütze.",
+       "optional": false,
+       "alternative": "liegestuetze"
+      },
+      {
+       "exercise": "enge-liegestuetze",
+       "sets": 2,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "crunches",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-pull-breite",
+   "name": "Pull: Rückenbreite",
+   "for": "all",
+   "place": "gym",
+   "type": "pull",
+   "days_per_week": 2,
+   "summary": "Viel Ziehen von oben für einen breiten Rücken, dazu Rudern und Bizeps. Kombiniere den Plan mit „Push: Schulter-Fokus“ und einem Beine-Plan. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "latzug",
+     "name": "Latzug schwer",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Brust raus, Ellbogen nach unten ziehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten, langsam absenken. Lieber weniger Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": "rudern"
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht einstellen und die Ellbogen hoch halten.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "klimmzug",
+     "name": "Klimmzug-Tag",
+     "minutes": 45,
+     "exercises": [
+      {
+       "exercise": "klimmzuege",
+       "sets": 3,
+       "reps": [
+        3,
+        8
+       ],
+       "rest": 150,
+       "hint": "Auch einzelne saubere zählen. Klappt noch keiner? Überspringe sie.",
+       "optional": true,
+       "alternative": null
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "rudern"
+      },
+      {
+       "exercise": "ueberzuege",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Nur so weit absenken, wie der untere Rücken am Boden bleibt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-pull-dicke",
+   "name": "Pull: Rückendicke",
+   "for": "all",
+   "place": "gym",
+   "type": "pull",
+   "days_per_week": 2,
+   "summary": "Rudern für die Rückenmitte: ein Tag am Kabel, ein Tag mit Hanteln. Kombiniere den Plan mit „Push: Brust-Fokus“ und einem Beine-Plan. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "kabel",
+     "name": "Rudern am Kabel",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "rudern",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Oberkörper bleibt ruhig, hinten kurz halten.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "latzug",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht einstellen und die Ellbogen hoch halten.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "hanteln",
+     "name": "Rudern mit Hanteln",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "vorgebeugtes-rudern",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Rücken gerade halten. Strengt der untere Rücken an, nimm die Alternative.",
+       "optional": false,
+       "alternative": "rudern"
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leichter als sonst: Der Rücken ist schon müde.",
+       "optional": false,
+       "alternative": "breites-rudern"
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": "face-pulls"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-pull-hantel",
+   "name": "Pull: Körper & Hantel",
+   "for": "all",
+   "place": "home",
+   "type": "pull",
+   "days_per_week": 2,
+   "summary": "Du ruderst einen Tag mit der Hantel und einen Tag an einem schweren, standfesten Tisch; ohne passenden Tisch gehen auch dort die Hanteln. Passt zu „Push: Körper & Hantel“ und „Beine: Körper & Hantel“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "einarmig",
+     "name": "Einarmig rudern",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 4,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten, langsam absenken. Lieber weniger Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Blick zum Boden, oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurl-beidhaendig",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beidarmig",
+     "name": "Beidarmig rudern",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "tischrudern",
+       "sets": 4,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Knie beugen, Füße aufstellen. Kein standfester Tisch: Tausche gegen vorgebeugtes Rudern.",
+       "optional": false,
+       "alternative": "vorgebeugtes-rudern"
+      },
+      {
+       "exercise": "ueberzuege",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "Nur so weit absenken, wie der untere Rücken am Boden bleibt.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 75,
+       "hint": "Unter 5 sauberen Wiederholungen: beide Hände an eine Hantel.",
+       "optional": false,
+       "alternative": "bizepscurl-beidhaendig"
+      },
+      {
+       "exercise": "rueckenstrecken",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "Ohne Schwung, oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-buero-pull-klimmzug",
+   "name": "Klimmzug-Aufbau",
+   "for": "all",
+   "place": "office",
+   "type": "pull",
+   "days_per_week": 2,
+   "summary": "Schritt für Schritt zu mehr Klimmzügen, auch wenn noch keiner klappt. Dazu passen „Push in 30 Minuten“ und „Beine an Geräten“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "klimmzug",
+     "name": "Klimmzüge üben",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "klimmzuege",
+       "sets": 3,
+       "reps": [
+        2,
+        8
+       ],
+       "rest": 150,
+       "hint": "Auch einzelne saubere zählen. Klappt noch keiner? Überspringe sie.",
+       "optional": true,
+       "alternative": null
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "breites-rudern"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 3,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Körperspannung hilft dir auch an der Stange.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "latzug",
+     "name": "Latzug für Klimmzüge",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 4,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 120,
+       "hint": "Wie beim Klimmzug: erst die Schulterblätter nach unten, dann ziehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "rudern"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 75,
+       "hint": "Ohne Schwung, langsam absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "reverse-crunches",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-beine-quadrizeps",
+   "name": "Beine: Quadrizeps-Fokus",
+   "for": "all",
+   "place": "gym",
+   "type": "legs",
+   "days_per_week": 2,
+   "summary": "Mehr Arbeit für die vorderen Oberschenkel, für alle, die schon regelmäßig trainieren. Kombiniere den Plan mit einem Push- und einem Pull-Plan. Wird es zu viel, reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "squats",
+     "name": "Squat-Tag",
+     "minutes": 50,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 180,
+       "hint": "Sicherungsablagen knapp unter der tiefsten Position einstellen. Zum Üben erst nur die leere Stange.",
+       "optional": false,
+       "alternative": "goblet-squat"
+      },
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Nur so tief, wie das Becken am Polster bleibt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Oben kurz halten, langsam absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "einbeinig",
+     "name": "Einbeinig & Strecker",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Hinteren Fuß auf eine Flachbank legen. Erst ohne Hanteln.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Rücken gerade halten. Nur so tief gehen, wie das ohne Rundrücken klappt.",
+       "optional": false,
+       "alternative": "beinbeuger"
+      },
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 75,
+       "hint": "3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 30,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-beine-po",
+   "name": "Po & Beinbeuger",
+   "for": "all",
+   "place": "gym",
+   "type": "legs",
+   "days_per_week": 2,
+   "summary": "Mehr Arbeit für Po und Beinrückseite, mit Kreuzheben und Hüftheben. Kombiniere den Plan mit einem Push- und einem Pull-Plan. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "kreuzheben",
+     "name": "Kreuzheben & Po",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Rücken gerade halten. Nur so tief gehen, wie das ohne Rundrücken klappt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Oben 1 Sekunde halten. Die Bank muss rutschfest stehen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "ausfallschritte",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Großer Schritt nach hinten, Oberkörper leicht vor.",
+       "optional": false,
+       "alternative": "bulgarische-split-squats"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beinpresse",
+     "name": "Beinpresse & Po",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 120,
+       "hint": "Füße etwas höher auf die Platte: So arbeitet der Po mehr.",
+       "optional": false,
+       "alternative": "goblet-squat"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Langsam zurücklassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 60,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-beine-hantel",
+   "name": "Beine: Körper & Hantel",
+   "for": "all",
+   "place": "home",
+   "type": "legs",
+   "days_per_week": 2,
+   "summary": "Die meisten Übungen gehen ohne Gewicht, einbeinig wird es trotzdem anstrengend. Kombiniere den Plan mit „Push: Körper & Hantel“ und „Pull: Körper & Hantel“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "knie",
+     "name": "Kniebeugen-Tag",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 3,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 90,
+       "hint": "Erst ohne Hanteln. Zu leicht: langsam absenken oder Hanteln dazunehmen.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 75,
+       "hint": "Rücken gerade halten. Zu schwer: Hüftheben mit einer Hantel.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "goblet-squat",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 75,
+       "hint": "Zu schwer: Tausche gegen Kniebeugen ohne Gewicht. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "kniebeugen"
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 2,
+       "reps": [
+        20,
+        60
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: etwas höher sitzen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 30,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "huefte",
+     "name": "Hüft-Tag",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "einbeiniges-kreuzheben",
+       "sets": 3,
+       "reps": [
+        6,
+        12
+       ],
+       "rest": 75,
+       "hint": "Erst ohne Hantel die Balance üben. Die Hand an der Wand hilft.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "ausfallschritte",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Erst ohne Hanteln, bei Bedarf an der Wand abstützen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger-handtuch",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 75,
+       "hint": "Am Anfang nur ausschieben und das Becken danach ablegen.",
+       "optional": false,
+       "alternative": "einbeinige-glute-bridge"
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 3,
+       "reps": [
+        15,
+        25
+       ],
+       "rest": 45,
+       "hint": "Ohne Hanteln oder langsamer: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-beine-ohne",
+   "name": "Beine ohne Geräte",
+   "for": "all",
+   "place": "home",
+   "type": "legs",
+   "days_per_week": 2,
+   "summary": "Beine und Po ohne Hanteln, mit Matte, Wand, festem Stuhl und Handtuch. Kombiniere den Plan mit „Liegestütz-Aufbau“ und „Pull: Körper & Hantel“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "kraft",
+     "name": "Beine Kraft",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "bulgarische-split-squats",
+       "sets": 4,
+       "reps": [
+        6,
+        15
+       ],
+       "rest": 90,
+       "hint": "Ohne Hanteln, anders als im Bild. Zu leicht: 3 Sekunden absenken, unten kurz halten.",
+       "optional": false,
+       "alternative": "ausfallschritte"
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: beide Füße aufstellen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 3,
+       "reps": [
+        20,
+        60
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: etwas höher sitzen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 3,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 30,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "ausdauer",
+     "name": "Beine Ausdauer",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "kniebeugen",
+       "sets": 4,
+       "reps": [
+        15,
+        25
+       ],
+       "rest": 60,
+       "hint": "Ruhiges Tempo. Fersen bleiben am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger-handtuch",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 75,
+       "hint": "Am Anfang nur ausschieben und das Becken danach ablegen.",
+       "optional": false,
+       "alternative": "einbeinige-glute-bridge"
+      },
+      {
+       "exercise": "glute-bridge",
+       "sets": 3,
+       "reps": [
+        15,
+        25
+       ],
+       "rest": 45,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 3,
+       "reps": [
+        15,
+        25
+       ],
+       "rest": 45,
+       "hint": "Ohne Hanteln, oben 1 Sekunde halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-buero-beine-geraete",
+   "name": "Beine an Geräten",
+   "for": "all",
+   "place": "office",
+   "type": "legs",
+   "days_per_week": 2,
+   "summary": "Ein Tag an der Beinpresse, ein Tag mit der Langhantel. Dazu passen „Push in 30 Minuten“ und „Klimmzug-Aufbau“. Für den Einstieg reicht aus jedem der drei Pläne ein Tag pro Woche.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "beinpresse",
+     "name": "Beinpressen-Tag",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Nur so tief, wie das Becken am Polster bleibt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "Oben kurz halten, langsam absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeiniges-wadenheben",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 30,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "crunches",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "langhantel",
+     "name": "Langhantel-Tag",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 150,
+       "hint": "Sicherungsablagen knapp unter der tiefsten Position einstellen. Zum Üben erst nur die leere Stange.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 75,
+       "hint": "Langsam zurücklassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-split-6tage",
+   "name": "6-Tage-Split",
+   "for": "all",
+   "place": "gym",
+   "type": "split",
+   "days_per_week": 6,
+   "summary": "Push, Pull und Beine zweimal pro Woche, dafür kürzere Einheiten. Am siebten Tag ist Pause. Für alle, die schon regelmäßig trainieren; mit weniger Zeit machst du die Tage einfach der Reihe nach.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "push-a",
+     "name": "Push A",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "bankdruecken",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 120,
+       "hint": "Allein nur mit Sicherungsablagen. Leere Stange noch zu schwer? Nimm die Kurzhanteln.",
+       "optional": false,
+       "alternative": "kurzhantel-bankdruecken"
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Bauch anspannen, nicht ins Hohlkreuz gehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "pull-a",
+     "name": "Pull A",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "rudern",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 90,
+       "hint": "Oberkörper bleibt ruhig, hinten kurz halten.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "latzug",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht einstellen und die Ellbogen hoch halten.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine-a",
+     "name": "Beine A",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "squats",
+       "sets": 4,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 150,
+       "hint": "Sicherungsablagen knapp unter der tiefsten Position einstellen. Zum Üben erst nur die leere Stange.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 3,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "push-b",
+     "name": "Push B",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "schraegbank",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegestuetze",
+       "sets": 2,
+       "reps": [
+        6,
+        20
+       ],
+       "rest": 75,
+       "hint": "Zu schwer: Hände höher stellen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "erhoehte-liegestuetze"
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 4,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 45,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Ellbogen zeigen nach vorn.",
+       "optional": false,
+       "alternative": "trizepsdruecken"
+      }
+     ]
+    },
+    {
+     "key": "pull-b",
+     "name": "Pull B",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Brust raus, Ellbogen nach unten ziehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 3,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "rudern"
+      },
+      {
+       "exercise": "einarmiges-rudern",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "Oben 1 Sekunde halten, langsam absenken. Lieber weniger Wiederholungen als Schwung.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine-b",
+     "name": "Beine B",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Rücken gerade halten. Nur so tief gehen, wie das ohne Rundrücken klappt.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "beinpresse",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 90,
+       "hint": "Nur so tief, wie das Becken am Polster bleibt.",
+       "optional": false,
+       "alternative": "goblet-squat"
+      },
+      {
+       "exercise": "ausfallschritte",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Erst ohne Hanteln.",
+       "optional": false,
+       "alternative": "bulgarische-split-squats"
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dead-bug",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-gym-split-plus",
+   "name": "3er-Split Plus",
+   "for": "all",
+   "place": "gym",
+   "type": "split",
+   "days_per_week": 4,
+   "summary": "Push, Pull und Beine, dazu ein leichterer Ganzkörpertag. So kommt jede große Muskelgruppe zweimal pro Woche dran, mit nur vier Terminen.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Push",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "kurzhantel-bankdruecken",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "bankdruecken"
+      },
+      {
+       "exercise": "schraegbank",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitheben",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht anfangen und ohne Schwung heben. Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "mountain-climbers",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Pull",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "latzug",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Brust raus, Ellbogen nach unten ziehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rudern",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "face-pulls",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 60,
+       "hint": "Leicht einstellen und die Ellbogen hoch halten.",
+       "optional": false,
+       "alternative": "w-heben"
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Beine",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "beinpresse",
+       "sets": 4,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 120,
+       "hint": "Nur so tief, wie das Becken am Polster bleibt.",
+       "optional": false,
+       "alternative": "squats"
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 90,
+       "hint": "Rücken gerade halten. Nur so tief gehen, wie das ohne Rundrücken klappt.",
+       "optional": false,
+       "alternative": "hueftheben"
+      },
+      {
+       "exercise": "beinstrecker",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinbeuger",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 2,
+       "reps": [
+        12,
+        20
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "ganzkoerper",
+     "name": "Ganzkörper leicht",
+     "minutes": 30,
+     "exercises": [
+      {
+       "exercise": "goblet-squat",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "Ellbogen zwischen die Knie, Fersen bleiben am Boden.",
+       "optional": false,
+       "alternative": "beinpresse"
+      },
+      {
+       "exercise": "butterfly",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "kurzhantel-bankdruecken"
+      },
+      {
+       "exercise": "breites-rudern",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": "rudern"
+      },
+      {
+       "exercise": "hueftheben",
+       "sets": 2,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 60,
+       "hint": "Oben 1 Sekunde halten. Die Bank muss rutschfest stehen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "schulterdruecken",
+       "sets": 2,
+       "reps": [
+        10,
+        12
+       ],
+       "rest": 75,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "plank",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-split-hantel",
+   "name": "Split: Körper & Hantel",
+   "for": "all",
+   "place": "home",
+   "type": "split",
+   "days_per_week": 3,
+   "summary": "Push, Pull und Beine zuhause, meist mit dem eigenen Körper. Gerudert wird an einem schweren, standfesten Tisch; die Hanteln brauchst du vor allem für Arme und Hüfte.",
+   "start_phase": "Woche 1-2: bei jeder Übung einen Satz weniger als angegeben (mindestens einer) und etwa 4 Wiederholungen in Reserve. Ab Woche 3 die volle Satzzahl mit 2-3 in Reserve.",
+   "days": [
+    {
+     "key": "push",
+     "name": "Push zuhause",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Knie ablegen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "pike-liegestuetze",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: nur ein Stück absenken. Alternativ geht Schulterdrücken mit einer Hantel.",
+       "optional": false,
+       "alternative": "schulterdruecken-eine-hantel"
+      },
+      {
+       "exercise": "erhoehte-liegestuetze",
+       "sets": 3,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 60,
+       "hint": "Ruhiges Tempo, der Körper bleibt gerade.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "trizepsdruecken-ueber-kopf",
+       "sets": 2,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: enges Bodendrücken ist leichter.",
+       "optional": false,
+       "alternative": "enges-bodendruecken"
+      },
+      {
+       "exercise": "mountain-climbers",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "pull",
+     "name": "Pull zuhause",
+     "minutes": 35,
+     "exercises": [
+      {
+       "exercise": "tischrudern",
+       "sets": 4,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 90,
+       "hint": "Zu schwer: Knie beugen, Füße aufstellen. Kein standfester Tisch: Tausche gegen einarmiges Rudern.",
+       "optional": false,
+       "alternative": "einarmiges-rudern"
+      },
+      {
+       "exercise": "w-heben",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "Blick zum Boden, oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bizepscurls",
+       "sets": 3,
+       "reps": [
+        5,
+        12
+       ],
+       "rest": 75,
+       "hint": "Unter 5 sauberen Wiederholungen: beide Hände an eine Hantel.",
+       "optional": false,
+       "alternative": "bizepscurl-beidhaendig"
+      },
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitstuetz",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "beine",
+     "name": "Beine zuhause",
+     "minutes": 40,
+     "exercises": [
+      {
+       "exercise": "ausfallschritte",
+       "sets": 4,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 75,
+       "hint": "Erst ohne Hanteln, bei Bedarf an der Wand abstützen. Zu leicht: 3 Sekunden absenken.",
+       "optional": false,
+       "alternative": "bulgarische-split-squats"
+      },
+      {
+       "exercise": "rumaenisches-kreuzheben-kurzhanteln",
+       "sets": 3,
+       "reps": [
+        8,
+        20
+       ],
+       "rest": 75,
+       "hint": "Rücken gerade halten. Zu schwer: einbeinig mit einer Hantel und der Hand an der Wand.",
+       "optional": false,
+       "alternative": "einbeiniges-kreuzheben"
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 3,
+       "reps": [
+        8,
+        15
+       ],
+       "rest": 45,
+       "hint": "Zu schwer: beide Füße aufstellen.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "wandsitz",
+       "sets": 2,
+       "reps": [
+        20,
+        60
+       ],
+       "rest": 60,
+       "hint": "Zu schwer: etwas höher sitzen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wadenheben",
+       "sets": 3,
+       "reps": [
+        15,
+        25
+       ],
+       "rest": 45,
+       "hint": "Ohne Hanteln oder langsamer: 3 Sekunden absenken.",
        "optional": false,
        "alternative": null
       }

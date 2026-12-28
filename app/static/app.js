@@ -98,7 +98,7 @@ function questCard(quest, date) {
   const amount = quest.kind === 'amount';
   const weekly = quest.period === 'week';
   const reached = weekly ? quest.count >= quest.target : quest.done;
-  const xp = weekly ? '+50 XP' : '+20 XP';
+  const xp = `+${quest.xp} XP`;
   const step = async (delta, button) => {
     if (busy) return;
     busy = true;
@@ -150,7 +150,7 @@ async function celebrate(card, id, date, key) {
   await new Promise((resolve) => setTimeout(resolve, 600));
 }
 
-const toNumber = (text) => (/^\s*\d+([.,]\d+)?\s*$/.test(text) ? Number(text.trim().replace(',', '.')) : NaN);
+export const toNumber = (text) => (/^\s*\d+([.,]\d+)?\s*$/.test(text) ? Number(text.trim().replace(',', '.')) : NaN);
 
 function editQuest(quest) {
   const field = (label, input) => h('label', {}, h('span', { class: 'mono' }, label), input);
@@ -182,13 +182,15 @@ function editQuest(quest) {
   };
   kind.onchange = period.onchange = sync;
   sync();
+  const supplement = h('input', { type: 'checkbox' });
+  supplement.checked = !!quest?.supplement;
   const error = h('p', { class: 'error', role: 'alert' });
 
   const save = once(async () => {
     const amount = kind.value === 'amount';
     const weekly = period.value === 'week';
     const body = {
-      name: name.value, kind: kind.value, period: period.value, today: today(),
+      name: name.value, kind: kind.value, period: period.value, today: today(), supplement: supplement.checked,
       target: amount ? toNumber(target.value) : weekly ? Number(times.value) : 1,
       unit: (amount ? unit : note).value.trim(),
       steps: amount ? steps.value.trim().split(/\s+/).map(toNumber) : [],
@@ -218,7 +220,8 @@ function editQuest(quest) {
   const dialog = modal('sheet',
     h('form', { onsubmit: (e) => { e.preventDefault(); save(); }, novalidate: true },
       h('h2', {}, quest ? 'Quest bearbeiten' : 'Neue Quest'),
-      field('Name', name), field('Häufigkeit', period), kindField, weekFields, checkFields, amountFields, error,
+      field('Name', name), field('Häufigkeit', period), kindField, weekFields, checkFields, amountFields,
+      h('label', { class: 'checkline' }, supplement, h('span', {}, 'Supplement (5 XP)')), error,
       h('div', { class: 'row end' },
         quest && h('button', { type: 'button', class: 'btn danger push-left', onclick: remove }, 'Löschen'),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => dialog.close() }, 'Abbrechen'),

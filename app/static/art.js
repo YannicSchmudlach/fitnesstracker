@@ -121,7 +121,7 @@ const rim = `stroke="${RIM}" stroke-width="1.6"`;
 // Gliedmaßen: erst breit in Randfarbe, dann schmaler darüber, das gibt die Lichtkante.
 const limb = (d, width) => line(d, RIM, width + 3) + line(d, MID, width);
 
-// Dose mit Kapseln, die Farbe unterscheidet Omega 3, D3 und B12.
+// Dose mit Kapseln, die Farbe unterscheidet Omega 3, D3, B12 und Eisen.
 const capsule = (x, y, turn, color) => `<g transform="translate(${x} ${y}) rotate(${turn})">
   ${rounded(-25, -10, 50, 20, 10, color, rim)}${shape('M0 -10H15a10 10 0 010 20H0z', '#f3ead9')}${line('M-15 -4H-5', '#fff6e8', 2.5)}</g>`;
 const capsules = (color) => `${rounded(58, 34, 74, 108, 12, INK, rim)}${rounded(54, 14, 82, 24, 5, MID, rim)}${line('M66 20V32M78 20V32M90 20V32M102 20V32M114 20V32M125 20V32', RIM, 1.6)}
@@ -132,6 +132,15 @@ const DETAILS = {
   omega: () => capsules('#e09a1f'),
   d3: () => capsules('#e8c23a'),
   b12: () => capsules('#c93a52'),
+  iron: () => capsules('#6d8ba6'),
+  // Läufer im Profil mit Fahrtlinien.
+  endurance: () => `${shape('M16 134H188L196 146H8z', MID, rim)}
+    ${limb('M92 88L64 108 32 98', 13)}${limb('M104 56L78 56 66 80', 8)}
+    ${limb('M93 86L108 52', 23)}
+    ${limb('M94 90L130 96 122 130', 15)}${limb('M108 60L130 78 150 62', 8)}
+    ${shape('M32 90L22 104 30 108 40 100z', '#f3ead9', rim)}${shape('M116 126H132L142 134H116z', '#f3ead9', rim)}
+    <circle cx="119" cy="33" r="12" fill="${SKIN}" ${rim}/>${shape('M108 38Q100 30 88 32Q98 24 106 25Q112 16 124 20Q134 24 131 34Q122 27 116 31z', INK, rim)}
+    ${line('M14 50h38M6 68h34M20 86h24M42 122h28', RIM, 2.5)}${shape('M148 20q7 10 7 14a7 7 0 01-14 0q0-4 7-14z', '#8ee8f0')}`,
   mobility: () => `${shape('M20 128H182L194 143H8z', MID, rim)}<circle cx="182" cy="135.500" r="8" fill="${SKIN}" ${rim}/><circle cx="182" cy="135.500" r="3" fill="${INK}"/>
     ${limb('M92 90L60 122 24 127', 14)}${limb('M92 90L136 92 142 126', 16)}
     ${limb('M92 92Q90 72 101 54', 24)}${limb('M100 56Q90 36 92 12', 8)}${limb('M106 58Q126 40 122 12', 8)}
@@ -178,11 +187,13 @@ const DETAILS = {
     ${shape('M101 126c-11-3-14-15-5-27 1 6 4 7 7 7-1-13 4-19 11-25-1 13 12 18 9 31-2 10-11 16-22 14z', '#ffd9a0')}`,
 };
 
-const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', mobility: '#c2417a', meditate: '#6a4fc4', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
-const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', mobility: 'stretch', meditate: 'lotus', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
+const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
+const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
 const kindOf = (q) => (/mobil|dehn|stretch|yoga/i.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'
   : /kreatin|creatin|protein|supplement/i.test(q.name) ? 'creatine'
+  : q.supplement && /(?<!\p{L})eisen/iu.test(q.name) ? 'iron' // nicht "reisen" oder "Eisen stemmen"
+  : /ausdauer|cardio|kardio|(?<!\p{L})(jogg|radfahr)|(?<!\p{L})(lauf|laufen|lauftraining|dauerlauf)(?!\p{L})/iu.test(q.name) ? 'endurance'
   : /omega/i.test(q.name) ? 'omega'
   : /b12/i.test(q.name) ? 'b12'
   : /d3|vitamin/i.test(q.name) ? 'd3'
@@ -202,6 +213,7 @@ export function questArt(quest) {
 // Liniensymbole in einheitlichem Stil, die Farbe kommt aus der Klasse.
 const ICONS = {
   stretch: 'M14.500 3a2 2 0 100 4 2 2 0 000-4zM13 9l-2 6 6 1v5M11 15l-4 5H3M7 4l6 5 7-1',
+  runner: 'M15 3a2 2 0 100 4 2 2 0 000-4zM13 8l-4 6 5 3-1 5M9 14l-2 4H3M12 9l-5 1-1 3M13 9l3 4h4',
   lotus: 'M12 3a2 2 0 100 4 2 2 0 000-4zM12 10v5M12 10l-5 3-2 4M12 10l5 3 2 4M7 20h10l-5-5z',
   flame: 'M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-2 1-4 2-5 0 2 1 3 2 3-1-4 0-7 2-9z',
   drop: 'M12 3c3 4 6 7.5 6 11a6 6 0 01-12 0c0-3.500 3-7 6-11z',

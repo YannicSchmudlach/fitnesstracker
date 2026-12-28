@@ -103,12 +103,14 @@ def register(body: logic.Register, request: Request, response: Response):
         key = logic.name_key(body.name)
         if con.execute("SELECT 1 FROM users WHERE name_key = ?", (key,)).fetchone():
             raise HTTPException(409, "Dieser Name ist schon vergeben")
-        user = db.insert(con, "users", {"name": body.name, "name_key": key, "password": hashed})
+        user = db.insert(con, "users", {"name": body.name, "name_key": key, "password": hashed, "person": body.person})
         if con.execute("SELECT count(*) FROM users").fetchone()[0] == 1:
             for table in db.USER_TABLES:
                 con.execute(f"UPDATE {table} SET user_id = ? WHERE user_id IS NULL", (user,))
         # Wer Daten aus Version 1 übernimmt, hat Kreatin und Wasser schon.
         defaults = logic.DEFAULT_QUESTS[2:] if db.rows(con, "quests", user) else logic.DEFAULT_QUESTS
+        if body.person == "f":
+            defaults = [*defaults, logic.IRON]
         for quest in defaults:
             add_default(con, user, quest)
         sign_in(con, request, response, user)
@@ -172,12 +174,12 @@ def get_day(user: User, date: logic.Day, today: logic.Day):
     return {
         **logic.summary(quests, entries, workouts, today),
         "quests": [
-            {**q, "value": values.get(q["id"], 0), "done": logic.is_done(q, values.get(q["id"], 0))}
+            {**q, "xp": logic.quest_xp(q), "value": values.get(q["id"], 0), "done": logic.is_done(q, values.get(q["id"], 0))}
             for q in active
             if not logic.is_weekly(q)
         ],
         "weekly": [
-            {**q, "done": values.get(q["id"], 0) >= 1, "count": ticks.count(q["id"])}
+            {**q, "xp": logic.quest_xp(q), "done": values.get(q["id"], 0) >= 1, "count": ticks.count(q["id"])}
             for q in active
             if logic.is_weekly(q)
         ],
@@ -229,8 +231,8 @@ def update_quest(user: User, quest_id: logic.Id, quest: logic.QuestIn):
             con.execute("UPDATE entries SET quest_id = ? WHERE quest_id = ? AND date >= ?", (new_id, quest_id, start))
             return {"id": new_id}
         con.execute(
-            "UPDATE quests SET name = ?, target = ?, unit = ?, steps = ? WHERE id = ?",
-            (quest.name, quest.target, quest.unit, json.dumps(quest.steps), quest_id),
+            "UPDATE quests SET name = ?, target = ?, unit = ?, steps = ?, supplement = ? WHERE id = ?",
+            (quest.name, quest.target, quest.unit, json.dumps(quest.steps), quest.supplement, quest_id),
         )
         return {"id": quest_id}
 
@@ -347,12 +349,30 @@ def delete_template(user: User, template_id: logic.Id):
 def get_progress(user: User, today: logic.Day):
     with db.connect() as con:
         quests, entries, workouts = load(con, user)
+        weights = db.rows(con, "weights", user)
     _, best, history = logic.records(workouts)
     return {
         **logic.summary(quests, entries, workouts, today),
         "records": sorted(best.values(), key=lambda r: r["name"].casefold()),
         "history": history,
+        "weights": weights,
     }
+
+
+@app.put("/api/weights", status_code=204)
+def save_weight(user: User, weight: logic.WeightIn):
+    with db.connect() as con:
+        con.execute(
+            "INSERT INTO weights(user_id, date, kg) VALUES(?, ?, ?) ON CONFLICT(user_id, date) DO UPDATE SET kg = excluded.kg",
+            (user, weight.date, weight.kg),
+        )
+
+
+@app.delete("/api/weights/{date}", status_code=204)
+def delete_weight(user: User, date: logic.Day):
+    with db.connect() as con:
+        if not con.execute("DELETE FROM weights WHERE user_id = ? AND date = ?", (user, date)).rowcount:
+            raise HTTPException(404, "Eintrag nicht gefunden")
 
 
 @app.get("/api/leaderboard")
@@ -438,8 +458,8 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        return {"app": "iron-arc", "version": 3, "active_plan": me["plan"], "person": me["person"]} | {
-            table: db.rows(con, table, user) for table in db.USER_TABLES
+        return {"app": "iron-arc", "version": 4, "active_plan": me["plan"], "person": me["person"]} | {
+            table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")
         }
 
 
@@ -454,6 +474,8 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
         ids = {}
         for sort, quest in enumerate(data["quests"]):  # Reihenfolge der Datei behalten
             old = quest.pop("id")
+            if backup.version < 4:
+                quest["supplement"] = quest["name"].casefold() in logic.SUPPLEMENT_NAMES
             ids[old] = db.insert(con, "quests", {**quest, "sort": sort, "user_id": user})
         for entry in data["entries"]:
             db.insert(con, "entries", {**entry, "quest_id": ids[entry["quest_id"]], "user_id": user})
@@ -466,6 +488,10 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
         for row in data["templates"]:
             del row["id"]
             db.insert(con, "templates", {**row, "user_id": user})
+        if data["weights"] is not None:  # ältere Backups lassen die Gewichte stehen
+            con.execute("DELETE FROM weights WHERE user_id = ?", (user,))
+            for row in data["weights"]:
+                db.insert(con, "weights", {**row, "user_id": user})
         active = plans.get(backup.active_plan, backup.active_plan if backup.active_plan in logic.BUILTIN_PLANS else None)
         con.execute("UPDATE users SET plan = ? WHERE id = ?", (active, user))
         if backup.version >= 3:
@@ -473,6 +499,11 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
         # Alte Backups kennen keine Wochen-Quests.
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])
+        # Vor Version 4 gab es kein Ausdauertraining, jedes Konto soll es behalten.
+        if backup.version < 4 and not any(
+            q["name"].casefold() == "ausdauertraining" and q["deleted_on"] is None for q in data["quests"]
+        ):
+            add_default(con, user, logic.ENDURANCE)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

@@ -57,12 +57,16 @@ Vom Nutzer festgelegt:
   Pull: Rudern, Latzug, breites Rudern, Bizepscurls, manchmal Klimmzüge. Beine: Beinbeuger, Beinstrecker, Squats/Beinpresse.
 - Dazu Übungen ohne Gewicht, z. B. für den Bauch.
 - Duo-Workout: Mann und Frau trainieren zusammen.
+- Größere Auswahl fertiger Pläne für alle (Ganzkörper, Push, Pull, Beine), Übungen vorgegeben, Gewichte stellt jeder
+  selbst ein.
+- Pläne für zuhause setzen vor allem auf das eigene Körpergewicht, dort gibt es nur zwei Hanteln à 10 kg.
 - Zu **jeder** Übung ein Beispielbild im Anime-Stil, die anstehende Übung wird gezeigt, am besten animiert.
 - Opus erstellt die Pläne, Sonnet baut sie ein, ein weiterer Opus prüft.
 
 Annahmen (von Claude, änderbar):
 - Erfahrung der Frau ist unbekannt, geplant wird wie für Einsteiger/Rückkehrer. Die Hanteln sind nicht verstellbar.
-- Pläne und Übungskatalog stehen als Daten in `app/plans.json`, nicht im Code. Körpermaße werden nicht gespeichert.
+- Pläne und Übungskatalog stehen als Daten in `app/plans.json`, nicht im Code. Die Pläne speichern keine Körpermaße.
+- Die Pläne für alle nutzen nur vorhandene Übungen aus dem Katalog.
 - Ein Plan hat Trainingstage. Der aktive Plan schlägt den nächsten Tag vor (der nach dem zuletzt gespeicherten).
 - Einstiegsphase: Bei fertigen Plänen ist in den ersten 14 Tagen jede Übung einen Satz kürzer (mindestens 1). Sie beginnt
   mit dem ersten Training des Plans und nach 28 oder mehr Tagen Pause erneut. Eigene Pläne haben keine Einstiegsphase.
@@ -75,11 +79,26 @@ Annahmen (von Claude, änderbar):
 - Eigene Übungen ohne Katalogeintrag bekommen ein neutrales Bild oder eines, das man aus dem Katalog auswählt.
 - Die Pläne sind allgemeine Vorschläge, keine medizinische Beratung; ein kurzer Hinweis steht in der App.
 
+## Umfang Version 4
+Vom Nutzer festgelegt:
+- Supplement „Eisen“ für die Frau. Neue Wochen-Quest „Ausdauertraining“, 2× pro Woche.
+- Supplements bringen nur noch 5 XP.
+- Eigenes Körpergewicht eintragen und den Verlauf über längere Zeit als Kurve sehen.
+- Fünf neue Übungen ohne Gewicht mit Bild: Kniebeuge, Tischrudern, Pike-Liegestütze, enge Liegestütze, Rückenstrecken.
+
+Annahmen (von Claude, änderbar):
+- Beim Registrieren kann man „Er“ oder „Sie“ wählen (freiwillig, setzt die Figur). Nur bei „Sie“ kommt Eisen als
+  tägliche Quest dazu. Ausdauertraining bekommen alle, auch bestehende Konten.
+- Supplement ist ein Merkmal der Quest (Kreatin, Omega 3, D3, B12, Eisen), bei eigenen Quests im Formular wählbar.
+  XP werden berechnet, deshalb gelten die 5 XP auch rückwirkend.
+- Körpergewicht: ein Wert pro Tag, auch nachträglich, im Tab Fortschritt. Es ist privat (nie in der Bestenliste),
+  bringt keine XP und wird nicht bewertet (kein BMI, kein Zielgewicht). Es ist Teil von Export und Import.
+
 Nicht geplant: KI-Kalorien, App-Blocker, angeleitete Meditationen (nur die Abhak-Quest), Buchzusammenfassungen, Hard Mode.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
-- Erledigte Quest: 20 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
+- Erledigte Quest: 20 XP, Supplements (Kreatin, Omega 3, D3, B12, Eisen) nur 5 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
 - Wochen-Quest: 50 XP, sobald das Wochenziel erreicht ist, einmal pro Woche und auf den Tag gebucht, an dem es erreicht wurde.
   Sie zählt als eine erledigte Quest (Disziplin), ist aber für die Tages-Streak egal.
 - Von Level n zu n+1 braucht es 100 × n XP, Start bei Level 1.

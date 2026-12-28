@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-QUEST_XP, WEEK_XP, WORKOUT_XP, SET_XP, DAY_CAP = 20, 50, 50, 5, 200
+QUEST_XP, WEEK_XP, SUPPLEMENT_XP, WORKOUT_XP, SET_XP, DAY_CAP = 20, 50, 5, 50, 5, 200
 MAX_VALUE = 100_000
 
 BUILTIN_TEMPLATES = [
@@ -54,14 +54,21 @@ def plan_state(plan: dict, workouts: list, today: str) -> dict:
     }
 
 
+def _check(name: str, period: str = "day", target: int = 1, unit: str = "", **extra) -> dict:
+    return {"name": name, "kind": "check", "target": target, "unit": unit, "steps": [], "period": period, **extra}
+
+
+ENDURANCE = _check("Ausdauertraining", "week", 2)
+IRON = _check("Eisen", supplement=True)  # nur für "f"
+SUPPLEMENT_NAMES = {"kreatin", "omega 3", "vitamin d3", "vitamin b12", "eisen"}  # für Backups ohne das Merkmal
 # Jedes neue Konto startet damit.
 DEFAULT_QUESTS = [
-    {"name": "Kreatin", "kind": "check", "target": 1, "unit": "5 g", "steps": [], "period": "day"},
+    _check("Kreatin", unit="5 g", supplement=True),
     {"name": "Wasser", "kind": "amount", "target": 3, "unit": "l", "steps": [0.25, 0.5], "period": "day"},
-    {"name": "Mobility Training", "kind": "check", "target": 1, "unit": "", "steps": [], "period": "week"},
-    *({"name": name, "kind": "check", "target": 1, "unit": "", "steps": [], "period": "day"}
-      for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
-    {"name": "Meditieren", "kind": "check", "target": 1, "unit": "", "steps": [], "period": "week"},
+    _check("Mobility Training", "week"),
+    ENDURANCE,
+    *(_check(name, supplement=True) for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
+    _check("Meditieren", "week"),
 ]
 
 
@@ -158,6 +165,7 @@ class QuestData(Model):
     unit: str = Field("", max_length=12)  # bei Ja/Nein-Quests ein Hinweis wie "5 g"
     steps: list[Amount] = Field(default_factory=list, max_length=2)
     period: Literal["day", "week"] = "day"
+    supplement: bool = False
 
     @model_validator(mode="after")
     def fit_kind(self):
@@ -172,10 +180,14 @@ class QuestData(Model):
         return self
 
 
+Person = Literal["m", "f"]
+
+
 class Register(Model):
     name: Annotated[str, Field(max_length=100), AfterValidator(_username)]
     password: str = Field(min_length=8, max_length=128)
     repeat: str = Field(max_length=128)
+    person: Person | None = None
 
     @model_validator(mode="after")
     def same(self):
@@ -223,7 +235,6 @@ def _catalog_key(value: str) -> str:
 
 
 CatalogKey = Annotated[str, AfterValidator(_catalog_key)]
-Person = Literal["m", "f"]
 
 
 class PlanExercise(Model):
@@ -305,6 +316,24 @@ class EntryIn(Model):
         return self
 
 
+def _tenth(value: float) -> float:
+    return round(value, 1)
+
+
+class WeightData(Model):
+    date: Day
+    kg: Annotated[float, Field(ge=20, le=400), AfterValidator(_tenth)]
+
+
+class WeightIn(WeightData):
+    today: Day
+
+    @model_validator(mode="after")
+    def past(self):
+        not_future(self.date, self.today)
+        return self
+
+
 class BackupQuest(QuestData):
     id: Id
     created_on: Day
@@ -331,7 +360,8 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3]
+    version: Literal[1, 2, 3, 4]
+    weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None
     person: Person | None = None
@@ -352,7 +382,10 @@ def check_backup(backup: Backup, today: str) -> None:
         raise ValueError("Eintrag doppelt vorhanden")
     if {quest_id for quest_id, _ in keys} - {q.id for q in backup.quests}:
         raise ValueError("Eintrag verweist auf eine unbekannte Quest")
-    for row in [*backup.entries, *backup.workouts]:
+    weights = backup.weights or []
+    if len({w.date for w in weights}) != len(weights):
+        raise ValueError("Gewicht für einen Tag doppelt vorhanden")
+    for row in [*backup.entries, *backup.workouts, *weights]:
         not_future(row.date, today)
     for quest in backup.quests:
         not_future(quest.created_on, today)
@@ -420,11 +453,23 @@ def set_count(workout: dict) -> int:
     return sum(1 for e in workout["exercises"] for s in e["sets"] if s["reps"] > 0)
 
 
-def total_xp(done: set, workouts: list, weeks: set = frozenset()) -> int:
+def quest_xp(quest: dict) -> int:
+    if quest.get("supplement"):
+        return SUPPLEMENT_XP
+    return WEEK_XP if is_weekly(quest) else QUEST_XP
+
+
+def total_xp(done: set, workouts: list, weeks: set = frozenset(), quests: list = ()) -> int:
+    supplements = {q["id"] for q in quests if q.get("supplement")}
     per_day: dict[str, int] = {}
     for w in workouts:
         per_day[w["date"]] = per_day.get(w["date"], 0) + WORKOUT_XP + SET_XP * set_count(w)
-    return QUEST_XP * len(done) + WEEK_XP * len(weeks) + sum(min(DAY_CAP, xp) for xp in per_day.values())
+    quest_points = sum(
+        SUPPLEMENT_XP if quest_id in supplements else full
+        for ticks, full in ((done, QUEST_XP), (weeks, WEEK_XP))
+        for quest_id, _ in ticks
+    )
+    return quest_points + sum(min(DAY_CAP, xp) for xp in per_day.values())
 
 
 def level_info(xp: int) -> dict:
@@ -495,7 +540,7 @@ def summary(quests: list, entries: list, workouts: list, today: str) -> dict:
     done, weeks = done_quests(quests, entries), reached_weeks(quests, entries)
     streak, best_streak = streaks(streak_days(quests, done, workouts), today)
     return {
-        "level": level_info(total_xp(done, workouts, weeks)),
+        "level": level_info(total_xp(done, workouts, weeks, quests)),
         "streak": streak,
         "stats": {
             "strength": sum(set_count(w) for w in workouts),
@@ -524,11 +569,12 @@ def leaderboard(players: list[tuple], today: str) -> dict:
         entries = [e for e in entries if e["date"] <= today]
         workouts = [w for w in workouts if w["date"] <= today]
         done, weeks = done_quests(quests, entries), reached_weeks(quests, entries)
-        total = total_xp(done, workouts, weeks)
+        total = total_xp(done, workouts, weeks, quests)
         week = total_xp(
             {d for d in done if d[1] >= start},
             [w for w in workouts if w["date"] >= start],
             {d for d in weeks if d[1] >= start},
+            quests,
         )
         streak, _ = streaks(streak_days(quests, done, workouts), today)
         rows.append({"name": name, "me": me, "level": level_info(total)["level"], "streak": streak, "week": week, "total": total})

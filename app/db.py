@@ -51,6 +51,19 @@ ALTER TABLE users ADD COLUMN plan TEXT;
 ALTER TABLE users ADD COLUMN person TEXT;
 PRAGMA user_version = 4;
 """
+# Supplements, Körpergewicht und die Wochen-Quest "Ausdauertraining" für alle vorhandenen Konten.
+MIGRATION_5 = """
+ALTER TABLE quests ADD COLUMN supplement INTEGER NOT NULL DEFAULT 0;
+UPDATE quests SET supplement = 1
+  WHERE lower(trim(name)) IN ('kreatin', 'omega 3', 'vitamin d3', 'vitamin b12', 'eisen');
+CREATE TABLE weights(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, date TEXT NOT NULL,
+  kg REAL NOT NULL, PRIMARY KEY(user_id, date));
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Ausdauertraining', 'check', 2, '', '[]', '2000-01-01', id, 'week' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL
+      AND lower(trim(q.name)) = 'ausdauertraining');
+PRAGMA user_version = 5;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -71,19 +84,22 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 4:
+        if version < 5:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
-            steps += (MIGRATION_3 if version < 3 else "") + MIGRATION_4
+            steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "") + MIGRATION_5
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")
 
 
 def _plain(row) -> dict:
-    return {k: json.loads(v) if k in JSON_COLUMNS else v for k, v in dict(row).items() if k not in INTERNAL_COLUMNS}
+    out = {k: json.loads(v) if k in JSON_COLUMNS else v for k, v in dict(row).items() if k not in INTERNAL_COLUMNS}
+    if "supplement" in out:
+        out["supplement"] = bool(out["supplement"])  # SQLite kennt nur 0/1, die Modelle sind strict
+    return out
 
 
-ORDER = {"entries": "date, quest_id", "quests": "coalesce(sort, id), id"}
+ORDER = {"entries": "date, quest_id", "quests": "coalesce(sort, id), id", "weights": "date"}
 
 
 def rows(con, table: str, user_id: int) -> list[dict]:
