@@ -30,6 +30,7 @@ export function shiftDay(day, by) {
   d.setDate(d.getDate() + by);
   return ymd(d);
 }
+export const weekStart = (day) => shiftDay(day, -((toDate(day).getDay() + 6) % 7));
 export const niceDay = (day, options = { weekday: 'short', day: '2-digit', month: '2-digit' }) =>
   toDate(day).toLocaleDateString('de-DE', options);
 export const SHORT_DATE = { day: '2-digit', month: '2-digit', year: '2-digit' };
@@ -49,6 +50,9 @@ function offline(message) {
   el.replaceChildren(message || '', message ? h('button', { onclick: () => location.reload() }, 'Neu laden') : '');
 }
 
+/** Sagt anderen Tabs, dass sich jemand an- oder abgemeldet hat. */
+export const signalSession = () => localStorage.setItem('iron-arc-session', String(Date.now()));
+
 const NO_ANSWER = 'Keine Antwort vom Server. Bitte erneut versuchen.';
 
 export async function api(path, method = 'GET', body) {
@@ -64,8 +68,17 @@ export async function api(path, method = 'GET', body) {
     throw new Error(NO_ANSWER);
   }
   offline('');
+  if (response.status === 401 && path !== '/api/login') {
+    // Sitzung abgelaufen: neu laden zeigt die Anmeldung und nichts vom alten Konto. Der Entwurf liegt im localStorage.
+    sessionStorage.setItem('iron-arc-expired', '1');
+    location.reload();
+    return new Promise(() => {});
+  }
   const data = response.status === 204 ? null : await response.json().catch(() => null);
-  if (!response.ok) throw new Error(data?.detail || `Serverfehler (${response.status}), nichts gespeichert.`);
+  if (!response.ok) {
+    const error = new Error(data?.detail || `Serverfehler (${response.status}), nichts gespeichert.`);
+    throw Object.assign(error, { status: response.status, field: data?.field });
+  }
   if (response.status !== 204 && data === null) throw new Error(NO_ANSWER);
   return data;
 }

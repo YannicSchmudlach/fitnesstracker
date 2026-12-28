@@ -7,7 +7,7 @@ RUN uv sync --locked && rm -rf "$UV_CACHE_DIR"
 COPY app app
 COPY tests tests
 # Nach dem Build darf "uv run" nichts mehr synchronisieren: /app gehört root.
-ENV UV_NO_SYNC=1
+ENV UV_NO_SYNC=1 PATH=/app/.venv/bin:$PATH
 USER app
 EXPOSE 8000
 CMD ["/app/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

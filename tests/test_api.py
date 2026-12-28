@@ -1,21 +1,14 @@
 import json
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
-from fastapi.testclient import TestClient
+from conftest import client, register
 
 from app import db
-from app.main import app
 
 T = "2026-03-02"
 SETS = [{"name": "Kniebeugen", "sets": [{"weight": 61.25, "reps": 5}]}]
-
-
-@pytest.fixture
-def api(tmp_path, monkeypatch):
-    monkeypatch.setenv("IRON_ARC_DB", str(tmp_path / "test.db"))
-    with TestClient(app, base_url="http://localhost") as client:
-        yield client
 
 
 def day(api, date=T, today=T):
@@ -75,16 +68,25 @@ def test_foreign_requests(api):
     assert api.post("/api/entries", json={}, headers={"origin": "http://evil.example"}).status_code == 403
 
 
+def without_ids(backup):
+    names = {q["id"]: q["name"] for q in backup["quests"]}
+    out = {k: [{f: v for f, v in row.items() if f != "id"} for row in backup[k]] for k in ("quests", "workouts", "templates")}
+    out["entries"] = [(names[e["quest_id"]], e["date"], e["value"]) for e in backup["entries"]]
+    return out
+
+
 def test_import_roundtrip_and_rollback(api, monkeypatch):
     add(api, 1, 1)
     api.post("/api/workouts", json={"date": T, "today": T, "name": "Legs", "exercises": SETS})
     backup = api.get("/api/export").json()
     post = lambda data: api.post("/api/import", params={"today": T}, json=data)
-    assert post(backup).status_code == 204 and api.get("/api/export").json() == backup
+    assert post(backup).status_code == 204
+    assert without_ids(api.get("/api/export").json()) == without_ids(backup)
+    backup = api.get("/api/export").json()
 
     orphan = backup | {"entries": [{"quest_id": 99, "date": T, "value": 1}]}
     assert post(orphan).status_code == 422
-    assert post(backup | {"version": 2}).status_code == 422
+    assert post(backup | {"version": 3}).status_code == 422
 
     real = db.insert
 
@@ -168,36 +170,54 @@ def test_bad_import(api, change):
     assert api.get("/api/export").json() == backup
 
 
-def old_database(path):
-    """Stand user_version 1 mit je einem Eintrag."""
+def old_database(path, version=1):
+    """Stand user_version 1 oder 2 mit je einem Eintrag."""
     con = sqlite3.connect(path)
     con.executescript(db.SCHEMA)
-    con.execute("INSERT INTO workouts VALUES(7, ?, 'Alt', ?)", (T, json.dumps(SETS)))
+    if version == 2:
+        con.executescript(db.MIGRATION_2)
+    con.execute("INSERT INTO workouts(id, date, name, exercises) VALUES(7, ?, 'Alt', ?)", (T, json.dumps(SETS)))
     con.execute("INSERT INTO entries VALUES(1, ?, 1)", (T,))
     con.commit()
     return con
 
 
-def test_migration_from_version_1(tmp_path, monkeypatch):
+@pytest.mark.parametrize("version", [1, 2])
+def test_first_account_takes_over_old_data(tmp_path, monkeypatch, version):
     path = tmp_path / "old.db"
-    old_database(path).close()
+    old_database(path, version).close()
     monkeypatch.setenv("IRON_ARC_DB", str(path))
     for _ in range(2):  # zweiter Start: nichts zu tun
-        with TestClient(app, base_url="http://localhost") as client:
-            backup = client.get("/api/export").json()
-            assert [w["name"] for w in backup["workouts"]] == ["Alt"]
-            assert backup["entries"] == [{"quest_id": 1, "date": T, "value": 1}]
-            assert [q["name"] for q in backup["quests"]] == ["Kreatin", "Wasser"]
-    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 2
+        with client() as api:
+            pass
+    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 3
+    assert api.get("/api/session").json() == {"user": None, "unclaimed": True}
+    second = client()
+    with ThreadPoolExecutor(2) as pool:  # gleichzeitig: nur eines darf die Daten bekommen
+        assert [r.status_code for r in pool.map(register, [api, second], ["Eins", "Zwei"])] == [201, 201]
+    backups = [c.get("/api/export").json() for c in (api, second)]
+    old, new = sorted(backups, key=lambda b: not b["workouts"])
+    assert [w["name"] for w in old["workouts"]] == ["Alt"] and new["workouts"] == [] and new["entries"] == []
+    assert old["entries"] == [{"quest_id": 1, "date": T, "value": 1}]
+    for backup in backups:
+        assert [q["name"] for q in backup["quests"]] == ["Kreatin", "Wasser", "Mobility Training"]
+    assert api.get("/api/session").json()["unclaimed"] is False
 
 
-def test_failed_migration_changes_nothing(tmp_path, monkeypatch):
+def test_fresh_install_has_nothing_to_claim():
+    with client() as api:
+        assert api.get("/api/session").json() == {"user": None, "unclaimed": False}
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_failed_migration_changes_nothing(tmp_path, monkeypatch, version):
     path = tmp_path / "old.db"
-    old_database(path).close()
+    old_database(path, version).close()
     monkeypatch.setenv("IRON_ARC_DB", str(path))
-    monkeypatch.setattr(db, "MIGRATION_2", db.MIGRATION_2 + "SELECT * FROM gibt_es_nicht;")
+    monkeypatch.setattr(db, "MIGRATION_3", db.MIGRATION_3 + "SELECT * FROM gibt_es_nicht;")
     with pytest.raises(sqlite3.OperationalError):
         db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 1
-    assert "client_key" not in [c[1] for c in con.execute("PRAGMA table_info(workouts)")]
+    assert con.execute("PRAGMA user_version").fetchone()[0] == version
+    assert "user_id" not in [c[1] for c in con.execute("PRAGMA table_info(workouts)")]
+    assert ("client_key" in [c[1] for c in con.execute("PRAGMA table_info(workouts)")]) == (version == 2)

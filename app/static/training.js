@@ -2,20 +2,31 @@ import { render, setChips } from './app.js';
 import { bannerArt, icon } from './art.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, SHORT_DATE, today, toast } from './ui.js';
 
-const KEY = 'iron-arc-draft';
+const LEGACY_KEY = 'iron-arc-draft'; // Entwurf aus der Zeit ohne Konten
+let storageKey;
 const open = new Set();
 let data = { workouts: [], templates: [] };
 let draft = null;
-try {
-  draft = JSON.parse(localStorage.getItem(KEY));
-} catch { /* kaputter Entwurf: ohne weitermachen */ }
 
 const isDraft = (d) => typeof d?.name === 'string' && typeof d.date === 'string' && Array.isArray(d.exercises)
   && d.exercises.every((e) => typeof e?.name === 'string' && Array.isArray(e.sets)
     && e.sets.every((s) => typeof s?.weight === 'string' && typeof s.reps === 'string'));
-if (!isDraft(draft)) draft = null;
 
-const store = () => (draft ? localStorage.setItem(KEY, JSON.stringify(draft)) : localStorage.removeItem(KEY));
+/** Jedes Konto hat seinen eigenen Entwurf. Den alten bekommt das Konto, das die Daten aus Version 1 übernommen hat. */
+export function loadDraft(account) {
+  storageKey = `${LEGACY_KEY}:${account.name.toLowerCase()}`;
+  const legacy = account.first && localStorage.getItem(LEGACY_KEY);
+  if (legacy) {
+    if (!localStorage.getItem(storageKey)) localStorage.setItem(storageKey, legacy);
+    localStorage.removeItem(LEGACY_KEY);
+  }
+  try {
+    draft = JSON.parse(localStorage.getItem(storageKey));
+  } catch { /* kaputter Entwurf: ohne weitermachen */ }
+  if (!isDraft(draft)) draft = null;
+}
+
+const store = () => (draft ? localStorage.setItem(storageKey, JSON.stringify(draft)) : localStorage.removeItem(storageKey));
 const emptySet = () => ({ weight: '', reps: '' });
 const newExercise = (name = '', sets = 1) => ({ name, sets: Array.from({ length: sets }, emptySet) });
 const comma = (n) => String(n).replace('.', ',');

@@ -1,16 +1,18 @@
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app import db, logic
+from app import auth, db, logic
 
 MAX_BODY = 10_000_000
+COOKIE = "ironarc_session"
 HEADERS = {
     "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'",
@@ -33,7 +35,7 @@ async def guard(request: Request, call_next):
     # Fremde Webseiten: application/json erzwingt einen Preflight, den wir ohne CORS nie erlauben.
     if request.method not in ("GET", "HEAD"):
         origin = request.headers.get("origin")
-        if origin and origin != f"http://{request.headers.get('host')}":
+        if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
             return JSONResponse({"detail": "Fremde Herkunft abgelehnt"}, 403)
         if request.headers.get("content-type", "").split(";")[0].strip() != "application/json":
             return JSONResponse({"detail": "Nur application/json"}, 415)
@@ -42,6 +44,8 @@ async def guard(request: Request, call_next):
             return JSONResponse({"detail": "Anfrage zu groß"}, 413)
     response = await call_next(request)
     response.headers.update(HEADERS)
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"  # nach dem Abmelden bleibt nichts im Browser
     return response
 
 
@@ -52,9 +56,10 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 def invalid(_, error: RequestValidationError):
     # Die Eingabe nicht zurückspiegeln: NaN ließe sich nicht als JSON ausgeben.
     first = error.errors()[0]
-    field = ".".join(str(p) for p in first["loc"][1:])
-    message = first["msg"].removeprefix("Value error, ")
-    return JSONResponse({"detail": f"Ungültige Eingabe{f' ({field})' if field else ''}: {message}"}, 422)
+    # Nur unsere eigenen Meldungen sind deutsch; die Texte von Pydantic bleiben intern.
+    own = first["type"] == "value_error"
+    message = first["msg"].removeprefix("Value error, ") if own else "Ungültige Eingabe. Bitte prüfe deine Angaben."
+    return JSONResponse({"detail": message, "field": str(first["loc"][-1])}, 422)
 
 
 @app.exception_handler(ValueError)
@@ -62,69 +67,158 @@ def rejected(_, error: ValueError):
     return JSONResponse({"detail": str(error)}, 422)
 
 
-def load(con):
-    # shortcut: lädt immer alles, für einen Nutzer reicht das; bei spürbarer Trägheit per Datum filtern.
-    return db.rows(con, "quests"), db.rows(con, "entries"), db.rows(con, "workouts")
+def current_user(request: Request) -> int:
+    with db.connect() as con:
+        user = auth.session_user(con, request.cookies.get(COOKIE))
+    if not user:
+        raise HTTPException(401, "Bitte melde dich an")
+    return user["id"]
 
 
-def quest_or_404(con, quest_id: int) -> dict:
-    for quest in db.rows(con, "quests"):
+User = Annotated[int, Depends(current_user)]
+
+
+def sign_in(con, request: Request, response: Response, user_id: int) -> None:
+    response.set_cookie(
+        COOKIE, auth.start_session(con, user_id), max_age=auth.SESSION_SECONDS,
+        httponly=True, samesite="strict", secure=request.url.scheme == "https",
+    )
+
+
+@app.get("/api/session")
+def get_session(request: Request):
+    with db.connect() as con:
+        user = auth.session_user(con, request.cookies.get(COOKIE))
+        return {
+            "user": user and {"name": user["name"], "first": user["id"] == 1},
+            "unclaimed": db.unclaimed(con),
+        }
+
+
+@app.post("/api/register", status_code=201)
+def register(body: logic.Register, request: Request, response: Response):
+    hashed = auth.hash_password(body.password)  # vor der Sperre, das Rechnen dauert
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")  # nur ein Konto kann das erste sein
+        key = logic.name_key(body.name)
+        if con.execute("SELECT 1 FROM users WHERE name_key = ?", (key,)).fetchone():
+            raise HTTPException(409, "Dieser Name ist schon vergeben")
+        user = db.insert(con, "users", {"name": body.name, "name_key": key, "password": hashed})
+        if con.execute("SELECT count(*) FROM users").fetchone()[0] == 1:
+            for table in db.USER_TABLES:
+                con.execute(f"UPDATE {table} SET user_id = ? WHERE user_id IS NULL", (user,))
+        # Wer Daten aus Version 1 übernimmt, hat Kreatin und Wasser schon.
+        defaults = logic.DEFAULT_QUESTS[2:] if db.rows(con, "quests", user) else logic.DEFAULT_QUESTS
+        for quest in defaults:
+            add_default(con, user, quest)
+        sign_in(con, request, response, user)
+    return {"name": body.name, "first": user == 1}
+
+
+def add_default(con, user: int, quest: dict) -> None:
+    db.insert(con, "quests", {**quest, "user_id": user, "created_on": "2000-01-01", "deleted_on": None})
+
+
+@app.post("/api/login", status_code=204)
+def login(body: logic.Login, request: Request, response: Response):
+    key = logic.name_key(body.name)
+    attempt = (request.client.host if request.client else "", key)
+    auth.throttle(attempt)
+    with db.connect() as con:
+        user = con.execute("SELECT id, password FROM users WHERE name_key = ?", (key,)).fetchone()
+    if not auth.verify_password(body.password, user["password"] if user else None):
+        raise HTTPException(401, "Name oder Passwort ist falsch")
+    auth.ATTEMPTS.pop(attempt, None)
+    with db.connect() as con:
+        sign_in(con, request, response, user["id"])
+
+
+@app.post("/api/logout", status_code=204)
+def logout(request: Request, response: Response):
+    with db.connect() as con:
+        auth.end_session(con, request.cookies.get(COOKIE, ""))
+    response.delete_cookie(COOKIE, httponly=True, samesite="strict")
+
+
+def load(con, user: int):
+    # shortcut: lädt alles eines Kontos, das reicht für Jahre; bei spürbarer Trägheit per Datum filtern.
+    return db.rows(con, "quests", user), db.rows(con, "entries", user), db.rows(con, "workouts", user)
+
+
+def quest_or_404(con, user: int, quest_id: int) -> dict:
+    for quest in db.rows(con, "quests", user):
         if quest["id"] == quest_id and quest["deleted_on"] is None:
             return quest
     raise HTTPException(404, "Quest nicht gefunden")
 
 
 @app.get("/api/day")
-def get_day(date: logic.Day, today: logic.Day):
+def get_day(user: User, date: logic.Day, today: logic.Day):
     logic.not_future(date, today)
     with db.connect() as con:
-        quests, entries, workouts = load(con)
+        quests, entries, workouts = load(con, user)
     values = {e["quest_id"]: e["value"] for e in entries if e["date"] == date}
+    week = logic.monday(date)
+    ticks = [q["id"] for q, day in logic.week_ticks(quests, entries) if logic.monday(day) == week]
+    active = [q for q in quests if logic.is_active(q, date)]
     return {
         **logic.summary(quests, entries, workouts, today),
         "quests": [
             {**q, "value": values.get(q["id"], 0), "done": logic.is_done(q, values.get(q["id"], 0))}
-            for q in quests
-            if logic.is_active(q, date)
+            for q in active
+            if not logic.is_weekly(q)
+        ],
+        "weekly": [
+            {**q, "done": values.get(q["id"], 0) >= 1, "count": ticks.count(q["id"])}
+            for q in active
+            if logic.is_weekly(q)
         ],
     }
 
 
 @app.post("/api/entries", status_code=204)
-def add_entry(entry: logic.EntryIn):
+def add_entry(user: User, entry: logic.EntryIn):
     with db.connect() as con:
-        quest = next((q for q in db.rows(con, "quests") if q["id"] == entry.quest_id), None)
+        con.execute("BEGIN IMMEDIATE")  # sonst landet der Haken auf einer gerade ersetzten Quest
+        quest = next((q for q in db.rows(con, "quests", user) if q["id"] == entry.quest_id), None)
         if not quest or not logic.is_active(quest, entry.date):
             raise HTTPException(404, "Quest nicht gefunden")
         top = 1 if quest["kind"] == "check" else logic.MAX_VALUE
         con.execute(
-            "INSERT INTO entries VALUES(?1, ?2, round(max(0, min(?3, ?4)), 3)) "
+            "INSERT INTO entries(quest_id, date, value, user_id) VALUES(?1, ?2, round(max(0, min(?3, ?4)), 3), ?5) "
             "ON CONFLICT(quest_id, date) DO UPDATE SET value = round(max(0, min(?3, value + ?4)), 3)",
-            (entry.quest_id, entry.date, top, entry.delta),
+            (entry.quest_id, entry.date, top, entry.delta, user),
         )
 
 
 @app.post("/api/quests", status_code=201)
-def create_quest(quest: logic.QuestIn):
+def create_quest(user: User, quest: logic.QuestIn):
     with db.connect() as con:
-        row = {**quest.model_dump(exclude={"today"}), "created_on": quest.today, "deleted_on": None}
+        row = {**quest.model_dump(exclude={"today"}), "created_on": quest.today, "deleted_on": None, "user_id": user}
         return {"id": db.insert(con, "quests", row)}
 
 
 @app.put("/api/quests/{quest_id}")
-def update_quest(quest_id: logic.Id, quest: logic.QuestIn):
+def update_quest(user: User, quest_id: logic.Id, quest: logic.QuestIn):
     with db.connect() as con:
-        old = quest_or_404(con, quest_id)
-        if old["kind"] != quest.kind:
+        con.execute("BEGIN IMMEDIATE")  # sonst legen zwei Zieländerungen zwei neue Quests an
+        old = quest_or_404(con, user, quest_id)
+        if (old["kind"], old["period"]) != (quest.kind, quest.period):
             raise HTTPException(422, "Die Art einer Quest kann nicht geändert werden")
         new = quest.model_dump(exclude={"today"})
-        goal_changed = quest.kind == "amount" and (old["target"], old["unit"]) != (quest.target, quest.unit)
-        if goal_changed and old["created_on"] < quest.today:
-            # Neues Ziel gilt ab heute, alte Tage behalten ihr altes Ziel.
-            con.execute("UPDATE quests SET deleted_on = ? WHERE id = ?", (quest.today, quest_id))
+        # Tagesziele gelten ab heute, Wochenziele für die ganze laufende Woche.
+        start = quest.today
+        if quest.period == "week":
+            start, goal_changed = logic.monday(quest.today), old["target"] != quest.target
+        else:
+            goal_changed = quest.kind == "amount" and (old["target"], old["unit"]) != (quest.target, quest.unit)
+        if goal_changed and old["created_on"] < start:
+            con.execute("UPDATE quests SET deleted_on = ? WHERE id = ?", (start, quest_id))
             sort = con.execute("SELECT coalesce(sort, id) FROM quests WHERE id = ?", (quest_id,)).fetchone()[0]
-            new_id = db.insert(con, "quests", {**new, "created_on": quest.today, "deleted_on": None, "sort": sort})
-            con.execute("UPDATE entries SET quest_id = ? WHERE quest_id = ? AND date >= ?", (new_id, quest_id, quest.today))
+            new_id = db.insert(
+                con, "quests", {**new, "created_on": start, "deleted_on": None, "sort": sort, "user_id": user}
+            )
+            con.execute("UPDATE entries SET quest_id = ? WHERE quest_id = ? AND date >= ?", (new_id, quest_id, start))
             return {"id": new_id}
         con.execute(
             "UPDATE quests SET name = ?, target = ?, unit = ?, steps = ? WHERE id = ?",
@@ -134,17 +228,18 @@ def update_quest(quest_id: logic.Id, quest: logic.QuestIn):
 
 
 @app.delete("/api/quests/{quest_id}", status_code=204)
-def delete_quest(quest_id: logic.Id, today: logic.Day):
+def delete_quest(user: User, quest_id: logic.Id, today: logic.Day):
     with db.connect() as con:
-        quest_or_404(con, quest_id)
+        con.execute("BEGIN IMMEDIATE")  # sonst überschreibt das Löschen eine parallele Zieländerung
+        quest_or_404(con, user, quest_id)
         con.execute("UPDATE quests SET deleted_on = ? WHERE id = ?", (today, quest_id))
         con.execute("DELETE FROM entries WHERE quest_id = ? AND date >= ?", (quest_id, today))
 
 
 @app.get("/api/workouts")
-def get_workouts():
+def get_workouts(user: User):
     with db.connect() as con:
-        workouts, templates = db.rows(con, "workouts"), db.rows(con, "templates")
+        workouts, templates = db.rows(con, "workouts", user), db.rows(con, "templates", user)
     fresh, _, _ = logic.records(workouts)
     return {
         "workouts": [
@@ -155,61 +250,67 @@ def get_workouts():
     }
 
 
-def save_workout(workout: logic.WorkoutIn, workout_id: int | None):
+def save_workout(user: int, workout: logic.WorkoutIn, workout_id: int | None):
     row = workout.model_dump(exclude={"today", "key"})
     with db.connect() as con:
         con.execute("BEGIN IMMEDIATE")  # Schlüssel prüfen und anlegen in einem Schritt
         if workout_id is None and workout.key:
             # Schon angekommen (Antwort ging verloren): dasselbe Workout mit dem neuesten Stand speichern.
-            known = con.execute("SELECT id FROM workouts WHERE client_key = ?", (workout.key,)).fetchone()
+            known = con.execute(
+                "SELECT id FROM workouts WHERE user_id = ? AND client_key = ?", (user, workout.key)
+            ).fetchone()
             workout_id = known["id"] if known else None
         if workout_id is None:
-            workout_id = db.insert(con, "workouts", {**row, "client_key": workout.key})
+            workout_id = db.insert(con, "workouts", {**row, "client_key": workout.key, "user_id": user})
         else:
             changed = con.execute(
-                "UPDATE workouts SET date = ?, name = ?, exercises = ? WHERE id = ?",
-                (workout.date, workout.name, json.dumps(row["exercises"]), workout_id),
+                "UPDATE workouts SET date = ?, name = ?, exercises = ? WHERE id = ? AND user_id = ?",
+                (workout.date, workout.name, json.dumps(row["exercises"]), workout_id, user),
             ).rowcount
             if not changed:
                 raise HTTPException(404, "Workout nicht gefunden")
-        fresh, _, _ = logic.records(db.rows(con, "workouts"))
+        fresh, _, _ = logic.records(db.rows(con, "workouts", user))
     return {"id": workout_id, "records": fresh[workout_id]}
 
 
 @app.post("/api/workouts", status_code=201)
-def create_workout(workout: logic.WorkoutIn):
-    return save_workout(workout, None)
+def create_workout(user: User, workout: logic.WorkoutIn):
+    return save_workout(user, workout, None)
 
 
 @app.put("/api/workouts/{workout_id}")
-def update_workout(workout_id: logic.Id, workout: logic.WorkoutIn):
-    return save_workout(workout, workout_id)
+def update_workout(user: User, workout_id: logic.Id, workout: logic.WorkoutIn):
+    return save_workout(user, workout, workout_id)
+
+
+def delete_own(table: str, user: int, row_id: int, missing: str) -> None:
+    with db.connect() as con:
+        if not con.execute(f"DELETE FROM {table} WHERE id = ? AND user_id = ?", (row_id, user)).rowcount:
+            raise HTTPException(404, missing)
 
 
 @app.delete("/api/workouts/{workout_id}", status_code=204)
-def delete_workout(workout_id: logic.Id):
-    with db.connect() as con:
-        con.execute("DELETE FROM workouts WHERE id = ?", (workout_id,))
+def delete_workout(user: User, workout_id: logic.Id):
+    delete_own("workouts", user, workout_id, "Workout nicht gefunden")
 
 
 @app.post("/api/templates", status_code=201)
-def create_template(template: logic.TemplateData):
+def create_template(user: User, template: logic.TemplateData):
     with db.connect() as con:
-        if len(db.rows(con, "templates")) >= 200:
+        if len(db.rows(con, "templates", user)) >= 200:
             raise HTTPException(422, "Höchstens 200 eigene Vorlagen")
-        return {"id": db.insert(con, "templates", template.model_dump())}
+        return {"id": db.insert(con, "templates", {**template.model_dump(), "user_id": user})}
 
 
 @app.delete("/api/templates/{template_id}", status_code=204)
-def delete_template(template_id: logic.Id):
-    with db.connect() as con:
-        con.execute("DELETE FROM templates WHERE id = ?", (template_id,))
+def delete_template(user: User, template_id: logic.Id):
+    delete_own("templates", user, template_id, "Vorlage nicht gefunden")
 
 
 @app.get("/api/progress")
-def get_progress(today: logic.Day):
+def get_progress(user: User, today: logic.Day):
     with db.connect() as con:
-        quests, entries, workouts = load(con)
+        quests, entries, workouts = load(con, user)
     _, best, history = logic.records(workouts)
     return {
         **logic.summary(quests, entries, workouts, today),
@@ -218,26 +319,48 @@ def get_progress(today: logic.Day):
     }
 
 
+@app.get("/api/leaderboard")
+def get_leaderboard(user: User, today: logic.Day):
+    # shortcut: rechnet bei jedem Aufruf alles neu; ab etwa 100 Konten mit Jahren an Daten XP je Tag zwischenspeichern.
+    logic.near_server_date(today)
+    with db.connect() as con:
+        users = con.execute("SELECT id, name FROM users").fetchall()
+        quests, entries, workouts = (db.rows_by_user(con, t) for t in ("quests", "entries", "workouts"))
+    return logic.leaderboard(
+        [(u["name"], u["id"] == user, quests.get(u["id"], []), entries.get(u["id"], []), workouts.get(u["id"], []))
+         for u in users],
+        today,
+    )
+
+
 @app.get("/api/export")
-def export(response: Response):
+def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
-        return {"app": "iron-arc", "version": 1} | {
-            table: db.rows(con, table) for table in ("quests", "entries", "workouts", "templates")
-        }
+        return {"app": "iron-arc", "version": 2} | {table: db.rows(con, table, user) for table in db.USER_TABLES}
 
 
 @app.post("/api/import", status_code=204)
-def import_backup(backup: logic.Backup, today: logic.Day):
+def import_backup(user: User, backup: logic.Backup, today: logic.Day):
     logic.check_backup(backup, today)
     data = backup.model_dump()
-    data["quests"] = [{**q, "sort": i} for i, q in enumerate(data["quests"])]  # Reihenfolge der Datei behalten
     with db.connect() as con:
         for table in ("entries", "quests", "workouts", "templates"):
-            con.execute(f"DELETE FROM {table}")
-        for table in ("quests", "entries", "workouts", "templates"):
+            con.execute(f"DELETE FROM {table} WHERE user_id = ?", (user,))
+        # IDs aus der Datei könnten anderen Konten gehören: neu vergeben und Verweise umschreiben.
+        ids = {}
+        for sort, quest in enumerate(data["quests"]):  # Reihenfolge der Datei behalten
+            old = quest.pop("id")
+            ids[old] = db.insert(con, "quests", {**quest, "sort": sort, "user_id": user})
+        for entry in data["entries"]:
+            db.insert(con, "entries", {**entry, "quest_id": ids[entry["quest_id"]], "user_id": user})
+        for table in ("workouts", "templates"):
             for row in data[table]:
-                db.insert(con, table, row)
+                del row["id"]
+                db.insert(con, table, {**row, "user_id": user})
+        # Alte Backups kennen keine Wochen-Quests.
+        if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
+            add_default(con, user, logic.DEFAULT_QUESTS[2])
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

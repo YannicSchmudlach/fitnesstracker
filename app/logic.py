@@ -1,12 +1,14 @@
 """Spielregeln und Eingabeprüfung, ohne HTTP und SQL."""
 
 import re
-from datetime import date, timedelta
+import unicodedata
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-QUEST_XP, WORKOUT_XP, SET_XP, DAY_CAP = 20, 50, 5, 200
+QUEST_XP, WEEK_XP, WORKOUT_XP, SET_XP, DAY_CAP = 20, 50, 50, 5, 200
 MAX_VALUE = 100_000
 
 BUILTIN_TEMPLATES = [
@@ -17,6 +19,34 @@ BUILTIN_TEMPLATES = [
         ("legs", "Legs", ["Kniebeugen", "Beinpresse", "Rumänisches Kreuzheben", "Wadenheben"]),
     ]
 ]
+
+
+# Jedes neue Konto startet damit.
+DEFAULT_QUESTS = [
+    {"name": "Kreatin", "kind": "check", "target": 1, "unit": "5 g", "steps": [], "period": "day"},
+    {"name": "Wasser", "kind": "amount", "target": 3, "unit": "l", "steps": [0.25, 0.5], "period": "day"},
+    {"name": "Mobility Training", "kind": "check", "target": 1, "unit": "", "steps": [], "period": "week"},
+    *({"name": name, "kind": "check", "target": 1, "unit": "", "steps": [], "period": "day"}
+      for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
+]
+
+
+def name_key(name: str) -> str:
+    """Vergleichsform: ohne Groß-/Kleinschreibung und Unicode-Schreibvarianten."""
+    return unicodedata.normalize("NFKC", name).strip().casefold()
+
+
+def _username(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).strip()
+    # Nur lateinische Buchstaben: sonst sähen in der Bestenliste zwei Namen gleich aus.
+    if not re.fullmatch(r"[A-Za-z0-9À-ÖØ-öø-ÿẞ_-]{3,20}", value):
+        raise ValueError("Nutzername: 3 bis 20 Zeichen (Buchstaben, Ziffern, _ und -)")
+    return value
+
+
+def monday(day: str) -> str:
+    d = date.fromisoformat(day)
+    return (d - timedelta(d.weekday())).isoformat()
 
 
 def _day(value: str) -> str:
@@ -82,14 +112,36 @@ class QuestData(Model):
     target: Amount = 1
     unit: str = Field("", max_length=12)  # bei Ja/Nein-Quests ein Hinweis wie "5 g"
     steps: list[Amount] = Field(default_factory=list, max_length=2)
+    period: Literal["day", "week"] = "day"
 
     @model_validator(mode="after")
     def fit_kind(self):
-        if self.kind == "check":
+        if self.period == "week":
+            if self.kind != "check" or self.target not in range(1, 8):
+                raise ValueError("Wochen-Quests sind Abhak-Quests mit 1 bis 7 Mal pro Woche")
+            self.steps = []
+        elif self.kind == "check":
             self.target, self.steps = 1.0, []
         elif not self.steps:
             raise ValueError("Mengen-Quests brauchen eine Schrittweite")
         return self
+
+
+class Register(Model):
+    name: Annotated[str, Field(max_length=100), AfterValidator(_username)]
+    password: str = Field(min_length=8, max_length=128)
+    repeat: str = Field(max_length=128)
+
+    @model_validator(mode="after")
+    def same(self):
+        if self.password != self.repeat:
+            raise ValueError("Die Passwörter stimmen nicht überein")
+        return self
+
+
+class Login(Model):
+    name: str = Field(max_length=100)
+    password: str = Field(min_length=1, max_length=128)
 
 
 class WorkoutIn(WorkoutData):
@@ -140,7 +192,7 @@ class BackupTemplate(TemplateData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1]
+    version: Literal[1, 2]
     quests: list[BackupQuest] = Field(max_length=1000)
     entries: list[BackupEntry] = Field(max_length=100_000)
     workouts: list[BackupWorkout] = Field(max_length=20_000)
@@ -164,6 +216,16 @@ def check_backup(backup: Backup, today: str) -> None:
         not_future(quest.deleted_on, today)
 
 
+def utc_today() -> date:
+    return datetime.now(timezone.utc).date()
+
+
+def near_server_date(today: str) -> None:
+    """Andere dürfen nicht per freiem Datum durch den Tagesverlauf blättern. Jede Zeitzone liegt höchstens 1 Tag daneben."""
+    if abs((date.fromisoformat(today) - utc_today()).days) > 1:
+        raise ValueError("Das Datum passt nicht zum Server. Prüfe die Uhr deines Geräts.")
+
+
 def is_active(quest: dict, day: str) -> bool:
     return quest["created_on"] <= day and (quest["deleted_on"] is None or day < quest["deleted_on"])
 
@@ -172,24 +234,54 @@ def is_done(quest: dict, value: float) -> bool:
     return value >= quest["target"] - 1e-9
 
 
+def is_weekly(quest: dict) -> bool:
+    return quest.get("period") == "week"
+
+
 def done_quests(quests: list, entries: list) -> set[tuple[int, str]]:
-    by_id = {q["id"]: q for q in quests}
+    """Erledigte Tages-Quests."""
+    by_id = {q["id"]: q for q in quests if not is_weekly(q)}
     return {
         (e["quest_id"], e["date"])
         for e in entries
-        if is_active(by_id[e["quest_id"]], e["date"]) and is_done(by_id[e["quest_id"]], e["value"])
+        if (q := by_id.get(e["quest_id"])) and is_active(q, e["date"]) and is_done(q, e["value"])
     }
+
+
+def week_ticks(quests: list, entries: list) -> list[tuple[dict, str]]:
+    """Haken der Wochen-Quests, nach Datum sortiert."""
+    by_id = {q["id"]: q for q in quests if is_weekly(q)}
+    return sorted(
+        (
+            (q, e["date"])
+            for e in entries
+            if (q := by_id.get(e["quest_id"])) and e["value"] >= 1 and is_active(q, e["date"])
+        ),
+        key=lambda tick: tick[1],
+    )
+
+
+def reached_weeks(quests: list, entries: list) -> set[tuple[int, str]]:
+    """Je erreichtem Wochenziel (Quest, Tag, an dem es erreicht wurde)."""
+    count: Counter = Counter()
+    reached = set()
+    for quest, day in week_ticks(quests, entries):
+        week = quest["id"], monday(day)
+        count[week] += 1
+        if count[week] == quest["target"]:
+            reached.add((quest["id"], day))
+    return reached
 
 
 def set_count(workout: dict) -> int:
     return sum(1 for e in workout["exercises"] for s in e["sets"] if s["reps"] > 0)
 
 
-def total_xp(done: set, workouts: list) -> int:
+def total_xp(done: set, workouts: list, weeks: set = frozenset()) -> int:
     per_day: dict[str, int] = {}
     for w in workouts:
         per_day[w["date"]] = per_day.get(w["date"], 0) + WORKOUT_XP + SET_XP * set_count(w)
-    return QUEST_XP * len(done) + sum(min(DAY_CAP, xp) for xp in per_day.values())
+    return QUEST_XP * len(done) + WEEK_XP * len(weeks) + sum(min(DAY_CAP, xp) for xp in per_day.values())
 
 
 def level_info(xp: int) -> dict:
@@ -202,6 +294,7 @@ def level_info(xp: int) -> dict:
 
 def streak_days(quests: list, done: set, workouts: list) -> set[str]:
     days = {w["date"] for w in workouts}
+    quests = [q for q in quests if not is_weekly(q)]
     for day in {d for _, d in done}:
         if all((q["id"], day) in done for q in quests if is_active(q, day)):
             days.add(day)
@@ -243,14 +336,44 @@ def records(workouts: list) -> tuple[dict, dict, dict]:
 
 
 def summary(quests: list, entries: list, workouts: list, today: str) -> dict:
-    done = done_quests(quests, entries)
+    done, weeks = done_quests(quests, entries), reached_weeks(quests, entries)
     streak, best_streak = streaks(streak_days(quests, done, workouts), today)
     return {
-        "level": level_info(total_xp(done, workouts)),
+        "level": level_info(total_xp(done, workouts, weeks)),
         "streak": streak,
         "stats": {
             "strength": sum(set_count(w) for w in workouts),
-            "discipline": len(done),
+            "discipline": len(done) + len(weeks),
             "consistency": best_streak,
         },
     }
+
+
+def _ranked(rows: list[dict], key: str) -> list[dict]:
+    """Gleiche XP = gleicher Platz."""
+    out = sorted(
+        ({"name": r["name"], "level": r["level"], "streak": r["streak"], "me": r["me"], "xp": r[key]} for r in rows),
+        key=lambda r: (-r["xp"], r["name"].casefold()),
+    )
+    for i, row in enumerate(out):
+        row["rank"] = out[i - 1]["rank"] if i and out[i - 1]["xp"] == row["xp"] else i + 1
+    return out
+
+
+def leaderboard(players: list[tuple], today: str) -> dict:
+    """players: (Name, ist_ich, Quests, Einträge, Workouts). Zukünftige Einträge zählen nicht."""
+    start = monday(today)
+    rows = []
+    for name, me, quests, entries, workouts in players:
+        entries = [e for e in entries if e["date"] <= today]
+        workouts = [w for w in workouts if w["date"] <= today]
+        done, weeks = done_quests(quests, entries), reached_weeks(quests, entries)
+        total = total_xp(done, workouts, weeks)
+        week = total_xp(
+            {d for d in done if d[1] >= start},
+            [w for w in workouts if w["date"] >= start],
+            {d for d in weeks if d[1] >= start},
+        )
+        streak, _ = streaks(streak_days(quests, done, workouts), today)
+        rows.append({"name": name, "me": me, "level": level_info(total)["level"], "streak": streak, "week": week, "total": total})
+    return {"week": _ranked(rows, "week"), "total": _ranked(rows, "total")}

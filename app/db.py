@@ -21,8 +21,26 @@ CREATE UNIQUE INDEX workouts_client_key ON workouts(client_key);
 ALTER TABLE quests ADD COLUMN sort INTEGER;
 PRAGMA user_version = 2;
 """
+# Konten. Daten aus Version 1 haben user_id NULL, bis das erste Konto sie übernimmt.
+USER_TABLES = ("quests", "entries", "workouts", "templates")
+MIGRATION_3 = """
+CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, name_key TEXT NOT NULL UNIQUE, password TEXT NOT NULL);
+CREATE TABLE sessions(token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires INTEGER NOT NULL);
+ALTER TABLE quests ADD COLUMN user_id INTEGER REFERENCES users(id);
+ALTER TABLE quests ADD COLUMN period TEXT NOT NULL DEFAULT 'day';
+ALTER TABLE entries ADD COLUMN user_id INTEGER REFERENCES users(id);
+ALTER TABLE workouts ADD COLUMN user_id INTEGER REFERENCES users(id);
+ALTER TABLE templates ADD COLUMN user_id INTEGER REFERENCES users(id);
+DROP INDEX workouts_client_key;
+CREATE UNIQUE INDEX workouts_client_key ON workouts(user_id, client_key);
+CREATE INDEX quests_user ON quests(user_id);
+CREATE INDEX entries_user ON entries(user_id);
+CREATE INDEX templates_user ON templates(user_id);
+PRAGMA user_version = 3;
+"""
 JSON_COLUMNS = ("steps", "exercises")
-INTERNAL_COLUMNS = ("client_key", "sort")  # weder in der API noch im Backup
+INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
 
 @contextmanager
@@ -41,17 +59,39 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 2:
-            con.executescript(f"BEGIN;{'' if version else SCHEMA}{MIGRATION_2}COMMIT;")
+        if version < 3:
+            steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "") + MIGRATION_3
+            # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
+            fresh = "" if version else "DELETE FROM quests;"
+            con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")
 
 
-def rows(con, table: str) -> list[dict]:
-    """table kommt nur aus dem eigenen Code, nie aus einer Anfrage."""
-    order = {"entries": "date, quest_id", "quests": "coalesce(sort, id), id"}.get(table, "id")
-    return [
-        {k: json.loads(v) if k in JSON_COLUMNS else v for k, v in dict(r).items() if k not in INTERNAL_COLUMNS}
-        for r in con.execute(f"SELECT * FROM {table} ORDER BY {order}")
-    ]
+def _plain(row) -> dict:
+    return {k: json.loads(v) if k in JSON_COLUMNS else v for k, v in dict(row).items() if k not in INTERNAL_COLUMNS}
+
+
+ORDER = {"entries": "date, quest_id", "quests": "coalesce(sort, id), id"}
+
+
+def rows(con, table: str, user_id: int) -> list[dict]:
+    """Nur die Zeilen dieses Kontos. table kommt nur aus dem eigenen Code, nie aus einer Anfrage."""
+    query = f"SELECT * FROM {table} WHERE user_id = ? ORDER BY {ORDER.get(table, 'id')}"
+    return [_plain(r) for r in con.execute(query, (user_id,))]
+
+
+def rows_by_user(con, table: str) -> dict[int, list[dict]]:
+    """Alle Konten auf einmal, für die Bestenliste."""
+    grouped: dict[int, list[dict]] = {}
+    for row in con.execute(f"SELECT * FROM {table} WHERE user_id IS NOT NULL ORDER BY {ORDER.get(table, 'id')}"):
+        grouped.setdefault(row["user_id"], []).append(_plain(row))
+    return grouped
+
+
+def unclaimed(con) -> bool:
+    """Gibt es Daten aus Version 1, die auf das erste Konto warten?"""
+    if con.execute("SELECT 1 FROM users").fetchone():
+        return False
+    return any(con.execute(f"SELECT 1 FROM {table}").fetchone() for table in USER_TABLES)
 
 
 def insert(con, table: str, row: dict) -> int:

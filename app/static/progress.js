@@ -1,7 +1,7 @@
-import { render, setChips, xpBar } from './app.js';
+import { account, render, setChips, xpBar } from './app.js';
 import { backdropArt, icon } from './art.js';
 import { detachDraft } from './training.js';
-import { api, art, ask, attempt, h, niceDay, num, SHORT_DATE, toDate, today, toast } from './ui.js';
+import { api, art, ask, attempt, h, niceDay, num, SHORT_DATE, signalSession, toDate, today, toast } from './ui.js';
 
 let selected = null;
 
@@ -55,12 +55,19 @@ async function importFile(event) {
     } catch {
       throw new Error('Das ist keine gültige Iron-Arc-Backup-Datei.');
     }
-    if (!(await ask('Backup importieren?', `„${file.name}“ ersetzt ALLE aktuellen Daten.`, 'Ersetzen'))) return;
+    if (!(await ask('Backup importieren?', `„${file.name}“ ersetzt ALLE Daten deines Kontos.`, 'Ersetzen'))) return;
     await api(`/api/import?today=${today()}`, 'POST', backup);
     detachDraft();
     toast('Backup importiert.');
     await render();
   });
+}
+
+async function logout() {
+  if (!(await attempt(() => api('/api/logout', 'POST')))) return;
+  signalSession();
+  history.replaceState(null, '', location.pathname);
+  location.reload();
 }
 
 export async function showProgress() {
@@ -105,9 +112,13 @@ export async function showProgress() {
       : h('p', { class: 'hint' }, 'Noch keine Bestleistungen.'),
     h('h2', { class: 'label' }, 'Backup'),
     h('section', { class: 'card' },
-      h('p', { class: 'hint' }, 'Alle Daten als JSON-Datei sichern oder wiederherstellen.'),
+      h('p', { class: 'hint' }, 'Deine Daten als JSON-Datei sichern oder wiederherstellen.'),
       h('div', { class: 'row' },
         h('a', { class: 'btn', href: '/api/export', download: `iron-arc-${today()}.json` }, 'Exportieren'),
         h('label', { class: 'btn ghost file' }, 'Importieren', h('input', { type: 'file', accept: '.json,application/json', onchange: importFile })))),
+    h('h2', { class: 'label' }, 'Konto'),
+    h('section', { class: 'card row spread' },
+      h('p', {}, 'Angemeldet als ', h('strong', {}, account.name)),
+      h('button', { class: 'btn ghost', 'data-key': 'logout', onclick: logout }, 'Abmelden')),
   ];
 }

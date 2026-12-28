@@ -12,13 +12,15 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
 - Arbeitsweise: Sonnet 5.6 setzt um, Opus 5.6 prüft (Funktion, Aussehen, alles durchtesten), ein neuer Sonnet 5.6
   setzt das Feedback um. Recherche/Nachschlagen macht Haiku.
 - Technik: **Python, uv und Docker**.
+- Version 2: wöchentliche Quest „Mobility Training“, Login für mehrere Nutzer, Bestenliste.
 - Kommunikation und Oberfläche auf Deutsch.
 
 ## Annahmen (von Claude, änderbar)
 - Backend FastAPI + SQLite (`sqlite3` aus der Standardbibliothek, kein ORM). Oberfläche HTML/CSS/JS ohne Framework,
   Build oder npm, ausgeliefert von derselben App.
 - Daten liegen in SQLite in einem Docker-Volume und überstehen Neustart und Neubau. Export/Import als JSON dient als Backup.
-- Ein Nutzer, kein Login. Darum ist der Port nur an `127.0.0.1` gebunden. Zugriff vom Handy oder Internet erst mit Login.
+- Der Port bleibt an `127.0.0.1` gebunden. Zugriff von anderen Geräten erst, wenn der Nutzer es will, und dann nur mit
+  HTTPS und eingeschränkter Registrierung (z. B. Einladungscode).
 - Stil ja, fremde Inhalte nein: kein Logo, Name, Text oder Bild von Life Reset kopieren. Illustrationen sind eigene SVG/CSS.
 
 ## Umfang Version 1
@@ -31,11 +33,27 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
    - Verlauf: ansehen, bearbeiten, löschen. Neue Bestleistung hervorheben.
 3. **Fortschritt**: Level, XP, Werte, Gewichtsverlauf je Übung als Diagramm, Bestleistungen, Export/Import.
 
-Nicht in Version 1: Rangliste, Konto/Sync, KI-Kalorien, App-Blocker, Meditation, Buchzusammenfassungen, Hard Mode.
+## Umfang Version 2
+1. **Wochen-Quests**: Quests gelten täglich oder wöchentlich (Montag bis Sonntag). Wöchentliche sind immer Abhak-Quests
+   mit Ziel „n-mal pro Woche“ (1–7, höchstens ein Haken pro Tag). Vorgabe für alle: „Mobility Training“, 1× pro Woche.
+   Auf „Heute“ stehen sie in einem eigenen Abschnitt mit Wochenfortschritt. Wird das Ziel geändert, gilt es für die ganze
+   laufende Woche, gesetzte Haken zählen weiter, frühere Wochen bleiben unverändert.
+2. **Konten**: Registrieren und Anmelden mit Nutzername und Passwort, Abmelden. Keine E-Mail, daher Passwort-Reset nur
+   per Befehl im Container. Jeder sieht und ändert nur eigene Daten. Neue Konten bekommen Kreatin, Wasser, Omega 3,
+   Vitamin D3, Vitamin B12 (täglich, ohne vorgegebene Dosis) und Mobility.
+   Daten aus Version 1 gehören dem **ersten** Konto, das sich registriert.
+3. **Bestenliste**: eigener Tab, „Diese Woche“ und „Gesamt“ nach XP, eigener Platz hervorgehoben. Andere sehen nur
+   Nutzername, Level, XP und aktuelle Streak, nie Trainings oder Quests. Gleiche XP = gleicher Platz.
+
+Bewusst nicht dabei: Freunde/Gruppen, Ligen, Saisons, Profilbilder, Rollen/Admin, Schutz gegen Schummeln.
+
+Nicht geplant: KI-Kalorien, App-Blocker, Meditation, Buchzusammenfassungen, Hard Mode.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
 - Erledigte Quest: 20 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
+- Wochen-Quest: 50 XP, sobald das Wochenziel erreicht ist, einmal pro Woche und auf den Tag gebucht, an dem es erreicht wurde.
+  Sie zählt als eine erledigte Quest (Disziplin), ist aber für die Tages-Streak egal.
 - Von Level n zu n+1 braucht es 100 × n XP, Start bei Level 1.
 - Werte: Stärke = Anzahl Sätze, Disziplin = erledigte Quests, Konstanz = längste Streak.
 - Ein Tag zählt für die Streak, wenn ein Workout gespeichert wurde oder alle Quests des Tages erledigt sind.
@@ -61,6 +79,10 @@ Nicht in Version 1: Rangliste, Konto/Sync, KI-Kalorien, App-Blocker, Meditation,
   Der Browser zeigt an, was die API liefert.
 - „Heute“ bestimmt der Browser und schickt es als lokales Datum mit; der Container läuft in UTC.
 - Fremde Container, Images und Volumes auf dem Rechner (z. B. `temptest-*`) nie stoppen oder löschen, kein `docker prune`.
+- Passwörter nur als `hashlib.scrypt`-Hash mit Salt, Sitzungs-Token nur gehasht in der DB, Cookie `HttpOnly` + `SameSite`.
+  Jede Abfrage filtert nach Nutzer; fremde IDs ergeben 404. Export/Import betrifft nur das eigene Konto.
+- Auf der echten Instanz (Port 5173) nie ein Testkonto registrieren, es würde die Daten aus Version 1 übernehmen.
+  Zum Testen immer eine eigene Instanz mit Wegwerf-Volume starten (Port 5174).
 - Tage immer als lokales `YYYY-MM-DD`, nie über `toISOString()` (sonst falscher Tag kurz nach Mitternacht).
 - Nutzereingaben und Importe nie ungefiltert als HTML einsetzen. Import prüfen, bevor er Daten ersetzt.
 - So wenig Code wie möglich, keine Funktionen auf Vorrat.

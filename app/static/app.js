@@ -1,13 +1,16 @@
 import { heroArt, icon, questArt, questIcon } from './art.js';
+import { showAuth } from './auth.js';
+import { showBoard } from './board.js';
 import { showProgress } from './progress.js';
-import { showTraining } from './training.js';
-import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, today } from './ui.js';
+import { loadDraft, showTraining } from './training.js';
+import { $, api, art, ask, attempt, h, modal, niceDay, num, once, shiftDay, today, weekStart } from './ui.js';
 
 const view = $('#view');
 let day = null; // null = heute, damit ein offener Tab nach Mitternacht richtig bleibt
 let filter = 'open';
 let run = 0;
 let busy = false; // sperrt die Quest-Liste, solange eine Buchung läuft
+export let account = null;
 
 export function setChips(data) {
   const { level, streak } = data;
@@ -29,7 +32,7 @@ export async function render() {
   const route = location.hash.slice(1) || 'heute';
   document.querySelectorAll('.tabs a').forEach((a) =>
     a.hash === `#${route}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const show = { heute: showToday, training: showTraining, fortschritt: showProgress }[route] || showToday;
+  const show = { heute: showToday, training: showTraining, fortschritt: showProgress, bestenliste: showBoard }[route] || showToday;
   const key = document.activeElement?.dataset?.key;
   const inView = view.contains(document.activeElement);
   const ok = await attempt(async () => {
@@ -62,7 +65,7 @@ async function showToday() {
   else if (done.length) slogan = 'Läuft bei dir. Bleib dran!';
 
   const empty = !data.quests.length
-    ? ['Noch keine Quests', 'Lege mit + deine erste tägliche Quest an.']
+    ? ['Keine Tages-Quests', 'Lege mit + eine tägliche Quest an.']
     : filter === 'open' ? ['Quest-Log leer', 'Alle Quests für diesen Tag sind erledigt.'] : ['Noch nichts erledigt', 'Hak deine erste Quest ab.'];
 
   return [
@@ -83,17 +86,24 @@ async function showToday() {
     shown.length
       ? h('ul', { class: 'quests' }, shown.map((q) => questCard(q, date)))
       : h('div', { class: 'empty' }, h('h2', {}, empty[0]), h('p', {}, empty[1])),
+    ...(data.weekly.length ? [
+      h('h2', { class: 'label' }, `Wochen-Quests · ${niceDay(weekStart(date))} – ${niceDay(shiftDay(weekStart(date), 6))}`),
+      h('ul', { class: 'quests' }, data.weekly.map((q) => questCard(q, date))),
+    ] : []),
   ];
 }
 
 function questCard(quest, date) {
   const amount = quest.kind === 'amount';
+  const weekly = quest.period === 'week';
+  const reached = weekly ? quest.count >= quest.target : quest.done;
+  const xp = weekly ? '+50 XP' : '+20 XP';
   const step = async (delta, button) => {
     if (busy) return;
     busy = true;
     const card = button.closest('li');
     const saved = await attempt(() => api('/api/entries', 'POST', { quest_id: quest.id, date, today: today(), delta }));
-    if (saved && filter === 'open') await celebrate(card, quest.id, date, button.dataset.key);
+    if (saved && filter === 'open' && !weekly) await celebrate(card, quest.id, date, button.dataset.key);
     await render();
     busy = false;
   };
@@ -104,20 +114,27 @@ function questCard(quest, date) {
       onclick: (e) => step(delta, e.currentTarget),
     }, `${delta < 0 ? '−' : '+'}${num(Math.abs(delta))}`);
 
-  return h('li', { class: `quest${quest.done ? ' done' : ''}` },
+  const hint = quest.unit ? ` · ${quest.unit}` : '';
+  let info = `Täglich${hint}`;
+  const span = weekStart(date) === weekStart(today()) ? 'diese Woche' : 'Mal';
+  if (weekly) info = `${Math.min(quest.count, quest.target)} / ${quest.target} ${span}${hint}`;
+  if (amount) info = `${num(quest.value)} / ${num(quest.target)} ${quest.unit}`;
+
+  return h('li', { class: `quest${reached ? ' done' : ''}` },
     art(questArt(quest)),
     h('div', { class: 'qhead' },
-      h('span', { class: 'badge' }, quest.done ? '✓ +20 XP' : '+20 XP'),
+      h('span', { class: 'badge' }, reached ? `✓ ${xp}` : xp),
       quest.deleted_on === null && h('button', { class: 'badge', 'data-key': `q${quest.id}:edit`, 'aria-label': `${quest.name} bearbeiten`, onclick: () => busy || editQuest(quest) }, '✎')),
     h('div', { class: 'qbody' },
       h('div', { class: 'qtext' },
         h('h2', {}, art(icon(questIcon(quest)), 'ico'), ' ', quest.name),
-        h('p', { class: 'mono' }, amount ? `${num(quest.value)} / ${num(quest.target)} ${quest.unit}` : `Täglich${quest.unit ? ` · ${quest.unit}` : ''}`)),
+        h('p', { class: 'mono' }, info)),
       !amount && h('button', {
         class: 'check', 'data-key': `q${quest.id}:check`, 'aria-pressed': String(quest.done), 'aria-label': `${quest.name} erledigt`,
         onclick: (e) => step(quest.done ? -1 : 1, e.currentTarget),
       }, '✓')),
     amount && xpBar(quest.value, quest.target, `${quest.name}: Fortschritt`, 12),
+    weekly && xpBar(quest.count, quest.target, `${quest.name}: Wochenfortschritt`, quest.target),
     amount && h('div', { class: 'row steps' }, stepButton(-quest.steps[0]), quest.steps.map(stepButton)));
 }
 
@@ -140,6 +157,10 @@ function editQuest(quest) {
   const kind = h('select', { disabled: !!quest },
     h('option', { value: 'check' }, 'Ja / Nein (abhaken)'), h('option', { value: 'amount' }, 'Menge (z. B. Liter)'));
   kind.value = quest?.kind ?? 'check';
+  const period = h('select', { disabled: !!quest }, h('option', { value: 'day' }, 'Täglich'), h('option', { value: 'week' }, 'Wöchentlich'));
+  period.value = quest?.period ?? 'day';
+  const times = h('select', {}, [1, 2, 3, 4, 5, 6, 7].map((n) => h('option', { value: n }, `${n}× pro Woche`)));
+  times.value = quest?.period === 'week' ? String(quest.target) : '1';
   const note = h('input', { value: quest?.kind === 'check' ? quest.unit : '', maxlength: 12, placeholder: 'z. B. 5 g' });
   const target = h('input', { value: quest?.kind === 'amount' ? num(quest.target).replace(/\./g, '') : '', inputmode: 'decimal', placeholder: '3' });
   const unit = h('input', { value: quest?.kind === 'amount' ? quest.unit : '', maxlength: 12, placeholder: 'l' });
@@ -147,16 +168,27 @@ function editQuest(quest) {
   const checkFields = h('div', {}, field('Hinweis (optional)', note));
   const amountFields = h('div', {}, field('Tagesziel', target), field('Einheit', unit), field('Schritte (1 oder 2, mit Leerzeichen)', steps),
     quest && h('p', { class: 'hint' }, 'Ein neues Ziel gilt ab heute, frühere Tage bleiben wie sie waren.'));
-  const sync = () => { checkFields.hidden = kind.value !== 'check'; amountFields.hidden = kind.value !== 'amount'; };
-  kind.onchange = sync;
+  const weekFields = h('div', {}, field('Wochenziel', times),
+    quest && h('p', { class: 'hint' }, 'Ein neues Ziel gilt für die ganze laufende Woche, frühere Wochen bleiben wie sie waren.'));
+  const kindField = field('Art', kind);
+  const sync = () => {
+    const weekly = period.value === 'week';
+    if (weekly) kind.value = 'check'; // Wochen-Quests sind immer Abhak-Quests
+    kindField.hidden = weekly;
+    weekFields.hidden = !weekly;
+    checkFields.hidden = kind.value !== 'check';
+    amountFields.hidden = kind.value !== 'amount';
+  };
+  kind.onchange = period.onchange = sync;
   sync();
   const error = h('p', { class: 'error', role: 'alert' });
 
   const save = once(async () => {
     const amount = kind.value === 'amount';
+    const weekly = period.value === 'week';
     const body = {
-      name: name.value, kind: kind.value, today: today(),
-      target: amount ? toNumber(target.value) : 1,
+      name: name.value, kind: kind.value, period: period.value, today: today(),
+      target: amount ? toNumber(target.value) : weekly ? Number(times.value) : 1,
       unit: (amount ? unit : note).value.trim(),
       steps: amount ? steps.value.trim().split(/\s+/).map(toNumber) : [],
     };
@@ -185,7 +217,7 @@ function editQuest(quest) {
   const dialog = modal('sheet',
     h('form', { onsubmit: (e) => { e.preventDefault(); save(); }, novalidate: true },
       h('h2', {}, quest ? 'Quest bearbeiten' : 'Neue Quest'),
-      field('Name', name), field('Art', kind), checkFields, amountFields, error,
+      field('Name', name), field('Häufigkeit', period), kindField, weekFields, checkFields, amountFields, error,
       h('div', { class: 'row end' },
         quest && h('button', { type: 'button', class: 'btn danger push-left', onclick: remove }, 'Löschen'),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => dialog.close() }, 'Abbrechen'),
@@ -196,6 +228,18 @@ $('#hero').append(art(heroArt(), 'art heroart'),
   h('p', { class: 'kanji' }, '鉄の章'),
   h('p', { class: 'headline' }, 'Mach dein Training zum ', h('em', {}, 'Game')));
 
-addEventListener('hashchange', () => { document.querySelectorAll('dialog').forEach((d) => d.close()); render(); scrollTo(0, 0); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !location.hash.startsWith('#training')) render(); });
-render();
+async function start() {
+  let session;
+  const ok = await attempt(async () => { session = await api('/api/session'); });
+  if (!ok) return view.replaceChildren(h('div', { class: 'empty' }, h('h2', {}, 'Keine Verbindung'), h('button', { class: 'btn', onclick: () => location.reload() }, 'Erneut versuchen')));
+  // Anderer Tab hat das Konto gewechselt: nichts vom alten weiter anzeigen.
+  addEventListener('storage', (e) => { if (e.key === 'iron-arc-session') location.reload(); });
+  if (!session.user) return showAuth(session.unclaimed);
+  account = session.user;
+  loadDraft(account);
+  document.body.classList.remove('guest');
+  addEventListener('hashchange', () => { document.querySelectorAll('dialog').forEach((d) => d.close()); render(); scrollTo(0, 0); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !location.hash.startsWith('#training')) render(); });
+  render();
+}
+start();
