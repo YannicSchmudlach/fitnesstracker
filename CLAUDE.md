@@ -72,7 +72,8 @@ Annahmen (von Claude, änderbar):
 - Die Pläne für alle nutzen nur vorhandene Übungen aus dem Katalog.
 - Ein Plan hat Trainingstage. Der aktive Plan schlägt den nächsten Tag vor (der nach dem zuletzt gespeicherten).
 - Einstiegsphase: Bei fertigen Plänen ist in den ersten 14 Tagen jede Übung einen Satz kürzer (mindestens 1). Sie beginnt
-  mit dem ersten Training des Plans und nach 28 oder mehr Tagen Pause erneut. Eigene Pläne haben keine Einstiegsphase.
+  mit dem ersten Training des Plans und nach 28 oder mehr Tagen Pause erneut. Eigene Pläne und sanfte Pläne (Mobility,
+  Yoga, Faszienrolle, Füße) haben keine Einstiegsphase.
 - Eigener Plan: leer beginnen oder einen fertigen kopieren und anpassen. Vorlagen aus Version 1 bleiben.
 - Geführtes Training: eine Übung nach der anderen mit Bild, Ziel (Sätze, Wiederholungen, Pause) und nächster Übung.
 - Duo an **einem** Gerät: beide wechseln sich satzweise ab, jeder mit eigenen Gewichten und ggf. eigener Variante.
@@ -90,9 +91,8 @@ Vom Nutzer festgelegt:
 - Fünf neue Übungen ohne Gewicht mit Bild: Kniebeuge, Tischrudern, Pike-Liegestütze, enge Liegestütze, Rückenstrecken.
 
 Annahmen (von Claude, änderbar):
-- Beim Registrieren kann man „Er“ oder „Sie“ wählen (freiwillig, setzt die Figur
-  in den Übungen und im großen Bild, änderbar unter Fortschritt → Konto). Nur bei „Sie“ kommt Eisen als
-  tägliche Quest dazu. Ausdauertraining bekommen alle, auch bestehende Konten.
+- „Er“ oder „Sie“ setzt die Figur in den Übungen und im großen Bild (seit Version 7 Pflicht und fest). Nur wer sich mit
+  „Sie“ registriert, bekommt Eisen als tägliche Quest dazu. Ausdauertraining bekommen alle, auch bestehende Konten.
 - Supplement ist ein Merkmal der Quest (Kreatin, Omega 3, D3, B12, Eisen), bei eigenen Quests im Formular wählbar.
   XP werden berechnet, deshalb gelten die 5 XP auch rückwirkend.
 - Körpergewicht: ein Wert pro Tag, auch nachträglich, im Tab Fortschritt. Es ist privat (nie in der Bestenliste),
@@ -103,7 +103,7 @@ Vom Nutzer festgelegt:
 - Die Messungen der Withings Body Scan beider Personen kommen automatisch in die App. Eintragen von Hand bleibt möglich.
 
 Annahmen (von Claude, änderbar):
-- Nur das Körpergewicht. Körperfett, Muskelmasse usw. liefert die API auch, das ist nicht eingebaut.
+- Körpergewicht und seit Version 7 die Schritte. Körperfett, Muskelmasse usw. liefert die API auch, das ist nicht eingebaut.
 - Jeder verbindet unter Fortschritt sein eigenes Withings-Konto (OAuth). Eins kann nur an einem Iron-Arc-Konto hängen.
 - Der Server fragt alle 15 Minuten nach. Kein Webhook, denn die App ist nicht öffentlich erreichbar.
 - Pro Tag zählt die erste Messung. Ein vorhandener Wert wird nie überschrieben, Handeinträge haben damit Vorrang.
@@ -121,7 +121,7 @@ Vom Nutzer festgelegt:
 - Fertige Mobility-Pläne.
 
 Annahmen (von Claude, änderbar):
-- 330 Übungen, Bereiche (`group`): push, pull, legs, core, full, mobility. „Calisthenics“ ist das Feld `calisthenics`.
+- Bereiche (`group`): push, pull, legs, core, full, mobility, yoga, roller (Faszienrolle), feet (Füße). „Calisthenics“ ist das Feld `calisthenics`.
 - `assisted`: Maschinen mit Unterstützungsgewicht (mehr ist leichter). Sie zählen für XP und „Letztes Mal“, aber nicht für
   Rekorde, Bestleistungen und Diagramm.
 - `places`: `home` nur, wenn zwei 10-kg-Hanteln, Matte, Stuhl, Wand oder Alltagsdinge (Springseil, Besenstiel, Ball) reichen, `office` nur ohne Gerät.
@@ -135,6 +135,28 @@ Annahmen (von Claude, änderbar):
 
 Nicht geplant: KI-Kalorien, App-Blocker, angeleitete Meditationen (nur die Abhak-Quest), Buchzusammenfassungen, Hard Mode.
 
+## Umfang Version 7: Schritte, Yoga, Füße, Faszienrolle
+Vom Nutzer festgelegt:
+- Die Schritte werden aus Withings ausgelesen. Tägliche Aufgabe: 10.000 Schritte, 20 XP.
+- Übungen gegen Plattfuß (auch mit Alltagsdingen wie einem Handtuch) und mit der Faszienrolle.
+- Wöchentliche Aufgabe Yoga mit einem Plan mit vielen Übungen.
+- Neue Übungen: aus mehreren Quellen recherchiert, hochwertig, für Anfänger und Fortgeschrittene.
+- Er/Sie wird beim Registrieren einmal festgelegt und ändert sich danach nicht.
+- Bei Mobility und Yoga gibt es keine Bewertung.
+
+Annahmen (von Claude, änderbar):
+- „Schritte“ ist eine Mengen-Quest (+1.000 / +5.000, auch von Hand). Yoga zählt 1× pro Woche und wird von Hand abgehakt.
+  Bestehende Konten bekommen beide, Schritte erst ab dem Tag nach dem Update (frühere Streaks bleiben).
+- Withings füllt jede Mengen-Quest mit der Einheit „Schritte“, für die letzten 7 Tage, ohne einen höheren Wert zu
+  verkleinern. Dafür braucht es das Recht `user.activity`, bestehende Verbindungen müssen einmal neu verbunden werden.
+  Die Waage zählt keine Schritte: nötig sind eine Withings-Uhr oder die in der Withings-App verknüpfte Schrittzählung
+  des Handys.
+- Konten aus der Zeit davor wählen Er/Sie einmal neu (der alte Wert ließ sich versehentlich umschalten). Ändern lässt es
+  sich nicht mehr, auch nicht per Import. Im Duo ist die eigene Figur die des Kontos, der Partner die andere.
+- „Keine Bewertung“ heißt: Übungen aus Mobility, Yoga, Faszienrolle und Füße zählen nicht für Rekorde, Bestleistungen und
+  Diagramm. XP, Sätze, Streak und „Letztes Mal“ bleiben.
+- Backups vor Version 5 bekommen beim Import Yoga und Schritte dazu.
+
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
 - Erledigte Quest: 20 XP, Supplements (Kreatin, Omega 3, D3, B12, Eisen) nur 5 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
@@ -145,6 +167,7 @@ Nicht geplant: KI-Kalorien, App-Blocker, angeleitete Meditationen (nur die Abhak
 - Ein Tag zählt für die Streak, wenn ein Workout gespeichert wurde oder alle Quests des Tages erledigt sind.
   Ein noch offener heutiger Tag bricht die Streak nicht.
 - Bestleistung = höchstes Gewicht einer Übung bei mindestens 1 Wiederholung. Der allererste Eintrag zählt nicht als Rekord.
+  Unterstützte Maschinen und sanfte Übungen (Mobility, Yoga, Faszienrolle, Füße) haben keine Bestleistungen.
 
 ## Design
 - Fast schwarzer, warmer Hintergrund (`#0b0a08`), Karten `#1a1713` mit feinem Rand, Text creme (`#f3ead9`),

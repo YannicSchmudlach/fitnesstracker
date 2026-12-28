@@ -78,6 +78,20 @@ CREATE TABLE withings(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE
   since INTEGER NOT NULL DEFAULT 0, synced INTEGER, failed INTEGER NOT NULL DEFAULT 0);
 PRAGMA user_version = 7;
 """
+# Yoga für alle, Schritte erst ab morgen: date('now') ist UTC, und weder ein erledigter Tag noch der Vortag soll die Streak verlieren.
+# Das Geschlecht wird neu gefragt: es ließ sich versehentlich umschalten.
+MIGRATION_8 = """
+ALTER TABLE withings ADD COLUMN activity INTEGER NOT NULL DEFAULT 0;
+UPDATE users SET person = NULL;
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Yoga', 'check', 1, '', '[]', '2000-01-01', id, 'week' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND lower(trim(q.name)) = 'yoga');
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Schritte', 'amount', 10000, 'Schritte', '[1000, 5000]', date('now', '+1 day'), id, 'day' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND q.kind = 'amount'
+      AND lower(trim(q.unit)) = 'schritte');
+PRAGMA user_version = 8;
+"""
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -98,10 +112,11 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 7:
+        if version < 8:
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
-            steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "") + MIGRATION_7
+            steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "")
+            steps += (MIGRATION_7 if version < 7 else "") + MIGRATION_8
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

@@ -51,20 +51,21 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 ## Funktionen
 
 ### 🔥 Quests
-- **Täglich:** Wasser in Litern, Kreatin, Omega 3, Vitamin D3, Vitamin B12 und Lesen sind schon angelegt.
-  Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst.
-- **Wöchentlich:** Mobility Training, Ausdauertraining (2×) und Meditieren.
+- **Täglich:** Wasser in Litern, 10.000 Schritte, Kreatin, Omega 3, Vitamin D3, Vitamin B12 und Lesen sind schon angelegt.
+  Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst. Er oder Sie legst du dort einmal fest, es bestimmt deine Figur.
+- **Wöchentlich:** Mobility Training, Yoga, Ausdauertraining (2×) und Meditieren.
 - Eigene Quests anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge.
 
 ### 🏋️ Training
-- **48 fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core und Mobility.
-- **330 Übungen** (Gym, Calisthenics, Kettlebell, Mobility), jede mit eigener animierter Zeichnung, Anleitung und typischem Fehler.
+- **Fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core, Mobility, Yoga, Faszienrolle und Füße.
+- **Großer Übungskatalog** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß), jede Übung
+  mit eigener animierter Zeichnung, Anleitung und typischem Fehler.
 - **Geführtes Training:** eine Übung nach der anderen, mit Ziel, Pause und deinen letzten Werten.
 - **Duo-Workout:** zwei Personen, ein Gerät, satzweise abwechselnd. Gespeichert wird in beide Konten.
 - Eigene Pläne bauen oder einen fertigen kopieren und anpassen.
 
 ### 📈 Fortschritt
-- Level, XP, Streak und Bestleistungen.
+- Level, XP, Streak und Bestleistungen (keine bei Mobility, Yoga, Faszienrolle und Füßen).
 - Gewichtsverlauf je Übung und dein Körpergewicht als Kurve, von einem Monat bis „Alles“.
 
 ### 🏆 Bestenliste
@@ -85,10 +86,14 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - Ein Tag zählt für die **Streak**, wenn du trainiert oder alle Tages-Quests erledigt hast.
 - XP werden immer aus deinen Einträgen berechnet. Doppelt abhaken bringt also nichts.
 
-## Withings-Waage
+## Withings
 
-Optional: Die App holt dein Gewicht alle 15 Minuten selbst von Withings. Pro Tag zählt die erste Messung,
-vorhandene Werte werden nie überschrieben.
+Optional: Die App holt Gewicht und Schritte alle 15 Minuten selbst von Withings.
+
+- **Gewicht:** Pro Tag zählt die erste Messung, vorhandene Werte werden nie überschrieben.
+- **Schritte:** füllen Mengen-Quests mit der Einheit „Schritte“, ein höherer Wert von Hand bleibt. Die Waage zählt keine
+  Schritte: Dafür brauchst du eine Withings-Uhr oder du verknüpfst in der Withings-App die Schrittzählung deines Handys
+  (Apple Health, Health Connect oder Samsung Health). Wer schon verbunden war, tippt einmal auf „Neu verbinden“.
 
 1. Im [Withings-Entwicklerportal](https://developer.withings.com/dashboard/) eine App anlegen. Callback-URL ist die
    Adresse, unter der du Iron Arc aufrufst, mit `/` am Ende, z. B. `https://<rechnername>.<tailnet>.ts.net/`.
@@ -164,7 +169,7 @@ app/
 ├── logic.py           Spielregeln und Eingabeprüfung
 ├── db.py              SQLite und Migrationen
 ├── auth.py            Passwörter und Sitzungen
-├── withings.py        Abgleich mit der Withings-Waage
+├── withings.py        Abgleich mit Withings
 ├── reset_password.py  Passwort neu setzen
 ├── plans.json         Übungen und Trainingspläne
 └── static/            Oberfläche: HTML, CSS, JavaScript und SVG-Zeichnungen

@@ -22,8 +22,8 @@ def client():
     return TestClient(app, base_url="http://localhost")
 
 
-def register(api, name="Held", password=PASSWORD):
-    return api.post("/api/register", json={"name": name, "password": password, "repeat": password})
+def register(api, name="Held", password=PASSWORD, person="m"):
+    return api.post("/api/register", json={"name": name, "password": password, "repeat": password, "person": person})
 
 
 @pytest.fixture

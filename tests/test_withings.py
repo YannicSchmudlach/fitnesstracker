@@ -6,7 +6,7 @@ import sqlite3
 import threading
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -33,6 +33,7 @@ class Fake:
 
     def __init__(self):
         self.pages, self.person, self.calls, self.fail, self.refreshes = [[]], 363, [], set(), 0
+        self.activity, self.scope = [[]], "user.metrics"  # Schritte je Seite, erteilte Rechte (None: fehlt)
 
     def __call__(self, path, form, token=None):
         self.calls.append((path, dict(form), token))
@@ -41,9 +42,12 @@ class Fake:
             raise withings.Rejected("Status 601")
         if path == "/v2/oauth2":
             self.refreshes += 1
-            return {"userid": self.person, "access_token": f"geheim-a{self.refreshes}",
+            scope = {} if self.scope is None or kind == "refresh_token" else {"scope": self.scope}
+            return scope | {"userid": self.person, "access_token": f"geheim-a{self.refreshes}",
                     "refresh_token": f"geheim-r{self.refreshes}", "expires_in": 10800}
         page = form.get("offset", 0)
+        if kind == "getactivity":
+            return {"activities": self.activity[page], "more": page + 1 < len(self.activity), "offset": page + 1}
         return {"updatetime": str(1000 + page), "timezone": "Europe/Berlin", "measuregrps": self.pages[page],
                 "more": int(page + 1 < len(self.pages)), "offset": page + 1}
 
@@ -79,7 +83,7 @@ def test_connect_and_sync(fake, api):
     link = progress(api)["withings"]
     assert link["connected"] is False and link["synced"] is None
     query = parse_qs(urlparse(link["url"]).query)
-    assert query["redirect_uri"] == ["http://localhost/"] and query["scope"] == ["user.metrics"]
+    assert query["redirect_uri"] == ["http://localhost/"] and query["scope"] == ["user.metrics,user.activity"]
     api.put("/api/weights", json={"date": "2026-12-01", "today": T, "kg": 90})
     fake.pages = [
         [measure("2026-12-03T08:00", 76.04), measure("2026-12-01T06:00", 75), measure("2026-12-04T06:00", 74, attrib=1),
@@ -263,6 +267,98 @@ def test_code_stays_out_of_access_log():
     assert logging.getLogger("uvicorn.access").filter(record) and "abc" not in record.getMessage()
 
 
+def row(date, steps, zone="Europe/Berlin"):
+    return {"date": date, "timezone": zone, "steps": steps, "is_tracker": False, "brand": 18}
+
+
+def ago(days):
+    return (datetime.now(timezone.utc).date() - timedelta(days)).isoformat()
+
+
+def add_quest(api, name="Schritte", target=10000, unit="Schritte", since="2000-01-01"):
+    body = {"name": name, "kind": "amount", "target": target, "unit": unit, "steps": [1000], "today": since}
+    return api.post("/api/quests", json=body).json()["id"]
+
+
+def values(api, quest):
+    return {e["date"]: e["value"] for e in api.get("/api/export").json()["entries"] if e["quest_id"] == quest}
+
+
+def test_steps(fake, api):
+    fake.scope = "user.metrics,user.activity"
+    walk, other, gone = add_quest(api), add_quest(api, "Gehen", 5000, " SCHRITTE "), add_quest(api, "Alt")
+    late = add_quest(api, "Neu", since=ago(1))
+    api.delete(f"/api/quests/{gone}", params={"today": ago(2)}, headers=JSON)
+    api.post("/api/entries", json={"quest_id": walk, "date": ago(2), "today": ago(0), "delta": 9000})
+    api.post("/api/entries", json={"quest_id": walk, "date": ago(1), "today": ago(0), "delta": 100})
+    fake.activity = [
+        [row(ago(2), 4000), row(ago(1), 3000), row(ago(3), 0), row(ago(4), -5), row("gestern", 5), row("2099-01-01", 5)],
+        [row(ago(1), 8423), row(ago(1), 12), row(ago(5), 10**9), row(ago(6), 7, "Nirgendwo/Stadt"),
+         {"date": ago(6), "timezone": "Europe/Berlin"}, row(ago(6), "7")],
+    ]
+    assert connect(api).status_code == 204
+    assert progress(api)["withings"] | {"url": ""} == {
+        "url": "", "connected": True, "synced": stored()[0]["synced"], "failed": False, "activity": True}
+    assert values(api, walk) == {ago(2): 9000, ago(1): 8423, ago(5): 100_000}
+    assert values(api, other) == {ago(2): 4000, ago(1): 8423, ago(5): 100_000}
+    assert values(api, gone) == {ago(5): 100_000}  # nur an Tagen, an denen sie lief
+    assert values(api, late) == {ago(1): 8423}
+    assert values(api, 2) == {}  # Wasser bleibt
+    sent = [form for _, form, _ in fake.calls if form.get("action") == "getactivity"]
+    assert sent[0]["data_fields"] == "steps" and sent[1]["offset"] == 1
+    assert (sent[0]["startdateymd"], sent[0]["enddateymd"]) == (ago(6), ago(-1))
+
+    fake.activity = [[row(ago(1), 50)]]  # nie verkleinern
+    withings.sync(1)
+    assert values(api, walk)[ago(1)] == 8423
+
+
+@pytest.mark.parametrize("scope, granted", [("user.metrics", False), ("user.metrics, user.activity", True), (None, True)])
+def test_steps_need_the_permission(fake, api, scope, granted):
+    fake.scope = scope
+    connect(api)
+    assert any(form.get("action") == "getactivity" for _, form, _ in fake.calls) is granted
+    with db.connect() as con:
+        con.execute("UPDATE withings SET expires = 0")
+    withings.sync(1)  # beim Erneuern bleibt das Recht, wie es war
+    assert progress(api)["withings"]["activity"] is granted
+
+
+def test_failing_steps_keep_the_weights(fake, api):
+    fake.scope, fake.fail = "user.metrics,user.activity", {"getactivity"}
+    fake.pages = [[measure("2026-12-02T06:00", 80)]]
+    assert connect(api).status_code == 204
+    assert progress(api)["weights"][0]["kg"] == 80 and progress(api)["withings"]["failed"] is True
+    assert stored()[0]["since"] == 1000
+
+
+def test_failing_weights_keep_the_steps(fake, api):
+    fake.scope, fake.fail = "user.metrics,user.activity", {"getmeas"}
+    walk = add_quest(api)
+    fake.activity = [[row(ago(1), 500)]]
+    assert connect(api).status_code == 204
+    assert values(api, walk) == {ago(1): 500} and progress(api)["withings"]["failed"] is True
+    assert stored()[0]["since"] == 0
+
+
+def test_disconnected_during_step_fetch(fake, api, monkeypatch):
+    fake.scope = "user.metrics,user.activity"
+    walk = add_quest(api)
+    connect(api)
+    fake.activity = [[row(ago(1), 500)]]
+
+    def interrupted(path, form, token=None):
+        body = fake(path, form, token)
+        if form.get("action") == "getactivity":
+            with db.connect() as con:
+                con.execute("DELETE FROM withings")
+        return body
+
+    monkeypatch.setattr(withings, "post", interrupted)
+    withings.sync(1)
+    assert values(api, walk) == {}
+
+
 def test_migration_from_6(tmp_path, monkeypatch):
     path = tmp_path / "old.db"
     con = old_database(path, 2)
@@ -275,9 +371,10 @@ def test_migration_from_6(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 7
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 8
     assert con.execute("SELECT * FROM weights").fetchall() == [(1, T, 80.0)]
     con.execute("PRAGMA foreign_keys = ON")
     con.execute("INSERT INTO withings(user_id, withings_id, access, refresh, expires) VALUES(1, '1', 'a', 'r', 0)")
+    con.executescript("DELETE FROM entries; DELETE FROM quests;")  # Migration 8 legt Yoga und Schritte an, die auf das Konto zeigen
     con.execute("DELETE FROM users WHERE id = 1")
     assert con.execute("SELECT count(*) FROM withings").fetchone()[0] == 0

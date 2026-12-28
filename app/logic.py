@@ -25,8 +25,9 @@ BUILTIN_TEMPLATES = [
 
 PLANS = json.loads(Path(__file__).with_name("plans.json").read_text("utf-8"))
 CATALOG = PLANS["exercises"]
-# Unterstützungsgewicht: mehr ist leichter, also weder Rekord noch Verlauf.
-ASSISTED = {e["name"].casefold() for e in CATALOG.values() if e.get("assisted")}
+GENTLE = {"mobility", "yoga", "roller", "feet"}  # Bereiche und Plantypen ohne Bewertung und Einstiegsphase
+# Weder Rekord noch Verlauf: Unterstützungsgewicht (mehr ist leichter) und die sanften Bereiche.
+UNRANKED = {e["name"].casefold() for e in CATALOG.values() if e.get("assisted") or e["group"] in GENTLE}
 BUILTIN_PLANS = {p["key"]: p for p in PLANS["plans"]}
 CORE = next(p for p in PLANS["plans"] if p["type"] == "core")
 CORE_DAYS = {d["key"] for d in CORE["days"]}
@@ -52,7 +53,7 @@ def plan_state(plan: dict, workouts: list, today: str) -> dict:
     starter = previous is None or (now - previous).days >= PAUSE_DAYS or (now - begin).days < START_DAYS
     return {
         "next": days[(days.index(last) + 1) % len(days)] if last in days else days[0],
-        "starter": starter and not plan.get("own") and plan.get("type") != "mobility",
+        "starter": starter and not plan.get("own") and plan.get("type") not in GENTLE,
     }
 
 
@@ -62,6 +63,8 @@ def _check(name: str, period: str = "day", target: int = 1, unit: str = "", **ex
 
 ENDURANCE = _check("Ausdauertraining", "week", 2)
 IRON = _check("Eisen", supplement=True)  # nur für "f"
+YOGA = _check("Yoga", "week")
+STEPS = {"name": "Schritte", "kind": "amount", "target": 10000, "unit": "Schritte", "steps": [1000, 5000], "period": "day"}
 SUPPLEMENT_NAMES = {"kreatin", "omega 3", "vitamin d3", "vitamin b12", "eisen"}  # für Backups ohne das Merkmal
 # Jedes neue Konto startet damit.
 DEFAULT_QUESTS = [
@@ -71,6 +74,8 @@ DEFAULT_QUESTS = [
     ENDURANCE,
     *(_check(name, supplement=True) for name in ("Omega 3", "Vitamin D3", "Vitamin B12")),
     _check("Meditieren", "week"),
+    YOGA,
+    STEPS,
     _check("Lesen"),
 ]
 
@@ -194,6 +199,8 @@ class Register(Model):
 
     @model_validator(mode="after")
     def same(self):
+        if not self.person:
+            raise ValueError("Bitte wähle „Er“ oder „Sie“ aus.")
         if self.password != self.repeat:
             raise ValueError("Die Passwörter stimmen nicht überein")
         return self
@@ -337,6 +344,13 @@ class WeightIn(WeightData):
         return self
 
 
+class StepsData(Model):
+    """Ein Tag aus Withings."""
+
+    date: Day
+    steps: int = Field(gt=0)
+
+
 class WithingsIn(Model):
     code: str = Field(min_length=1, max_length=500)
     state: str = Field(min_length=1, max_length=200)
@@ -368,7 +382,7 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3, 4]
+    version: Literal[1, 2, 3, 4, 5]
     weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None
@@ -412,6 +426,11 @@ def near_server_date(today: str) -> None:
 
 def is_active(quest: dict, day: str) -> bool:
     return quest["created_on"] <= day and (quest["deleted_on"] is None or day < quest["deleted_on"])
+
+
+def is_steps(quest: dict) -> bool:
+    """Am Merkmal erkannt, nicht am Namen: übersteht Umbenennen, Zieländerung und Neuanlegen."""
+    return quest["kind"] == "amount" and quest["unit"].strip().casefold() == "schritte"
 
 
 def is_done(quest: dict, value: float) -> bool:
@@ -513,14 +532,14 @@ def records(workouts: list) -> tuple[dict, dict, dict]:
     """(neue Rekorde je Workout-ID, Bestleistung je Übung, Verlauf je Übung).
 
     Mit Gewicht zählt das höchste Gewicht, ohne Gewicht die meisten Wiederholungen bzw. Sekunden.
-    Unterstützte Übungen (ASSISTED) zählen nicht.
+    Übungen aus UNRANKED zählen nicht.
     """
     fresh, best, days = {}, {}, {}
     for w in sorted(workouts, key=lambda w: (w["date"], w["id"])):
         tops: dict[tuple, tuple] = {}
         for exercise in w["exercises"]:
             key = exercise["name"].casefold(), exercise.get("unit", "reps")
-            if key[0] in ASSISTED:
+            if key[0] in UNRANKED:
                 continue
             for s in exercise["sets"]:
                 if s["reps"] > 0 and (key not in tops or (s["weight"], s["reps"]) > tops[key][:2]):

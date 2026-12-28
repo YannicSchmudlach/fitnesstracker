@@ -135,8 +135,8 @@ def register(body: logic.Register, request: Request, response: Response):
     return {"name": body.name, "first": user == 1}
 
 
-def add_default(con, user: int, quest: dict) -> None:
-    db.insert(con, "quests", {**quest, "user_id": user, "created_on": "2000-01-01", "deleted_on": None})
+def add_default(con, user: int, quest: dict, created_on: str = "2000-01-01") -> None:
+    db.insert(con, "quests", {**quest, "user_id": user, "created_on": created_on, "deleted_on": None})
 
 
 def check_password(request: Request, name: str, password: str) -> int | None:
@@ -450,7 +450,7 @@ def get_plans(user: User, today: logic.Day):
         for p in own
     ]
     return {
-        **{k: logic.PLANS[k] for k in ("note", "warmup", "progression", "mobility")},
+        **{k: logic.PLANS[k] for k in ("note", "warmup", "progression", "care")},
         "plans": plans,
         "state": {p["key"]: logic.plan_state(p, workouts, today) for p in plans},
         "core": logic.CORE["key"],
@@ -466,6 +466,10 @@ def update_settings(user: User, settings: logic.Settings):
         values = settings.model_dump(exclude_unset=True)
         if values.get("plan") and values["plan"] not in logic.BUILTIN_PLANS.keys() | own_plans(con, user):
             raise HTTPException(404, "Plan nicht gefunden")
+        if "person" in values and (
+            values["person"] is None or con.execute("SELECT person FROM users WHERE id = ?", (user,)).fetchone()[0]
+        ):
+            raise HTTPException(409, "Dein Geschlecht ist schon festgelegt und lässt sich nicht ändern.")
         for column, value in values.items():  # nur die Feldnamen des Modells
             con.execute(f"UPDATE users SET {column} = ? WHERE id = ?", (value, user))
 
@@ -507,7 +511,7 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        return {"app": "iron-arc", "version": 4, "active_plan": me["plan"], "person": me["person"]} | {
+        return {"app": "iron-arc", "version": 5, "active_plan": me["plan"], "person": me["person"]} | {
             table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")
         }
 
@@ -545,16 +549,19 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
             con.execute("UPDATE withings SET since = 0 WHERE user_id = ?", (user,))
         active = plans.get(backup.active_plan, backup.active_plan if backup.active_plan in logic.BUILTIN_PLANS else None)
         con.execute("UPDATE users SET plan = ? WHERE id = ?", (active, user))
-        if backup.version >= 3:
-            con.execute("UPDATE users SET person = ? WHERE id = ?", (backup.person, user))
         # Alte Backups kennen keine Wochen-Quests.
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])
-        # Vor Version 4 gab es kein Ausdauertraining, jedes Konto soll es behalten.
-        if backup.version < 4 and not any(
-            q["name"].casefold() == "ausdauertraining" and q["deleted_on"] is None for q in data["quests"]
-        ):
+        # Später dazugekommene Quests soll jedes Konto behalten: Ausdauer ab Version 4, Yoga und Schritte ab 5.
+        live = [q for q in data["quests"] if q["deleted_on"] is None]
+        names = {q["name"].casefold() for q in live}
+        if backup.version < 4 and "ausdauertraining" not in names:
             add_default(con, user, logic.ENDURANCE)
+        if backup.version < 5:
+            if "yoga" not in names:
+                add_default(con, user, logic.YOGA, today)
+            if not any(map(logic.is_steps, live)):
+                add_default(con, user, logic.STEPS, today)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

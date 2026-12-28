@@ -1,6 +1,6 @@
 import { account, render, setChips, toNumber, xpBar } from './app.js';
 import { backdropArt, icon } from './art.js';
-import { bestText, drawHero, P, person, personPills, setPerson } from './catalog.js';
+import { bestText, P, PERSON, person } from './catalog.js';
 import { detachDraft } from './training.js';
 import { api, art, ask, attempt, h, niceDay, num, once, SHORT_DATE, shiftDay, signalSession, toDate, today, toast } from './ui.js';
 
@@ -82,7 +82,7 @@ async function removeWeight({ date, kg }) {
 }
 
 async function disconnect() {
-  if (!(await ask('Withings trennen?', 'Deine Gewichte bleiben erhalten. Den Zugriff kannst du zusätzlich in deinem Withings-Konto entziehen.', 'Trennen'))) return;
+  if (!(await ask('Withings trennen?', 'Deine Gewichte und Schritte bleiben erhalten. Den Zugriff kannst du zusätzlich in deinem Withings-Konto entziehen.', 'Trennen'))) return;
   if (!(await attempt(() => api('/api/withings', 'DELETE')))) return;
   await render();
   document.querySelector('[data-key="withings"]')?.focus();
@@ -91,9 +91,10 @@ async function disconnect() {
 function withingsBlock(link) {
   if (!link) return null;
   const connect = (text, key) => h('a', { class: 'btn ghost', href: link.url, 'data-key': key }, text);
+  const about = h('p', { class: 'hint' }, 'Gewicht und Schritte kommen von selbst, die Schritte landen in Quests mit der Einheit „Schritte“. Die Waage zählt keine Schritte. Dafür brauchst du eine Withings-Uhr oder du verknüpfst in der Withings-App die Schrittzählung deines Handys (Apple Health, Health Connect oder Samsung Health).');
   if (!link.connected) {
     return h('div', { class: 'withings' },
-      h('p', { class: 'hint' }, 'Deine Withings-Waage kann die Werte selbst eintragen.'),
+      about,
       connect('Mit Withings verbinden', 'withings'));
   }
   const last = link.synced
@@ -102,8 +103,10 @@ function withingsBlock(link) {
   return h('div', { class: 'withings' },
     h('p', { class: 'hint' }, `Withings verbunden · ${last}`),
     link.failed && h('p', { class: 'error' }, 'Der letzte Abruf hat nicht geklappt, wir versuchen es weiter. Bleibt es dabei, verbinde neu.'),
+    about,
+    !link.activity && h('p', { class: 'notice' }, 'Für die Schritte braucht Withings einmal deine neue Erlaubnis.'),
     h('div', { class: 'row' },
-      link.failed && connect('Neu verbinden', 'wreconnect'),
+      (link.failed || !link.activity) && connect('Neu verbinden', 'wreconnect'),
       h('button', { class: 'btn ghost', 'data-key': 'withings', onclick: disconnect }, 'Trennen')));
 }
 
@@ -152,8 +155,6 @@ async function importFile(event) {
     }
     if (!(await ask('Backup importieren?', `„${file.name}“ ersetzt ALLE Daten deines Kontos.${backup?.weights ? '' : ' Dein Körpergewicht bleibt erhalten, die Datei enthält keins.'}`, 'Ersetzen'))) return;
     await api(`/api/import?today=${today()}`, 'POST', backup);
-    if (backup.version >= 3) P.person = backup.person;
-    drawHero();
     detachDraft();
     toast('Backup importiert.');
     await render();
@@ -200,7 +201,7 @@ export async function showProgress() {
           names.map((n) => h('option', { value: n, selected: n === selected }, n))),
         chart(history[selected], selected),
         h('p', { class: 'hint' }, `${UNITS[history[selected].kind][1]} pro Trainingstag in ${UNITS[history[selected].kind][0]}`))
-      : h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Daten'), h('p', {}, 'Speichere ein Training, dann siehst du hier deine Kurve.')),
+      : h('div', { class: 'empty' }, h('h2', {}, 'Noch keine Daten'), h('p', {}, 'Speichere ein Krafttraining, dann siehst du hier deine Kurve.')),
     h('h2', { class: 'label' }, 'Bestleistungen'),
     records.length
       ? h('ul', { class: 'records' }, records.map((r) => h('li', {},
@@ -219,6 +220,6 @@ export async function showProgress() {
       h('div', { class: 'row spread' },
         h('p', {}, 'Angemeldet als ', h('strong', {}, account.name)),
         h('button', { class: 'btn ghost', 'data-key': 'logout', onclick: logout }, 'Abmelden')),
-      personPills(person(), async (p) => { await attempt(() => setPerson(p)); render(); })),
+      h('p', { class: 'hint' }, `Figur: ${PERSON[P.person] ?? 'noch nicht festgelegt'}`)),
   ];
 }

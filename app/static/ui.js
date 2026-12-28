@@ -34,7 +34,7 @@ export const weekStart = (day) => shiftDay(day, -((toDate(day).getDay() + 6) % 7
 export const niceDay = (day, options = { weekday: 'short', day: '2-digit', month: '2-digit' }) =>
   toDate(day).toLocaleDateString('de-DE', options);
 export const SHORT_DATE = { day: '2-digit', month: '2-digit', year: '2-digit' };
-export const num = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 3, useGrouping: n >= 10000 });
+export const num = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 3, useGrouping: true });
 
 export function toast(message, bad = false) {
   const el = $('#toast');

@@ -48,7 +48,7 @@ def test_migration_to_5(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 7
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 8
     reading = con.execute("SELECT user_id, created_on = date('now') FROM quests WHERE name = 'Lesen' ORDER BY user_id").fetchall()
     assert reading == ([(1, 1), (2, 1)] if version >= 3 else [])  # erst ab heute, frühere Streaks bleiben
     flags = dict(con.execute("SELECT name, supplement FROM quests"))
@@ -71,11 +71,11 @@ def test_first_account_takes_over_and_gets_endurance(tmp_path, monkeypatch):
     with client() as api:
         assert register(api).status_code == 201
         result = day(api)
-    assert [q["name"] for q in result["quests"]] == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12", "Lesen"]
-    assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren"]
+    assert [q["name"] for q in result["quests"]] == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12", "Schritte", "Lesen"]
+    assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren", "Yoga"]
 
 
-@pytest.mark.parametrize("person", ["f", "m", None])
+@pytest.mark.parametrize("person", ["f", "m"])
 def test_register_person(monkeypatch, person):
     monkeypatch.setattr(logic, "DEFAULT_QUESTS", DEFAULTS)
     body = {"name": "Neu", "password": "testpasswort-1", "repeat": "testpasswort-1", "person": person}
@@ -85,10 +85,67 @@ def test_register_person(monkeypatch, person):
         names = [q["name"] for q in quests]
         assert ("Eisen" in names) == (person == "f")
         assert [q["xp"] for q in quests if q["name"] == "Eisen"] == ([5] if person == "f" else [])
-        assert person != "f" or names[-3:] == ["Vitamin B12", "Eisen", "Lesen"]
+        assert person != "f" or names[-4:] == ["Vitamin B12", "Schritte", "Eisen", "Lesen"]
         assert api.get("/api/export").json()["person"] == person
         assert api.get("/api/session").json()["user"]["person"] == person
-        assert api.post("/api/register", json=body | {"name": "Zwei", "person": "x"}).status_code == 422
+        for wrong in ({"person": "x"}, {"person": None}):
+            assert api.post("/api/register", json=body | {"name": "Zwei"} | wrong).status_code == 422
+        missing = api.post("/api/register", json={k: v for k, v in body.items() if k != "person"} | {"name": "Zwei"})
+        assert missing.status_code == 422 and "Er" in missing.json()["detail"]
+
+
+def test_person_is_set_exactly_once(api):
+    with db.connect() as con:
+        con.execute("UPDATE users SET person = NULL")  # wie nach Migration 8
+    settings = lambda person: api.put("/api/settings", json={"person": person}).status_code
+    assert settings(None) == 409 and settings("f") == 204
+    assert [settings(p) for p in ("m", "f", None)] == [409, 409, 409]
+    assert api.get("/api/session").json()["user"]["person"] == "f"
+    backup = api.get("/api/export").json()
+    for person in ("m", None):
+        assert restore(api, backup | {"person": person}).status_code == 204
+    assert api.get("/api/session").json()["user"]["person"] == "f"
+
+
+def test_migration_from_7(tmp_path, monkeypatch):
+    path = tmp_path / "old.db"
+    con = old_database(path, 2)
+    con.executescript(db.MIGRATION_3 + db.MIGRATION_4 + db.MIGRATION_5 + db.MIGRATION_6 + db.MIGRATION_7)
+    con.execute("INSERT INTO users(id, name, name_key, password, person) VALUES(1, 'A', 'a', 'x', 'f'), (2, 'B', 'b', 'x', 'm')")
+    con.execute("UPDATE quests SET user_id = 1")
+    con.execute("UPDATE entries SET user_id = 1")
+    con.execute("INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period) VALUES"
+                "(' YOGA ', 'check', 1, '', '[]', '2000-01-01', 2, 'week'),"
+                "('Gehen', 'amount', 8000, ' schritte ', '[500]', '2000-01-01', 2, 'day')")
+    con.execute("INSERT INTO withings(user_id, withings_id, access, refresh, expires, since) VALUES(1, '7', 'a', 'r', 0, 5)")
+    con.commit()
+    con.close()
+    monkeypatch.setenv("IRON_ARC_DB", str(path))
+    db.init()
+    db.init()
+    con = sqlite3.connect(path)
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 8
+    assert con.execute("SELECT person FROM users").fetchall() == [(None,), (None,)]
+    assert con.execute("SELECT since, activity FROM withings").fetchall() == [(5, 0)]
+    new = con.execute("SELECT user_id, name, target, unit, steps, period, created_on = date('now', '+1 day') FROM quests "
+                      "WHERE name IN ('Yoga', 'Schritte') ORDER BY user_id, name").fetchall()
+    assert new == [(1, "Schritte", 10000, "Schritte", "[1000, 5000]", "day", 1),
+                   (1, "Yoga", 1, "", "[]", "week", 0)]  # B hat beides schon
+    assert con.execute("SELECT count(*) FROM entries").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("version", [1, 2, 3, 4])
+def test_old_backup_gets_yoga_and_steps(api, version):
+    backup = api.get("/api/export").json()
+    assert restore(api, backup | {"version": version}).status_code == 204
+    added = {q["name"]: q["created_on"] for q in api.get("/api/export").json()["quests"] if q["name"] in ("Yoga", "Schritte")}
+    assert added == {"Yoga": T, "Schritte": T}
+    again = api.get("/api/export").json()
+    assert again["version"] == 5
+    assert restore(api, again | {"version": version}).status_code == 204  # schon da: nichts doppelt
+    assert sum(q["name"] in ("Yoga", "Schritte") for q in api.get("/api/export").json()["quests"]) == 2
+    empty = again | {"quests": [], "entries": []}
+    assert restore(api, empty).status_code == 204 and api.get("/api/export").json()["quests"] == []  # Version 5: nichts dazu
 
 
 def test_supplement_xp_and_backup(api, monkeypatch):
@@ -106,7 +163,7 @@ def test_supplement_xp_and_backup(api, monkeypatch):
     # Zieländerung legt eine neue Zeile an: das Merkmal bleibt.
     new_id = api.put(f"/api/quests/{zinc}", json=new | {"target": 2}).json()["id"]
     backup = api.get("/api/export").json()
-    assert backup["version"] == 4 and '"xp"' not in api.get("/api/export").text
+    assert backup["version"] == 5 and '"xp"' not in api.get("/api/export").text
     assert [q["supplement"] for q in backup["quests"]] == [True, False, False, True]
     assert day(api)["weekly"][-1]["supplement"] is True and new_id == zinc  # erst diese Woche angelegt
     assert api.put(f"/api/quests/{new_id}", json=new | {"target": 2, "supplement": False}).status_code == 200
@@ -157,8 +214,8 @@ def test_weights_in_backup(api):
     old["quests"] = [{k: v for k, v in q.items() if k != "supplement"} for q in old["quests"]]
     assert restore(api, old).status_code == 204
     assert weights(api) == [{"date": "2026-12-01", "kg": 76.0}]
-    assert [q["name"] for q in day(api)["weekly"]] == ["Mobility Training", "Ausdauertraining"]
-    assert [q["xp"] for q in day(api)["quests"]] == [5, 20, 5]  # Kreatin, Wasser, Eisen
+    assert [q["name"] for q in day(api)["weekly"]] == ["Mobility Training", "Ausdauertraining", "Yoga"]
+    assert [q["xp"] for q in day(api)["quests"]] == [5, 20, 5, 20]  # Kreatin, Wasser, Eisen, Schritte
 
     twice = [{"date": T, "kg": 70.0}] * 2
     future = [{"date": "2026-12-29", "kg": 70.0}]

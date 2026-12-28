@@ -19,7 +19,8 @@ export function keyByName(name) {
 export const infoByName = (name) => P.exercises[keyByName(name)];
 export const unitByName = (name) => infoByName(name)?.unit ?? 'reps';
 
-export const person = (preferred) => (preferred === 'm' || preferred === 'f' ? preferred : P.person ?? 'm');
+/** Die Figur des Kontos. */
+export const person = () => P.person ?? 'm';
 export const PERSON = { m: 'Er', f: 'Sie' };
 export const fig = (key, who, size = 'thumb', label = '') =>
   h('div', { class: `fig ${size}` }, exerciseFigure(key ?? '', { person: who, animate: size === 'big', label }));
@@ -27,29 +28,30 @@ export const fig = (key, who, size = 'thumb', label = '') =>
 /** Ausführung einer Übung: Schritte und häufigster Fehler. */
 export const howTo = (e) => [h('ol', {}, e.steps.map((s) => h('li', {}, s))), h('p', {}, h('strong', {}, 'Häufigster Fehler: '), e.mistake)];
 
+/** Bereiche ohne Bewertung. */
+export const GENTLE = ['mobility', 'yoga', 'roller', 'feet'];
+const groupsOf = (plan) => plan?.days.flatMap((d) => d.exercises.flatMap((x) => (x.m ? [x.m, x.f] : [x])))
+  .map((x) => P.exercises[x.exercise]?.group) ?? [];
+
 /** Am Inhalt erkannt, denn kopierte und eigene Pläne haben keinen `type`. */
-export function isMobility(plan) {
-  const all = plan?.days.flatMap((d) => d.exercises.flatMap((x) => (x.m ? [x.m, x.f] : [x]))) ?? [];
-  return all.length > 0 && all.every((x) => P.exercises[x.exercise]?.group === 'mobility');
+export function isGentle(plan) {
+  const groups = groupsOf(plan);
+  return groups.length > 0 && groups.every((g) => GENTLE.includes(g));
 }
 
-/** Aufklappbarer Kasten über dem Training; Mobility hat einen eigenen Text. */
+/** Aufklappbarer Kasten über dem Training; sanfte Pläne haben den Text ihres Typs, eigene den ihres häufigsten Bereichs. */
 export function careInfo(plan) {
-  const mobility = isMobility(plan);
+  const groups = groupsOf(plan);
+  const count = (group) => groups.filter((g) => g === group).length;
+  const care = isGentle(plan) && P.care[P.care[plan.type] ? plan.type : [...GENTLE].sort((a, b) => count(b) - count(a))[0]];
   const text = (label, body) => h('p', {}, h('strong', {}, label), body);
   return h('details', { class: 'card info' },
-    h('summary', { 'data-key': 'warmup' }, mobility ? 'So geht Mobility' : 'Aufwärmen & Steigerung'),
-    h('div', {}, mobility ? h('p', {}, P.mobility) : [text('Aufwärmen: ', P.warmup), text('Steigerung: ', P.progression)]));
-}
-
-export async function setPerson(value) {
-  await api('/api/settings', 'PUT', { person: value });
-  P.person = value;
-  drawHero();
+    h('summary', { 'data-key': 'warmup' }, care ? care.title : 'Aufwärmen & Steigerung'),
+    h('div', {}, care ? h('p', {}, care.text) : [text('Aufwärmen: ', P.warmup), text('Steigerung: ', P.progression)]));
 }
 
 /** Das große Bild neben jeder Ansicht. */
-export const drawHero = (who) => { $('#hero .heroart').innerHTML = heroArt(person(who)); };
+export const drawHero = (who) => { $('#hero .heroart').innerHTML = heroArt(who ?? person()); };
 
 /** Zwei Knöpfe Er/Sie. */
 export const personPills = (value, onpick, label = 'Figur') =>

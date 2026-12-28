@@ -15,6 +15,11 @@ import stange from './poses-calisthenics-stange.js';
 import boden from './poses-calisthenics-boden.js';
 import mobOben from './poses-mobility-oben.js';
 import mobUnten from './poses-mobility-unten.js';
+import yogaStehend from './poses-yoga-stehend.js';
+import yogaBoden from './poses-yoga-boden.js';
+import yogaSitzen from './poses-yoga-sitzen.js';
+import fuesse from './poses-fuesse.js';
+import rolle from './poses-rolle.js';
 
 const BODY = {
   m: { size: 1, wide: 1, head: 1.18, far: '#5b2f1c', top: '#4a2a1d', topFar: '#2c1a13', pants: '#2a211d', pantsFar: '#1b1513' },
@@ -245,7 +250,10 @@ function bodyParts(G, P, person, pr, sway, glow) {
   return parts;
 }
 
-const EX = { ...basis, ...brust, ...schultern, ...ruecken, ...beine, ...po, ...rumpf, ...ganz, ...stange, ...boden, ...mobOben, ...mobUnten };
+const EX = {
+  ...basis, ...brust, ...schultern, ...ruecken, ...beine, ...po, ...rumpf, ...ganz, ...stange, ...boden, ...mobOben, ...mobUnten,
+  ...yogaStehend, ...yogaBoden, ...yogaSitzen, ...fuesse, ...rolle,
+};
 
 const NEUTRAL = { main: 0, pose: () => ({ view: 'front', hip: [120, 82], leg: to(14, 5, [0.2, 0, 1], 0),
   arm: [vec([0.3, -1, 0], [-0.1, 0.8, 0.6]), vec([0.28, -1, 0], [0.06, -1, 0.1])], hold: 'dbNear' }) };

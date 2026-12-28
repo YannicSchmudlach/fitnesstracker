@@ -4,7 +4,7 @@ import { $, api, h, once, signalSession } from './ui.js';
 /** Anmelden und Registrieren. unclaimed: es liegen noch Daten aus Version 1 ohne Konto da. */
 export function showAuth(unclaimed) {
   let register = unclaimed;
-  let person = null; // freiwillig, überlebt das Umschalten zwischen Anmelden und Registrieren
+  let person = null; // überlebt das Umschalten zwischen Anmelden und Registrieren
   const expired = sessionStorage.getItem('iron-arc-expired');
   sessionStorage.removeItem('iron-arc-expired');
 
@@ -28,11 +28,11 @@ export function showAuth(unclaimed) {
 
     const figure = register && h('div');
     const drawFigure = () => figure.replaceChildren(personPills(person, (p) => {
-      person = person === p ? null : p;
+      person = p;
       drawFigure();
       drawHero(person);
       $(`[data-key="person-${p}"]`, figure).focus();
-    }, 'Figur (freiwillig)'));
+    }));
     if (figure) drawFigure();
 
     // Markiert die falschen Felder und springt ins letzte davon.
@@ -49,6 +49,11 @@ export function showAuth(unclaimed) {
       if (!name.value.trim() || !password.value) return fail('Bitte Name und Passwort eintragen.', name.value.trim() ? password : name);
       if (register && password.value.length < 8) return fail('Das Passwort braucht mindestens 8 Zeichen.', password);
       if (register && password.value !== repeat.value) return fail('Die Passwörter stimmen nicht überein.', repeat);
+      if (register && !person) {
+        fail('Bitte wähle „Er“ oder „Sie“ aus.');
+        $('[data-key="person-m"]', figure).focus({ preventScroll: true });
+        return error.scrollIntoView({ block: 'center' });
+      }
       const body = { name: name.value, password: password.value, ...(register && { repeat: repeat.value, person }) };
       try {
         await api(register ? '/api/register' : '/api/login', 'POST', body);
@@ -73,7 +78,7 @@ export function showAuth(unclaimed) {
         register && field('Passwort wiederholen', repeat),
         reveal,
         figure,
-        register && h('p', { class: 'hint' }, 'Setzt deine Figur in allen Bildern. Bei „Sie“ kommt Eisen als Quest dazu (Eisen am besten nur nach ärztlicher Rücksprache nehmen). Beides kannst du später ändern.'),
+        register && h('p', { class: 'hint' }, 'Setzt deine Figur in allen Bildern. Bei „Sie“ kommt Eisen als Quest dazu (Eisen am besten nur nach ärztlicher Rücksprache nehmen). Er oder Sie lässt sich später nicht ändern.'),
         error,
         h('button', { class: 'btn wide' }, register ? 'Konto erstellen' : 'Anmelden')),
       h('button', { class: 'btn ghost wide', onclick: () => { register = !register; draw(); $('input').focus(); } },

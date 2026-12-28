@@ -1,6 +1,6 @@
 // Pläne im Tab Training: ansehen, nutzen, eigene bauen.
 import { render } from './app.js';
-import { careInfo, fig, howTo, P, PERSON, person, personPills, setPerson, targetText } from './catalog.js';
+import { careInfo, fig, GENTLE, howTo, P, PERSON, person, targetText } from './catalog.js';
 import { duoStart, startDay } from './guided.js';
 import { $, api, ask, attempt, h, modal, once, toast } from './ui.js';
 
@@ -39,7 +39,7 @@ const go = async (next) => { showPlansPage(next); await render(); scrollTo(0, 0)
 
 const PLACES = { gym: 'Gym', home: 'Zuhause', office: 'Büro', any: 'Überall' };
 const WHO = { all: 'Für alle', m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
-const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility' };
+const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße' };
 const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
   [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.active === plan.key && '✓ Aktiv']
@@ -129,7 +129,7 @@ function exerciseRow(x, rest, who, tag) {
 
 function detail(plan) {
   const duo = plan.for === 'duo';
-  const who = person(plan.for);
+  const who = person();
   const state = P.state[plan.key];
   const use = async () => {
     if (await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) {
@@ -154,7 +154,6 @@ function detail(plan) {
           if (await attempt(() => api(`/api/plans/${plan.id}`, 'DELETE'))) await go({ name: 'list' });
         },
       }, 'Löschen'))),
-    (duo || !plan.for || plan.for === 'all') && personPills(who, async (p) => { await attempt(() => setPerson(p)); render(); }, duo ? 'Allein trainiere ich als' : 'Figur'),
     plan.start_phase && h('p', { class: 'notice' }, h('strong', {}, state.starter ? 'Einstiegsphase läuft. ' : 'Einstieg: '), plan.start_phase),
     careInfo(plan),
     plan.days.map((d) => h('section', { class: 'planday' },
@@ -173,11 +172,15 @@ function detail(plan) {
 
 const newKey = () => crypto.randomUUID().slice(0, 8);
 const newDay = (n) => ({ key: newKey(), name: `Tag ${n}`, exercises: [] });
-const blank = (exercise, name = '') => ({ exercise, name, figure: null, sets: P.exercises[exercise]?.group === 'mobility' ? 2 : 3, reps: P.exercises[exercise]?.unit === 'seconds' ? [20, 45] : [8, 12], rest: P.exercises[exercise]?.group === 'mobility' ? 30 : 90, hint: '', optional: false, alternative: null });
+const blank = (exercise, name = '') => {
+  const e = P.exercises[exercise];
+  const gentle = GENTLE.includes(e?.group);
+  return { exercise, name, figure: null, sets: gentle ? 2 : 3, reps: e?.unit === 'seconds' ? [20, 45] : [8, 12], rest: gentle ? 30 : 90, hint: '', optional: false, alternative: null };
+};
 
 /** Ein fertiger Plan als eigener; aus Duo-Plänen wird die Seite der Person. */
 function copyOf(plan, name = `${plan.name} (Kopie)`.slice(0, 60)) {
-  const who = person(plan.for);
+  const who = person();
   return {
     name,
     person: plan.for === 'm' || plan.for === 'f' ? plan.for : plan.for === 'duo' ? who : null,
@@ -198,7 +201,7 @@ function edit(key, plan) {
   return go({ name: 'edit', key, plan, original: JSON.stringify(plan) });
 }
 
-const GROUPS = { '': 'Alle', mobility: 'Mobility', push: 'Push', pull: 'Pull', legs: 'Beine', core: 'Rumpf', full: 'Ganzkörper' };
+const GROUPS = { '': 'Alle', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße', push: 'Push', pull: 'Pull', legs: 'Beine', core: 'Rumpf', full: 'Ganzkörper' };
 const chosen = { group: '', cali: false, home: false, muscle: '' }; // Filter bleiben bis zum Neuladen, der Suchtext nicht
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');
 /** Beide Schreibweisen, damit „Hüfte“, „Huefte“ und „hufte“ gleich viel finden. */
@@ -250,7 +253,7 @@ export function pickExercise(who, custom) {
     const flags = [['cali', 'Calisthenics'], ['home', 'Zuhause']].map(([f, label]) => pill(label, () => chosen[f], () => { chosen[f] = !chosen[f]; }));
     const apply = () => {
       for (const el of [...groups, ...flags]) el.sync();
-      const base = all.map(([, e]) => (!chosen.group || e.group === chosen.group)
+      const base = all.map(([, e]) => (!chosen.group || e.group === chosen.group || (chosen.group === 'yoga' && !!e.yoga))
         && (!chosen.cali || !!e.calisthenics)
         && (!chosen.home || e.places.includes('home')));
       const muscles = [...new Set(all.flatMap(([, e], i) => (base[i] ? e.muscles : [])))].sort((a, b) => a.localeCompare(b, 'de'));
@@ -304,7 +307,7 @@ export function pickExercise(who, custom) {
 function editor() {
   const { plan, key } = page;
   keep();
-  const who = person(plan.person);
+  const who = person();
   const bind = (target, field, props) => h('input', { ...props, value: target[field], autocomplete: 'off', oninput: (e) => { target[field] = e.target.value; keep(); } });
   const number = (target, field, label, dataKey) => h('label', {}, h('span', { class: 'mono' }, label),
     bind(target, field, { inputmode: 'numeric', maxlength: 4, 'data-key': dataKey }));
@@ -373,7 +376,6 @@ function editor() {
   return [
     h('h1', {}, key ? 'PLAN ÄNDERN' : 'NEUER PLAN'),
     h('label', { class: 'stack' }, h('span', { class: 'mono' }, 'Name des Plans'), bind(plan, 'name', { maxlength: 60, 'data-key': 'planname' })),
-    personPills(plan.person, (p) => { plan.person = plan.person === p ? null : p; render(); }),
     plan.days.map((d, di) => h('section', { class: 'planday' },
       h('div', { class: 'row dayname' }, bind(d, 'name', { maxlength: 60, 'aria-label': `Name von Tag ${di + 1}`, 'data-key': `day${di}` }),
         plan.days.length > 1 && remove(plan.days, di, d.name, d.exercises.length > 0)),

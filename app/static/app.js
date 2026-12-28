@@ -1,7 +1,7 @@
 import { icon, questArt, questIcon } from './art.js';
 import { showAuth } from './auth.js';
 import { showBoard } from './board.js';
-import { drawHero, P } from './catalog.js';
+import { drawHero, P, personPills } from './catalog.js';
 import { showProgress } from './progress.js';
 import { leavePlans } from './plans.js';
 import { loadDraft, showTraining } from './training.js';
@@ -153,6 +153,9 @@ async function celebrate(card, id, date, key) {
 
 export const toNumber = (text) => (/^\s*\d+([.,]\d+)?\s*$/.test(text) ? Number(text.trim().replace(',', '.')) : NaN);
 
+// Nur im Quest-Formular: „12.000“ ist zwölftausend. toNumber liest auch das Körpergewicht.
+const questNumber = (text) => toNumber(/^[1-9]\d{0,2}(\.\d{3})+$/.test(text.trim()) ? text.replace(/\./g, '') : text);
+
 function editQuest(quest) {
   const field = (label, input) => h('label', {}, h('span', { class: 'mono' }, label), input);
   const name = h('input', { value: quest?.name ?? '', maxlength: 60, required: true, autofocus: true });
@@ -168,7 +171,7 @@ function editQuest(quest) {
   const unit = h('input', { value: quest?.kind === 'amount' ? quest.unit : '', maxlength: 12, placeholder: 'l' });
   const steps = h('input', { value: quest?.steps.map((s) => String(s).replace('.', ',')).join(' ') ?? '', placeholder: '0,25 0,5' });
   const checkFields = h('div', {}, field('Hinweis (optional)', note));
-  const amountFields = h('div', {}, field('Tagesziel', target), field('Einheit', unit), field('Schritte (1 oder 2, mit Leerzeichen)', steps),
+  const amountFields = h('div', {}, field('Tagesziel', target), field('Einheit', unit), field('Schrittweite (1 oder 2 Werte, mit Leerzeichen)', steps),
     quest && h('p', { class: 'hint' }, 'Ein neues Ziel gilt ab heute, frühere Tage bleiben wie sie waren.'));
   const weekFields = h('div', {}, field('Wochenziel', times),
     quest && h('p', { class: 'hint' }, 'Ein neues Ziel gilt für die ganze laufende Woche, frühere Wochen bleiben wie sie waren.'));
@@ -192,13 +195,13 @@ function editQuest(quest) {
     const weekly = period.value === 'week';
     const body = {
       name: name.value, kind: kind.value, period: period.value, today: today(), supplement: supplement.checked,
-      target: amount ? toNumber(target.value) : weekly ? Number(times.value) : 1,
+      target: amount ? questNumber(target.value) : weekly ? Number(times.value) : 1,
       unit: (amount ? unit : note).value.trim(),
-      steps: amount ? steps.value.trim().split(/\s+/).map(toNumber) : [],
+      steps: amount ? steps.value.trim().split(/\s+/).map(questNumber) : [],
     };
     if (!body.name.trim()) return (error.textContent = 'Gib der Quest einen Namen.');
     if (amount && !(body.target > 0 && body.steps.length <= 2 && body.steps.every((s) => s > 0))) {
-      return (error.textContent = 'Ziel und Schritte müssen Zahlen größer 0 sein (höchstens 2 Schritte).');
+      return (error.textContent = 'Ziel und Schrittweite müssen Zahlen größer 0 sein (höchstens 2 Werte).');
     }
     try {
       await api(quest ? `/api/quests/${quest.id}` : '/api/quests', quest ? 'PUT' : 'POST', body);
@@ -233,6 +236,46 @@ $('#hero').append(art('', 'art heroart'),
   h('p', { class: 'kanji' }, '鉄の章'),
   h('p', { class: 'headline' }, 'Mach dein Training zum ', h('em', {}, 'Game')));
 
+/** Konten ohne Figur legen sie einmal fest. Der Dialog lässt sich nicht wegklicken. */
+function choosePerson() {
+  let chosen = null;
+  let done = false;
+  const pills = h('div', {});
+  const error = h('p', { class: 'error', role: 'alert' });
+  const pick = (p) => {
+    chosen = p;
+    pills.replaceChildren(personPills(chosen, pick));
+    $(`[data-key="person-${p}"]`, pills).focus();
+  };
+  const save = once(async () => {
+    if (!chosen) return (error.textContent = 'Bitte wähle „Er“ oder „Sie“ aus.');
+    try {
+      await api('/api/settings', 'PUT', { person: chosen });
+    } catch (e) {
+      if (e.status === 409) return location.reload(); // schon in einem anderen Tab festgelegt
+      return (error.textContent = e.message);
+    }
+    done = true;
+    dialog.close();
+    P.person = account.person = chosen;
+    drawHero();
+    render();
+  });
+  pills.append(personPills(chosen, pick));
+  const dialog = modal('ask must',
+    h('h2', {}, 'Er oder Sie?'),
+    h('p', { class: 'hint' }, 'Das setzt deine Figur in allen Bildern. Die Wahl ist endgültig und lässt sich später nicht ändern.'),
+    pills, error,
+    h('button', { class: 'btn wide', onclick: save }, 'Festlegen'));
+  // Esc: der Browser darf beim zweiten Mal trotz preventDefault schließen, dann gleich wieder auf.
+  dialog.addEventListener('cancel', (e) => e.preventDefault());
+  dialog.addEventListener('close', () => {
+    if (done) return;
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
 /** Rücksprung von Withings: erst die geladene Seite hat das Sitzungs-Cookie und löst den Code ein. */
 async function finishWithings(query) {
   const code = query.get('code');
@@ -261,7 +304,7 @@ async function start() {
   account = session.user;
   loadDraft(account);
   document.body.classList.remove('guest');
-  addEventListener('hashchange', () => { document.querySelectorAll('dialog').forEach((d) => d.close()); render(); scrollTo(0, 0); });
+  addEventListener('hashchange', () => { document.querySelectorAll('dialog:not(.must)').forEach((d) => d.close()); render(); scrollTo(0, 0); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !location.hash.startsWith('#training')) render(); });
   $('.tabs a[href="#training"]').addEventListener('click', () => {
     if (location.hash !== '#training' || !leavePlans()) return;
@@ -269,6 +312,7 @@ async function start() {
     scrollTo(0, 0);
   });
   render();
+  if (!account.person) choosePerson();
   if (fromWithings) finishWithings(query);
 }
 start();

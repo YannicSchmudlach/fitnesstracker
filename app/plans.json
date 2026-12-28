@@ -2,7 +2,24 @@
  "note": "Die Pläne sind allgemeine Vorschläge und keine medizinische Beratung. Bei Vorerkrankungen, Verletzungen, Schwangerschaft oder Unsicherheit vorher ärztlich abklären. Brich ab bei Brustschmerz, Atemnot, Schwindel oder stechendem Schmerz. Extremer Muskelschmerz mit dunklem Urin nach dem Training muss sofort ärztlich abgeklärt werden.",
  "warmup": "Etwa 5 Minuten locker bewegen (gehen, Rad, auf der Stelle marschieren), dazu Arm- und Hüftkreisen. Vor der ersten schweren Übung 1-2 leichte Sätze mit etwa der Hälfte des Gewichts.",
  "progression": "Wähle ein Gewicht, mit dem du sauber im angegebenen Bereich bleibst und noch 2-3 Wiederholungen schaffen würdest. Erreichst du in allen Sätzen die obere Zahl, nimm beim nächsten Mal den kleinsten Gewichtsschritt mehr und beginne wieder unten. Mit festen Hanteln oder ohne Gewicht: erst mehr Wiederholungen, dann 3 Sekunden absenken, dann eine schwerere Variante. Zwischen zwei Ganzkörpertagen liegt mindestens ein Tag Pause. Nach 4 Wochen Pause oder länger startet bei fertigen Plänen die Einstiegsphase automatisch neu.",
- "mobility": "Beweg dich langsam und atme ruhig weiter. Es darf deutlich ziehen, aber nicht wehtun, stechen oder kribbeln. Falls doch, mach die Bewegung kleiner oder lass sie weg. Bist du noch kalt, geh vorher zwei Minuten locker umher. Wird es leichter, geh erst etwas weiter in die Bewegung oder halte länger, bevor du mehr Sätze machst. Lange gehaltene Dehnungen passen besser nach dem Krafttraining als davor.",
+ "care": {
+  "mobility": {
+   "title": "So geht Mobility",
+   "text": "Beweg dich langsam und atme ruhig weiter. Es darf deutlich ziehen, aber nicht wehtun, stechen oder kribbeln. Falls doch, mach die Bewegung kleiner oder lass sie weg. Bist du noch kalt, geh vorher zwei Minuten locker umher. Wird es leichter, geh erst etwas weiter in die Bewegung oder halte länger, bevor du mehr Sätze machst. Lange gehaltene Dehnungen passen besser nach dem Krafttraining als davor."
+  },
+  "yoga": {
+   "title": "So geht Yoga",
+   "text": "Geh nur so weit in eine Haltung, dass du ruhig weiteratmen kannst. Es darf ziehen, aber nie im Knie, im Nacken oder im unteren Rücken stechen. Kissen, Decke oder dicke Bücher machen vieles leichter, bei Balance hilft eine Wand. Bei hohem Blutdruck, grünem Star oder Schwindel lass Haltungen mit tiefem Kopf weg. In der Schwangerschaft, nach einer Operation, bei Osteoporose oder Beschwerden an Knie, Hüfte oder Rücken frag vorher ärztlich nach. Bleib am Ende ein paar Minuten ruhig liegen."
+  },
+  "roller": {
+   "title": "So geht die Faszienrolle",
+   "text": "Roll langsam, nur ein paar Zentimeter pro Sekunde, und atme weiter. Der Druck darf deutlich sein, aber nicht stechen; mit mehr Gewicht auf Händen oder Füßen wird er leichter. Roll nie über Gelenke, Knochen, den unteren Rücken oder den Nacken und nicht über Krampfadern, Entzündungen oder frische Verletzungen. Bei Thrombose oder dem Verdacht darauf nicht rollen. Nimmst du Blutverdünner, hast Osteoporose oder bist schwanger, frag vorher ärztlich nach."
+  },
+  "feet": {
+   "title": "So trainierst du deine Füße",
+   "text": "Üb barfuß, langsam und lieber wenige saubere Wiederholungen. Die Übungen kräftigen Füße und Waden und können Beschwerden lindern, die Form eines Plattfußes ändern sie meist nicht. In Studien wurde meist zwei- bis dreimal pro Woche über mehrere Wochen geübt. Ein Krampf in der Fußsohle ist am Anfang normal: Pause machen, Fuß ausschütteln. Bei Diabetes oder wenig Gefühl in den Füßen frag vorher ärztlich nach und üb nicht barfuß. Lass es ärztlich abklären, wenn dein Fuß schmerzt, taub ist, neu absinkt, nur eine Seite betroffen ist oder du nicht auf den Zehenspitzen stehen kannst."
+  }
+ },
  "exercises": {
   "bankdruecken": {
    "name": "Bankdrücken",
@@ -6863,7 +6880,8 @@
     "Atme aus und runde den ganzen Rücken nach oben, Kinn zur Brust.",
     "Atme ein, lass den Bauch sinken, heb Brustbein und Blick."
    ],
-   "mistake": "Die Bewegung kommt nur aus Nacken oder Hüfte statt aus der ganzen Wirbelsäule."
+   "mistake": "Die Bewegung kommt nur aus Nacken oder Hüfte statt aus der ganzen Wirbelsäule.",
+   "yoga": true
   },
   "kindhaltung": {
    "name": "Kindhaltung",
@@ -6889,7 +6907,8 @@
     "Schieb das Gesäß zurück auf die Fersen und streck die Arme weit nach vorn.",
     "Leg die Stirn ab und atme ruhig in den Rücken."
    ],
-   "mistake": "Du ziehst die Schultern zu den Ohren, statt sie locker sinken zu lassen."
+   "mistake": "Du ziehst die Schultern zu den Ohren, statt sie locker sinken zu lassen.",
+   "yoga": true
   },
   "herabschauender-hund": {
    "name": "Herabschauender Hund",
@@ -6915,7 +6934,8 @@
     "Schieb das Becken nach hinten oben, sodass du ein umgedrehtes V bildest.",
     "Drück den Boden weg und lass die Fersen Richtung Boden sinken, die Knie dürfen leicht gebeugt bleiben."
    ],
-   "mistake": "Du rundest den Rücken, nur um die Beine ganz durchzustrecken."
+   "mistake": "Du rundest den Rücken, nur um die Beine ganz durchzustrecken.",
+   "yoga": true
   },
   "kobra": {
    "name": "Kobra",
@@ -6940,7 +6960,8 @@
     "Drück die Brust nach oben, das Becken bleibt am Boden.",
     "Halte mit langem Nacken und atme ruhig; geh nur so hoch, wie es sich im unteren Rücken gut anfühlt."
    ],
-   "mistake": "Du drückst die Arme mit Gewalt durch und knickst im unteren Rücken ein."
+   "mistake": "Du drückst die Arme mit Gewalt durch und knickst im unteren Rücken ein.",
+   "yoga": true
   },
   "sphinx": {
    "name": "Sphinx",
@@ -6965,7 +6986,8 @@
     "Schieb die Unterarme in den Boden und heb die Brust an.",
     "Halte mit entspanntem Gesäß und atme ruhig."
    ],
-   "mistake": "Du sackst zwischen den Schultern zusammen."
+   "mistake": "Du sackst zwischen den Schultern zusammen.",
+   "yoga": true
   },
   "hund-kobra-flow": {
    "name": "Flow: Hund zu Kobra",
@@ -6992,7 +7014,8 @@
     "Schieb das Becken auf demselben Weg zurück nach oben.",
     "Bewege dich langsam im Atemrhythmus und brich bei Schmerzen im unteren Rücken ab."
    ],
-   "mistake": "Du lässt dich ohne Körperspannung ins Hohlkreuz fallen."
+   "mistake": "Du lässt dich ohne Körperspannung ins Hohlkreuz fallen.",
+   "yoga": true
   },
   "thread-the-needle": {
    "name": "Thread the Needle",
@@ -7017,7 +7040,8 @@
     "Fädle den Arm unter dem Körper hindurch zur anderen Seite, bis Schulter und Schläfe am Boden liegen.",
     "Dreh dich auf demselben Weg wieder auf."
    ],
-   "mistake": "Dein Becken kippt zur Seite, statt über den Knien zu bleiben."
+   "mistake": "Dein Becken kippt zur Seite, statt über den Knien zu bleiben.",
+   "yoga": true
   },
   "open-book": {
    "name": "Open Book (Öffnendes Buch)",
@@ -7095,13 +7119,14 @@
   },
   "bws-streckung-rolle": {
    "name": "BWS-Streckung über der Faszienrolle",
-   "group": "mobility",
+   "group": "roller",
    "muscles": [
     "Brustwirbelsäule",
     "Brust"
    ],
    "places": [
-    "gym"
+    "gym",
+    "home"
    ],
    "equipment": "Faszienrolle, Matte",
    "load": "bodyweight",
@@ -7268,7 +7293,8 @@
     "Senk dich langsam ab, Kinn zur Brust, zuerst die Schultern.",
     "Fortgeschrittene Übung: Wärm dich vorher auf und lass sie bei Schmerzen in Rücken, Schultern oder Handgelenken weg."
    ],
-   "mistake": "Du knickst nur im unteren Rücken ein, statt Schultern und Hüfte zu öffnen."
+   "mistake": "Du knickst nur im unteren Rücken ein, statt Schultern und Hüfte zu öffnen.",
+   "yoga": true
   },
   "roll-downs": {
    "name": "Wirbelsäule abrollen im Stehen",
@@ -7732,7 +7758,8 @@
     "Geh so tief in die Hocke, wie die Fersen am Boden bleiben.",
     "Halte den Rücken lang, die Ellbogen drücken die Knie sanft nach außen."
    ],
-   "mistake": "Du hebst die Fersen ab oder lässt den Rücken stark rund werden."
+   "mistake": "Du hebst die Fersen ab oder lässt den Rücken stark rund werden.",
+   "yoga": true
   },
   "hocke-wippen": {
    "name": "Wippen in der tiefen Hocke",
@@ -7807,7 +7834,8 @@
     "Schieb das Becken leicht nach hinten und atme ruhig.",
     "Geh nur so weit, dass es zieht, aber nicht sticht."
    ],
-   "mistake": "Du zwingst die Knie weiter auseinander, als die Leiste es zulässt."
+   "mistake": "Du zwingst die Knie weiter auseinander, als die Leiste es zulässt.",
+   "yoga": true
   },
   "taube": {
    "name": "Taube",
@@ -7833,7 +7861,8 @@
     "Sink mit dem Oberkörper langsam nach vorn auf die Unterarme.",
     "Zieht es im vorderen Knie, hol den Fuß näher zum Becken."
    ],
-   "mistake": "Du kippst auf eine Hüftseite, statt das Becken gerade zu halten."
+   "mistake": "Du kippst auf eine Hüftseite, statt das Becken gerade zu halten.",
+   "yoga": true
   },
   "couch-stretch": {
    "name": "Couch Stretch",
@@ -7982,7 +8011,8 @@
     "Fass deine Füße und lass die Knie nach außen sinken.",
     "Halte den Rücken lang und atme ruhig."
    ],
-   "mistake": "Du drückst oder wippst die Knie mit Gewalt nach unten."
+   "mistake": "Du drückst oder wippst die Knie mit Gewalt nach unten.",
+   "yoga": true
   },
   "tor-oeffner": {
    "name": "Hüftöffner im Stehen (Gate Opener)",
@@ -8133,7 +8163,8 @@
     "Leg einen Knöchel auf das andere Knie.",
     "Fass den unteren Oberschenkel und zieh ihn zur Brust."
    ],
-   "mistake": "Du hebst Kopf und Schultern an und verkrampfst."
+   "mistake": "Du hebst Kopf und Schultern an und verkrampfst.",
+   "yoga": true
   },
   "huefte-aussenrotation-sitzend": {
    "name": "Hüft-Außenrotation im Sitzen",
@@ -8206,7 +8237,8 @@
     "Kipp aus der Hüfte nach vorn und schieb die Hände Richtung Füße.",
     "Atme ruhig und geh nur bis zu einem angenehmen Zug."
    ],
-   "mistake": "Du reißt dich mit Schwung nach vorn."
+   "mistake": "Du reißt dich mit Schwung nach vorn.",
+   "yoga": true
   },
   "beinrueckseite-liegend": {
    "name": "Beinrückseite dehnen im Liegen",
@@ -8229,7 +8261,8 @@
     "Streck dieses Bein langsam Richtung Decke, das andere bleibt flach liegen.",
     "Zieh sanft, bis die Rückseite des Oberschenkels spannt."
    ],
-   "mistake": "Du hebst das Becken vom Boden, um das Bein höher zu bekommen."
+   "mistake": "Du hebst das Becken vom Boden, um das Bein höher zu bekommen.",
+   "yoga": true
   },
   "graetsche-vorbeuge": {
    "name": "Vorbeuge in der Grätsche",
@@ -8253,7 +8286,8 @@
     "Stütz die Hände vor dir auf.",
     "Wandere mit den Händen nach vorn, der Rücken bleibt lang."
    ],
-   "mistake": "Deine Knie drehen nach innen weg."
+   "mistake": "Deine Knie drehen nach innen weg.",
+   "yoga": true
   },
   "quad-dehnung": {
    "name": "Oberschenkeldehnung im Stehen",
@@ -8494,6 +8528,1996 @@
     "Gib nur so viel Gewicht auf den Fuß, wie angenehm ist."
    ],
    "mistake": "Du stellst dich mit dem ganzen Gewicht auf den Ball."
+  },
+  "berg": {
+   "name": "Berg (Tadasana)",
+   "group": "yoga",
+   "muscles": [
+    "Bauch",
+    "Quadrizeps",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell die Füße hüftbreit oder geschlossen auf und verteil das Gewicht auf Ballen und Fersen.",
+    "Mach die Knie weich, spann den Bauch leicht an und zieh den Scheitel zur Decke.",
+    "Lass die Schultern sinken, die Handflächen zeigen nach vorn. Atme ruhig."
+   ],
+   "mistake": "Du drückst die Knie durch und gehst ins Hohlkreuz."
+  },
+  "baum": {
+   "name": "Baum (Vrksasana)",
+   "group": "yoga",
+   "muscles": [
+    "Po",
+    "Waden",
+    "Adduktoren",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf eine Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Steh auf einem Bein und setz die andere Fußsohle innen an Unter- oder Oberschenkel.",
+    "Drück Fuß und Standbein sanft gegeneinander, die Hüfte bleibt gerade.",
+    "Führ die Hände vor die Brust oder über den Kopf und fixiere einen Punkt.",
+    "Wackelst du, stell dich neben eine Wand. Der Fuß gehört nie ans Knie."
+   ],
+   "mistake": "Der Fuß drückt seitlich gegen das Knie."
+  },
+  "stuhl": {
+   "name": "Stuhl (Utkatasana)",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Rücken",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Steh mit geschlossenen oder hüftbreiten Füßen.",
+    "Schieb das Gesäß nach hinten unten, als würdest du dich setzen.",
+    "Streck die Arme neben den Ohren nach vorn oben, der Rücken bleibt lang."
+   ],
+   "mistake": "Die Knie fallen nach innen und der Rücken wird hohl."
+  },
+  "stuhl-drehung": {
+   "name": "Gedrehter Stuhl",
+   "group": "yoga",
+   "muscles": [
+    "Brustwirbelsäule",
+    "Quadrizeps",
+    "Bauch",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Stuhl und leg die Handflächen vor der Brust zusammen.",
+    "Dreh den Oberkörper und setz den Gegen-Ellbogen außen an den Oberschenkel.",
+    "Halte beide Knie auf gleicher Höhe und zieh den oberen Ellbogen zur Decke.",
+    "Dreh nur so weit, wie der Rücken lang bleibt und du ruhig atmen kannst."
+   ],
+   "mistake": "Ein Knie schiebt vor, weil die Hüfte mitdreht."
+  },
+  "krieger-1": {
+   "name": "Krieger I",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Hüftbeuger",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Mach einen großen Schritt, den hinteren Fuß leicht nach außen drehen und ganz aufsetzen.",
+    "Beug das vordere Knie über den Fuß, das Becken zeigt nach vorn.",
+    "Streck die Arme über den Kopf und heb das Brustbein."
+   ],
+   "mistake": "Die hintere Ferse hebt ab und du fällst ins Hohlkreuz."
+  },
+  "krieger-2": {
+   "name": "Krieger II",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Adduktoren",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell die Füße weit auseinander, den vorderen nach außen, den hinteren fast quer.",
+    "Beug das vordere Knie über den Fuß, das hintere Bein bleibt gestreckt.",
+    "Streck die Arme auf Schulterhöhe und schau über die vordere Hand."
+   ],
+   "mistake": "Das vordere Knie kippt nach innen."
+  },
+  "krieger-3": {
+   "name": "Krieger III",
+   "group": "yoga",
+   "muscles": [
+    "Po",
+    "Beinbeuger",
+    "Rücken",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf eine Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Verlagere das Gewicht auf ein Bein.",
+    "Kipp den Oberkörper nach vorn und heb das andere Bein, bis beides etwa waagerecht ist.",
+    "Halte die Hüfte gerade und streck die Arme nach vorn oder leg die Hände an die Hüfte.",
+    "Nimm eine Wand als Halt, wenn du wackelst, und beug das Standbein leicht."
+   ],
+   "mistake": "Die Hüfte des angehobenen Beins dreht nach oben auf."
+  },
+  "umgekehrter-krieger": {
+   "name": "Umgekehrter Krieger",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Bauch",
+    "Po",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Starte im Krieger II.",
+    "Führ den vorderen Arm in einem Bogen nach oben hinten, die hintere Hand ruht am Bein.",
+    "Halte das vordere Knie gebeugt und öffne die vordere Flanke."
+   ],
+   "mistake": "Du stützt dich schwer auf das hintere Bein und knickst im unteren Rücken ein."
+  },
+  "dreieck": {
+   "name": "Dreieck (Trikonasana)",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Adduktoren",
+    "Bauch",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf ein Yogablock",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell die Beine weit und gestreckt auf, den vorderen Fuß nach außen.",
+    "Schieb die Hüfte nach hinten und neig den Oberkörper lang über das vordere Bein.",
+    "Leg die untere Hand ans Schienbein und streck den anderen Arm nach oben."
+   ],
+   "mistake": "Der Oberkörper klappt nach vorn, statt zur Seite offen zu bleiben."
+  },
+  "gedrehtes-dreieck": {
+   "name": "Gedrehtes Dreieck",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Brustwirbelsäule",
+    "Po",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf ein Yogablock",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich in einen mittleren Schritt, beide Beine gestreckt, die Hüfte nach vorn.",
+    "Beug dich mit langem Rücken vor und setz die Gegenhand neben den vorderen Fuß, auf Schienbein oder Block.",
+    "Dreh den Brustkorb auf und streck den anderen Arm nach oben.",
+    "Komm langsam hoch, bei Schwindel den Kopf nicht tief halten."
+   ],
+   "mistake": "Der Rücken wird rund, um tiefer zu kommen."
+  },
+  "seitlicher-winkel": {
+   "name": "Gestreckter seitlicher Winkel",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Adduktoren",
+    "Bauch",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf ein Yogablock",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Starte im Krieger II.",
+    "Leg den vorderen Unterarm auf den Oberschenkel oder setz die Hand neben den Fuß.",
+    "Streck den oberen Arm über das Ohr, sodass eine Linie bis zum hinteren Fuß entsteht."
+   ],
+   "mistake": "Du sinkst in die untere Schulter und drehst die Brust nach unten."
+  },
+  "halbmond": {
+   "name": "Halbmond (Ardha Chandrasana)",
+   "group": "yoga",
+   "muscles": [
+    "Po",
+    "Abduktoren",
+    "Bauch",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, Yogablock oder dickes Buch, bei Bedarf eine Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz aus dem Dreieck die untere Hand vor dem Standfuß auf den Boden oder einen Block.",
+    "Streck das Standbein und heb das andere Bein auf Hüfthöhe.",
+    "Öffne Hüfte und Brust zur Seite und streck den oberen Arm hoch.",
+    "Übe mit dem Rücken an einer Wand, bis du sicher stehst."
+   ],
+   "mistake": "Die Hüfte kippt nach vorn und das Bein hängt durch."
+  },
+  "pyramide": {
+   "name": "Pyramide (Parsvottanasana)",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Waden",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf ein Yogablock",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell einen Fuß einen halben bis ganzen Schritt vor, beide Fersen am Boden.",
+    "Richte die Hüfte nach vorn und beug dich mit langem Rücken über das vordere Bein.",
+    "Setz die Hände auf Schienbein, Block oder Boden, das Knie darf weich sein.",
+    "Bei Bluthochdruck, grünem Star oder Schwindel den Kopf nicht tief halten."
+   ],
+   "mistake": "Das vordere Knie wird durchgedrückt und der Rücken rund."
+  },
+  "hoher-ausfallschritt": {
+   "name": "Hoher Ausfallschritt mit Armen oben",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Po",
+    "Hüftbeuger",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Mach einen großen Schritt nach hinten und bleib dort auf dem Fußballen.",
+    "Beug das vordere Knie über den Fuß und streck das hintere Bein lang.",
+    "Heb die Arme neben die Ohren, die Rippen bleiben unten."
+   ],
+   "mistake": "Du gehst ins Hohlkreuz, statt das Becken aufzurichten."
+  },
+  "stehende-vorbeuge": {
+   "name": "Stehende Vorbeuge (Uttanasana)",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Rücken",
+    "Waden"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Steh hüftbreit und beug dich aus der Hüfte nach vorn.",
+    "Beug die Knie so weit, dass der Bauch Richtung Oberschenkel kommt.",
+    "Lass Kopf und Nacken hängen, die Hände gehen zum Boden oder an die Waden.",
+    "Bei Bluthochdruck, grünem Star oder Schwindel den Kopf nicht tief halten und langsam aufrichten."
+   ],
+   "mistake": "Du ziehst mit durchgedrückten Knien aus dem runden Rücken."
+  },
+  "graetsche-stehend": {
+   "name": "Vorbeuge in der stehenden Grätsche",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Adduktoren",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell die Füße weit auseinander und parallel.",
+    "Beug dich mit langem Rücken aus der Hüfte nach vorn und setz die Hände unter die Schultern.",
+    "Lass den Kopf sinken, die Knie dürfen leicht gebeugt sein.",
+    "Bei Bluthochdruck, grünem Star oder Schwindel nur bis zur halben Höhe gehen."
+   ],
+   "mistake": "Das Gewicht kippt auf die Fersen und der Rücken wird rund."
+  },
+  "goettin": {
+   "name": "Göttin",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Adduktoren",
+    "Po",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell die Füße weit auseinander, die Zehen zeigen schräg nach außen.",
+    "Geh tief, die Knie zeigen in Richtung der Zehen.",
+    "Heb die Arme auf Schulterhöhe und winkle die Unterarme nach oben an."
+   ],
+   "mistake": "Die Knie fallen nach innen."
+  },
+  "adler": {
+   "name": "Adler (Garudasana)",
+   "group": "yoga",
+   "muscles": [
+    "Po",
+    "Quadrizeps",
+    "Schultern",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf eine Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Beug die Knie leicht und schlag ein Bein über das andere, den Fuß hinter die Wade oder als Stütze auf den Boden.",
+    "Kreuz die Arme an den Ellbogen und bring die Unterarme umeinander.",
+    "Heb die Ellbogen auf Schulterhöhe und setz dich etwas tiefer.",
+    "Übe nah an einer Wand, wenn dir das Gleichgewicht schwerfällt."
+   ],
+   "mistake": "Du kippst mit dem Oberkörper zur Seite, um das Bein herumzuwickeln."
+  },
+  "taenzer": {
+   "name": "Tänzer (Natarajasana)",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Hüftbeuger",
+    "Schultern",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf eine Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Steh auf einem Bein, beug das andere nach hinten und greif den Fuß mit der Hand derselben Seite.",
+    "Drück den Fuß in die Hand, während du dich leicht nach vorn neigst.",
+    "Streck den freien Arm nach vorn oben.",
+    "Halte dich mit der freien Hand an einer Wand, bis du sicher stehst."
+   ],
+   "mistake": "Das angehobene Knie driftet weit zur Seite."
+  },
+  "sonnengruss-a": {
+   "name": "Sonnengruß A",
+   "group": "yoga",
+   "muscles": [
+    "Schultern",
+    "Rücken",
+    "Bauch",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Berg – einatmen: Arme hoch – ausatmen: Vorbeuge – einatmen: halbe Vorbeuge mit langem Rücken.",
+    "Ausatmen: ins Brett zurücksteigen und zur Chaturanga senken (leichter: Knie ablegen).",
+    "Einatmen: heraufschauender Hund – ausatmen: herabschauender Hund, ein paar Atemzüge bleiben.",
+    "Einatmen: nach vorn in die halbe Vorbeuge – ausatmen: Vorbeuge – einatmen: Arme hoch – ausatmen: Berg.",
+    "Geh in deinem Tempo, bei Schwindel den Kopf nicht tief halten."
+   ],
+   "mistake": "Die Hüfte hängt in der Chaturanga durch."
+  },
+  "sonnengruss-b": {
+   "name": "Sonnengruß B",
+   "group": "yoga",
+   "muscles": [
+    "Quadrizeps",
+    "Schultern",
+    "Rücken",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Einatmen: Stuhl – ausatmen: Vorbeuge – einatmen: halbe Vorbeuge – ausatmen: Chaturanga (leichter: Knie ablegen).",
+    "Einatmen: heraufschauender Hund – ausatmen: herabschauender Hund – einatmen: Krieger I rechts.",
+    "Ausatmen: Chaturanga – einatmen: heraufschauender – ausatmen: herabschauender Hund.",
+    "Einatmen: Krieger I links, danach wieder Chaturanga, heraufschauender und herabschauender Hund.",
+    "Einatmen: halbe Vorbeuge – ausatmen: Vorbeuge – einatmen: Stuhl – ausatmen: Berg."
+   ],
+   "mistake": "Du hetzt durch die Folge und hältst den Atem an."
+  },
+  "aufschauender-hund": {
+   "name": "Heraufschauender Hund",
+   "group": "yoga",
+   "muscles": [
+    "Brustwirbelsäule",
+    "Brust",
+    "Hüftbeuger",
+    "Trizeps"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Bauch, Hände neben den unteren Rippen, Fußrücken am Boden.",
+    "Streck die Arme und heb Brust, Hüfte und Oberschenkel an, nur Hände und Fußrücken tragen dich.",
+    "Schultern weg von den Ohren, Po leicht an, Nacken lang lassen.",
+    "Bieg dich aus der ganzen Wirbelsäule. Zwickt der untere Rücken oder das Handgelenk, nimm die Kobra oder stütz dich auf die Fäuste."
+   ],
+   "mistake": "Du hängst zwischen den Schultern durch und knickst im unteren Rücken ein."
+  },
+  "chaturanga": {
+   "name": "Tiefer Stütz (Chaturanga)",
+   "group": "yoga",
+   "muscles": [
+    "Trizeps",
+    "Brust",
+    "Schultern",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Starte im hohen Stütz, Hände unter den Schultern, Körper eine Linie.",
+    "Schieb dich etwas nach vorn und beug die Ellbogen dicht am Körper bis etwa 90 Grad.",
+    "Halte Bauch und Po fest, die Schultern sinken nicht unter Ellbogenhöhe.",
+    "Wird es zu schwer oder tun die Handgelenke weh, setz die Knie ab."
+   ],
+   "mistake": "Die Schultern sacken tief nach unten und die Ellbogen wandern nach außen."
+  },
+  "delfin": {
+   "name": "Delfin",
+   "group": "yoga",
+   "muscles": [
+    "Schultern",
+    "Rücken",
+    "Beinbeuger",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Knie dich hin und leg die Unterarme auf, Ellbogen unter den Schultern.",
+    "Stell die Zehen auf und heb die Hüfte nach oben hinten.",
+    "Drück die Unterarme in den Boden, der Kopf schwebt zwischen den Oberarmen.",
+    "Die Knie dürfen gebeugt bleiben, damit der Rücken lang wird."
+   ],
+   "mistake": "Du sackst in die Schultern und legst den Kopf am Boden ab."
+  },
+  "dreibeiniger-hund": {
+   "name": "Dreibeiniger Hund",
+   "group": "yoga",
+   "muscles": [
+    "Schultern",
+    "Po",
+    "Beinbeuger",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Komm in den herabschauenden Hund.",
+    "Heb ein Bein gestreckt nach hinten oben, bis es etwa eine Linie mit dem Rücken bildet.",
+    "Halte beide Hüftknochen Richtung Boden und drück gleichmäßig in beide Hände, dann wechsle die Seite.",
+    "Schmerzen die Handgelenke, geh auf die Unterarme."
+   ],
+   "mistake": "Die Hüfte dreht weit auf, um das Bein höher zu bekommen."
+  },
+  "welpe": {
+   "name": "Welpe (Anahatasana)",
+   "group": "yoga",
+   "muscles": [
+    "Brustwirbelsäule",
+    "Schultern",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Vierfüßlerstand.",
+    "Wandere mit den Händen nach vorn und lass die Brust Richtung Boden sinken, die Hüfte bleibt über den Knien.",
+    "Leg die Stirn ab und atme ruhig in den oberen Rücken."
+   ],
+   "mistake": "Du setzt das Gesäß nach hinten auf die Fersen."
+  },
+  "tiefer-ausfallschritt": {
+   "name": "Tiefer Ausfallschritt (Anjaneyasana)",
+   "group": "yoga",
+   "muscles": [
+    "Hüftbeuger",
+    "Quadrizeps",
+    "Po",
+    "Brustwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen unterm Knie",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz einen Fuß weit nach vorn und leg das hintere Knie weit hinten ab.",
+    "Lass die Hüfte nach vorn unten sinken, das vordere Knie bleibt über dem Fuß.",
+    "Heb die Arme über den Kopf und beug dich sanft aus der ganzen Wirbelsäule zurück, Po leicht an.",
+    "Dann die Seite wechseln."
+   ],
+   "mistake": "Du knickst nur im unteren Rücken ab, statt die Brust zu heben."
+  },
+  "eidechse": {
+   "name": "Eidechse",
+   "group": "yoga",
+   "muscles": [
+    "Hüfte",
+    "Hüftbeuger",
+    "Adduktoren",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Bücher",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Mach einen weiten Ausfallschritt und setz beide Hände innen neben den vorderen Fuß, der Fuß steht etwas außen.",
+    "Leg das hintere Knie ab und sink mit der Hüfte nach vorn unten.",
+    "Wenn es leicht geht, leg die Unterarme ab, sonst bleib auf den Händen oder auf Büchern.",
+    "Dann die Seite wechseln."
+   ],
+   "mistake": "Du zwingst dich auf die Unterarme und machst den Rücken rund."
+  },
+  "halber-spagat": {
+   "name": "Halber Spagat",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Waden"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen unterm Knie",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Knie dich hin und streck ein Bein nach vorn, Ferse am Boden, Zehen nach oben.",
+    "Die Hüfte bleibt über dem hinteren Knie.",
+    "Beug dich mit langem Rücken aus der Hüfte nach vorn und stütz die Hände neben dem Bein auf.",
+    "Dann die Seite wechseln."
+   ],
+   "mistake": "Du rundest den Rücken, um tiefer zu kommen."
+  },
+  "spagat": {
+   "name": "Spagat (Hanumanasana)",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Hüftbeuger",
+    "Adduktoren"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, Kissen oder Yogablock, dicke Bücher",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Wärm dich gut auf und starte im halben Spagat mit Kissen oder Block unter der Hüfte.",
+    "Stütz die Hände auf und schieb die vordere Ferse langsam nach vorn, das hintere Knie nach hinten.",
+    "Setz dich nur so tief, wie es ohne Schmerz geht, und bleib aufrecht. Dann die Seite wechseln.",
+    "Geh nie in den Schmerz und wippe nicht, sonst droht eine Zerrung."
+   ],
+   "mistake": "Du erzwingst die Tiefe und lässt dich ohne Stütze fallen."
+  },
+  "kamel": {
+   "name": "Kamel (Ustrasana)",
+   "group": "yoga",
+   "muscles": [
+    "Brustwirbelsäule",
+    "Brust",
+    "Hüftbeuger",
+    "Quadrizeps"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen unter den Knien",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Knie dich hüftbreit hin und leg die Hände erst an den unteren Rücken.",
+    "Schieb die Hüfte nach vorn, Po leicht an, und heb die Brust zur Decke.",
+    "Erst wenn das angenehm ist, greif nacheinander zu den Fersen.",
+    "Halte den Nacken lang ohne Druck, komm mit den Händen an der Hüfte langsam hoch und lass es bei Schwindel oder Schmerz."
+   ],
+   "mistake": "Du wirfst den Kopf in den Nacken und knickst nur im unteren Rücken."
+  },
+  "heuschrecke": {
+   "name": "Heuschrecke",
+   "group": "yoga",
+   "muscles": [
+    "Rücken",
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Bauch, Arme neben dem Körper.",
+    "Heb Brust, Arme und gestreckte Beine an, die Hände ziehen nach hinten.",
+    "Blick zum Boden, Po leicht an, ruhig weiteratmen."
+   ],
+   "mistake": "Du überstreckst den Nacken, um höher zu kommen."
+  },
+  "bogen": {
+   "name": "Bogen (Dhanurasana)",
+   "group": "yoga",
+   "muscles": [
+    "Rücken",
+    "Po",
+    "Brust",
+    "Quadrizeps"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Bauch, beug die Knie und greif von außen an die Knöchel.",
+    "Drück die Füße nach hinten oben in die Hände, dadurch heben sich Brust und Oberschenkel.",
+    "Bieg dich aus der ganzen Wirbelsäule, Po leicht an, Nacken lang.",
+    "Lös die Haltung langsam und lass sie bei Rückenschmerzen aus."
+   ],
+   "mistake": "Du ziehst ruckartig mit den Armen und wirfst den Kopf zurück."
+  },
+  "schulterbruecke-yoga": {
+   "name": "Schulterbrücke (Setu Bandha)",
+   "group": "yoga",
+   "muscles": [
+    "Po",
+    "Rücken",
+    "Beinbeuger",
+    "Brust"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Füße hüftbreit nah am Gesäß.",
+    "Heb die Hüfte, verschränk die Hände unter dem Körper und schieb die Schultern zusammen.",
+    "Heb die Brust Richtung Kinn, Po leicht an, Knie zeigen nach vorn.",
+    "Kein Druck auf dem Nacken und den Kopf dabei nicht drehen."
+   ],
+   "mistake": "Die Knie fallen nach außen und das Gewicht drückt in den Nacken."
+  },
+  "umgekehrtes-brett": {
+   "name": "Umgekehrtes Brett (Purvottanasana)",
+   "group": "yoga",
+   "muscles": [
+    "Schultern",
+    "Trizeps",
+    "Po",
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Setz dich mit gestreckten Beinen, Hände hinter der Hüfte, Finger Richtung Füße.",
+    "Drück dich hoch, bis der Körper eine schräge Linie bildet, die Arme stehen unter den Schultern.",
+    "Zieh die Brust hoch, der Kopf bleibt in Verlängerung der Wirbelsäule.",
+    "Schmerzen die Handgelenke, dreh die Finger leicht nach außen oder beug die Knie zur Tischhaltung."
+   ],
+   "mistake": "Die Hüfte hängt durch und der Kopf fällt in den Nacken."
+  },
+  "schneidersitz-atmung": {
+   "name": "Schneidersitz mit ruhiger Atmung",
+   "group": "yoga",
+   "muscles": [
+    "Hüfte",
+    "Lendenwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Decke",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Setz dich im Schneidersitz hin, bei rundem Rücken auf ein Kissen oder eine gefaltete Decke.",
+    "Leg die Hände locker auf die Knie, richte dich lang auf und lass die Schultern sinken.",
+    "Atme ruhig durch die Nase in den Bauch ein und langsam wieder aus.",
+    "Tun dir die Knie weh, streck die Beine aus oder setz dich auf einen Stuhl."
+   ],
+   "mistake": "Du sackst im unteren Rücken zusammen und ziehst die Schultern hoch."
+  },
+  "seitdehnung-sitzend": {
+   "name": "Seitdehnung im Schneidersitz",
+   "group": "yoga",
+   "muscles": [
+    "Rücken",
+    "Bauch",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Decke",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich im Schneidersitz hin und stütz eine Hand neben der Hüfte auf.",
+    "Führ den anderen Arm über den Kopf und neig dich lang zur Stützseite.",
+    "Lass beide Sitzbeine am Boden und atme in die gedehnte Flanke, dann Seitenwechsel."
+   ],
+   "mistake": "Du kippst nach vorn oder hebst das Gesäß auf der gedehnten Seite ab."
+  },
+  "drehsitz": {
+   "name": "Drehsitz (Ardha Matsyendrasana)",
+   "group": "yoga",
+   "muscles": [
+    "Brustwirbelsäule",
+    "Rücken",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Decke",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Sitz aufrecht, leg ein Bein angewinkelt ab und stell den anderen Fuß außen neben dessen Oberschenkel.",
+    "Stütz die Hand auf der Seite des aufgestellten Beins hinter dir auf und bring den Gegenarm außen ans Knie.",
+    "Mach dich beim Einatmen lang und dreh dich beim Ausatmen sanft weiter.",
+    "Löse die Haltung bei Schmerzen im Knie oder Rücken auf."
+   ],
+   "mistake": "Du reißt dich mit dem Arm in die Drehung und wirst im Rücken rund."
+  },
+  "kopf-knie": {
+   "name": "Kopf-Knie-Haltung (Janu Sirsasana)",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Lendenwirbelsäule",
+    "Adduktoren"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Decke",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Streck ein Bein aus und leg die andere Fußsohle innen an den Oberschenkel, das Knie sinkt zur Seite.",
+    "Richte dich auf, bei rundem Rücken mit einem Kissen unter dem Becken.",
+    "Beug dich aus der Hüfte mit langem Rücken über das gestreckte Bein und greif, wo du hinkommst.",
+    "Bei Schmerzen im Knie legst du ein Kissen darunter oder löst die Haltung auf."
+   ],
+   "mistake": "Du ziehst den Kopf mit rundem Rücken Richtung Knie."
+  },
+  "kuhgesicht": {
+   "name": "Kuhgesicht (Gomukhasana)",
+   "group": "yoga",
+   "muscles": [
+    "Schultern",
+    "Po",
+    "Trizeps"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Gurt",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich hin und leg die Knie übereinander, die Füße liegen seitlich neben der Hüfte.",
+    "Führ einen Arm von oben, den anderen von unten hinter den Rücken.",
+    "Greif deine Finger oder ein Handtuch und bleib aufrecht, dann Seitenwechsel.",
+    "Zwickt Knie oder Schulter, löse auf und sitz im Schneidersitz."
+   ],
+   "mistake": "Du erzwingst den Griff und gehst dabei ins Hohlkreuz."
+  },
+  "boot": {
+   "name": "Boot (Navasana)",
+   "group": "yoga",
+   "muscles": [
+    "Bauch",
+    "Quadrizeps"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Setz dich mit aufgestellten Füßen hin und lehn dich mit langem Rücken zurück.",
+    "Heb die Beine an, bis dein Körper ein V bildet, und streck die Arme nach vorn.",
+    "Leichter: Knie gebeugt lassen oder die Hände hinter den Oberschenkeln halten.",
+    "Atme weiter und setz ab, sobald der untere Rücken rund wird oder schmerzt."
+   ],
+   "mistake": "Du rollst im unteren Rücken ein und hältst die Luft an."
+  },
+  "fisch": {
+   "name": "Fisch auf den Unterarmen (Matsyasana)",
+   "group": "yoga",
+   "muscles": [
+    "Brustwirbelsäule",
+    "Bauch",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich mit gestreckten Beinen auf den Rücken, die Hände neben die Hüften.",
+    "Drück die Unterarme in den Boden und heb den Brustkorb an.",
+    "Lass den Kopf sanft nach hinten sinken, er berührt höchstens leicht den Boden.",
+    "Das Gewicht bleibt auf den Unterarmen; bei Nackenproblemen lass den Kopf in Verlängerung oder lass die Übung weg."
+   ],
+   "mistake": "Du stützt dein Gewicht auf den Kopf und belastest den Nacken."
+  },
+  "glueckliches-baby": {
+   "name": "Glückliches Baby",
+   "group": "yoga",
+   "muscles": [
+    "Hüfte",
+    "Adduktoren",
+    "Lendenwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken und zieh die Knie neben den Brustkorb.",
+    "Greif die Außenkanten der Füße, die Sohlen zeigen zur Decke.",
+    "Zieh die Knie sanft Richtung Achseln und lass Kopf und Kreuzbein liegen; leichter greifst du die Schienbeine."
+   ],
+   "mistake": "Du hebst Kopf und Becken an, um an die Füße zu kommen."
+  },
+  "liegende-drehung": {
+   "name": "Liegende Drehung (Supta Matsyendrasana)",
+   "group": "yoga",
+   "muscles": [
+    "Lendenwirbelsäule",
+    "Po",
+    "Brustwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, die Arme seitlich ausgestreckt.",
+    "Zieh ein Knie an und führ es über den Körper zur Gegenseite, das andere Bein bleibt lang.",
+    "Lass beide Schultern liegen, schau vom Knie weg und atme ruhig; unter das Knie darf ein Kissen.",
+    "Komm langsam zurück und wechsle die Seite; bei Rückenschmerzen dreh weniger weit."
+   ],
+   "mistake": "Du drückst das Knie zu Boden, und die Gegenschulter hebt ab."
+  },
+  "liegender-schmetterling": {
+   "name": "Liegender Schmetterling",
+   "group": "yoga",
+   "muscles": [
+    "Adduktoren",
+    "Hüfte"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf zwei Kissen",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken und stell die Füße auf.",
+    "Leg die Fußsohlen aneinander und lass die Knie nach außen sinken.",
+    "Die Arme liegen locker neben dir; stütz die Knie mit Kissen, wenn es in der Leiste zieht."
+   ],
+   "mistake": "Du drückst die Knie mit Gewalt nach unten."
+  },
+  "beine-an-der-wand": {
+   "name": "Beine an der Wand (Viparita Karani)",
+   "group": "yoga",
+   "muscles": [
+    "Beinbeuger",
+    "Lendenwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Setz dich seitlich dicht an die Wand, dreh dich auf den Rücken und streck die Beine an ihr hoch.",
+    "Leg die Arme locker ab und atme ruhig; rück etwas ab oder beug die Knie, wenn es spannt.",
+    "Zum Aufstehen zieh die Knie an, roll zur Seite und komm langsam hoch.",
+    "Bei grünem Star, unbehandeltem Bluthochdruck oder in der Schwangerschaft vorher ärztlich fragen."
+   ],
+   "mistake": "Du stehst ruckartig auf und bekommst Schwindel."
+  },
+  "shavasana": {
+   "name": "Schlussentspannung (Shavasana)",
+   "group": "yoga",
+   "muscles": [
+    "Rücken",
+    "Nacken"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Matte, bei Bedarf Kissen oder Decke",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Beine leicht geöffnet, Arme etwas vom Körper, Handflächen nach oben.",
+    "Schließ die Augen und lass Gesicht, Schultern und Hüfte schwer werden.",
+    "Lass den Atem von allein fließen; in der Schwangerschaft leg dich auf die Seite.",
+    "Steh langsam über die Seite auf."
+   ],
+   "mistake": "Du springst nach der Entspannung sofort auf."
+  },
+  "kurzer-fuss-sitzend": {
+   "name": "Kurzer Fuß im Sitzen",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich barfuß auf einen Stuhl, Füße flach am Boden. Das Knie steht über dem Sprunggelenk und zeigt zum zweiten Zeh.",
+    "Zieh den Großzehenballen sanft Richtung Ferse, sodass sich das Längsgewölbe hebt.",
+    "Ferse, Groß- und Kleinzehenballen bleiben am Boden, die Zehen liegen lang.",
+    "Halte 5 Sekunden und lass wieder los."
+   ],
+   "mistake": "Die Zehen krallen sich in den Boden."
+  },
+  "kurzer-fuss-stehend": {
+   "name": "Kurzer Fuß im Stehen",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich barfuß hüftbreit hin, Knie leicht gebeugt.",
+    "Zieh den Großzehenballen Richtung Ferse und heb das Gewölbe, ohne die Zehen zu krallen.",
+    "Ferse und beide Ballen bleiben am Boden, das Knie zeigt über den zweiten Zeh.",
+    "Halte 5 Sekunden und lass wieder los."
+   ],
+   "mistake": "Du kippst auf die Außenkante, statt das Gewölbe selbst zu heben."
+  },
+  "grosszehe-heben": {
+   "name": "Nur die Großzehe heben",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle",
+    "Schienbein"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich barfuß hin, der Fuß steht flach.",
+    "Heb nur die große Zehe an, die vier kleinen bleiben am Boden.",
+    "Halte kurz und leg sie langsam wieder ab."
+   ],
+   "mistake": "Alle Zehen heben sich mit oder der Fuß rollt nach außen."
+  },
+  "kleine-zehen-heben": {
+   "name": "Nur die kleinen Zehen heben",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle",
+    "Schienbein"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich barfuß hin, der Fuß steht flach.",
+    "Drück die große Zehe sanft in den Boden.",
+    "Heb gleichzeitig die vier kleinen Zehen an, halte kurz und senk sie ab."
+   ],
+   "mistake": "Die große Zehe geht mit nach oben."
+  },
+  "zehen-spreizen": {
+   "name": "Zehen spreizen",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich barfuß hin, Ferse und Ballen bleiben am Boden.",
+    "Spreiz alle Zehen so weit wie möglich auseinander.",
+    "Halte 3 Sekunden und lass locker."
+   ],
+   "mistake": "Der ganze Fuß dreht sich mit, statt dass nur die Zehen arbeiten."
+  },
+  "handtuch-greifen": {
+   "name": "Handtuch mit den Zehen heranziehen",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle",
+    "Waden"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Handtuch, Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich hin und leg ein Handtuch flach vor dich, der nackte Fuß steht darauf.",
+    "Greif den Stoff mit den Zehen und zieh ihn zu dir heran.",
+    "Die Ferse bleibt stehen. Öffne die Zehen wieder und greif nach."
+   ],
+   "mistake": "Die Ferse hebt ab und das Bein zieht statt der Zehen."
+  },
+  "handtuch-wischen": {
+   "name": "Handtuch mit dem Fuß zur Seite wischen",
+   "group": "feet",
+   "muscles": [
+    "Sprunggelenk",
+    "Fußsohle",
+    "Schienbein"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Handtuch, Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich hin, der Vorfuß steht auf einem Handtuch.",
+    "Lass die Ferse stehen und schieb das Handtuch mit dem Vorfuß nach außen.",
+    "Wisch es langsam wieder nach innen."
+   ],
+   "mistake": "Das Knie wandert mit, statt dass die Bewegung aus dem Fuß kommt."
+  },
+  "murmeln-aufheben": {
+   "name": "Murmeln mit den Zehen aufheben",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Murmeln, Schale, Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich hin, leg ein paar Murmeln und eine Schale vor dich.",
+    "Greif eine Murmel mit den Zehen, die Ferse bleibt am Boden.",
+    "Schwenk den Fuß zur Schale und lass sie dort los."
+   ],
+   "mistake": "Du hetzt und schiebst die Murmeln nur, statt sie zu greifen."
+  },
+  "fussraupe": {
+   "name": "Fußraupe",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich barfuß auf einen Stuhl, der Fuß steht auf glattem Boden.",
+    "Streck die Zehen nach vorn und setz sie ab.",
+    "Zieh mit den Zehen die Ferse ein Stück nach und wiederhole das wie eine Raupe."
+   ],
+   "mistake": "Du schiebst das ganze Bein, statt dich mit dem Fuß zu ziehen."
+  },
+  "fersenheben-ball": {
+   "name": "Fersenheben mit Ball zwischen den Fersen",
+   "group": "feet",
+   "muscles": [
+    "Waden",
+    "Fußsohle",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "kleiner Ball, Stuhl zum Festhalten",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell dich barfuß hin, klemm einen kleinen Ball zwischen die Fersen und halt dich am Stuhl fest.",
+    "Drück den Ball leicht zusammen und heb beide Fersen.",
+    "Halte oben kurz und senk langsam ab, ohne den Ball zu verlieren."
+   ],
+   "mistake": "Die Fersen gehen auseinander und du kippst auf die Außenkante."
+  },
+  "stufe-langsam-absenken": {
+   "name": "Langsam absenken an der Stufe",
+   "group": "feet",
+   "muscles": [
+    "Waden",
+    "Sprunggelenk",
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Treppenstufe mit Geländer",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell beide Vorfüße auf die Stufe und drück dich hoch auf die Zehenballen.",
+    "Nimm ein Bein weg und senk die Ferse des anderen in 3 bis 4 Sekunden unter die Kante.",
+    "Setz das zweite Bein wieder auf und geh beidbeinig nach oben.",
+    "Halt dich immer am Geländer fest und hör bei Schmerzen auf."
+   ],
+   "mistake": "Du lässt dich fallen, statt langsam zu bremsen."
+  },
+  "zehengang": {
+   "name": "Zehengang",
+   "group": "feet",
+   "muscles": [
+    "Waden",
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell dich barfuß auf die Zehenballen.",
+    "Geh in kleinen Schritten, die Fersen bleiben die ganze Zeit oben.",
+    "Halt dich aufrecht und schau nach vorn."
+   ],
+   "mistake": "Die Fersen sinken mit jedem Schritt wieder ab."
+  },
+  "fersengang": {
+   "name": "Fersengang",
+   "group": "feet",
+   "muscles": [
+    "Schienbein",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Zieh die Zehen an und stell dich auf die Fersen.",
+    "Geh in kleinen Schritten, ohne den Vorfuß abzusetzen.",
+    "Bleib aufrecht, in der Nähe einer Wand."
+   ],
+   "mistake": "Du knickst in der Hüfte ab und schiebst den Po nach hinten."
+  },
+  "einbeinstand": {
+   "name": "Einbeinstand mit Kurzem Fuß",
+   "group": "feet",
+   "muscles": [
+    "Fußsohle",
+    "Sprunggelenk",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich barfuß neben eine Wand oder einen Stuhl.",
+    "Heb das Gewölbe des Standfußes an, ohne die Zehen zu krallen.",
+    "Heb den anderen Fuß ab, das Knie zeigt über den zweiten Zeh.",
+    "Halte ruhig und greif zur Wand, wenn du wackelst."
+   ],
+   "mistake": "Das Knie fällt nach innen und das Gewölbe sackt ab."
+  },
+  "einbeinstand-tippen": {
+   "name": "Einbeinstand mit Tippen im Kreis",
+   "group": "feet",
+   "muscles": [
+    "Sprunggelenk",
+    "Fußsohle",
+    "Po",
+    "Abduktoren"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich auf ein Bein und heb das Gewölbe leicht an.",
+    "Tipp mit dem freien Fuß vorn, zur Seite und hinten auf, jedes Mal zurück zur Mitte.",
+    "Der Standfuß bleibt ruhig, das Knie zeigt über den zweiten Zeh.",
+    "Stell dich in die Nähe einer Wand, um dich festhalten zu können."
+   ],
+   "mistake": "Du verlagerst beim Tippen das Gewicht auf den freien Fuß."
+  },
+  "fuss-band-einwaerts": {
+   "name": "Fuß gegen das Band nach innen ziehen",
+   "group": "feet",
+   "muscles": [
+    "Sprunggelenk",
+    "Schienbein",
+    "Fußsohle"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": "Widerstandsband, fester Punkt, Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Befestige das Band außen an einem festen Punkt und leg es um den Vorfuß.",
+    "Lass die Ferse stehen und zieh den Vorfuß langsam nach innen.",
+    "Lass ihn gebremst zurück nach außen gleiten."
+   ],
+   "mistake": "Das ganze Bein dreht mit, statt dass sich nur der Fuß bewegt."
+  },
+  "handtuch-dehnung-wade": {
+   "name": "Waden-Dehnung mit dem Handtuch",
+   "group": "feet",
+   "muscles": [
+    "Waden",
+    "Sprunggelenk",
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Handtuch, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich mit gestreckten Beinen hin und leg ein Handtuch um den Vorfuß.",
+    "Zieh die Zehen mit dem Handtuch sanft zu dir, das Knie bleibt gestreckt.",
+    "Halte die Dehnung und atme ruhig, ohne Schmerz."
+   ],
+   "mistake": "Du rundest den Rücken und reißt am Handtuch."
+  },
+  "rolle-wade": {
+   "name": "Wade ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Waden"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich hin, stütz die Hände hinter dir auf und leg eine Wade auf die Rolle. Den anderen Fuß stellst du auf.",
+    "Heb das Gesäß leicht an und roll langsam (2–6 cm pro Sekunde) zwischen Knöchel und Knie, ohne auf die Gelenke zu kommen.",
+    "Atme ruhig weiter. Wird es zu viel, nimm mehr Gewicht auf die Hände und das andere Bein. Nie bei stechendem Schmerz, Schwellung oder Thromboseverdacht rollen."
+   ],
+   "mistake": "Du rollst zu schnell oder bis in die Kniekehle."
+  },
+  "rolle-wade-ueberkreuz": {
+   "name": "Wade ausrollen mit überkreuztem Bein",
+   "group": "roller",
+   "muscles": [
+    "Waden",
+    "Trizeps",
+    "Schultern"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Sitz wie beim Wadenrollen, leg das freie Bein über das Schienbein auf der Rolle und drück dich mit den Armen hoch.",
+    "Schieb dich langsam vor und zurück, sodass die Wade zwischen Knöchel und Knie über die Rolle läuft.",
+    "Ist der Druck zu stark, setz das Gesäß ab oder rolle ohne überkreuztes Bein. Nicht bei Schwellung oder Thromboseverdacht rollen."
+   ],
+   "mistake": "Die Schultern sinken ein und das Becken hängt durch."
+  },
+  "rolle-beinrueckseite": {
+   "name": "Beinrückseite ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Beinbeuger"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich so, dass die Rolle quer unter einem Oberschenkel liegt. Hände hinten aufstützen, anderen Fuß aufstellen.",
+    "Heb das Gesäß leicht an und roll langsam zwischen Sitzbein und kurz vor der Kniekehle.",
+    "Halte den Rücken lang und atme weiter. Weniger Druck bekommst du mit mehr Gewicht auf Händen und Standfuß."
+   ],
+   "mistake": "Du rollst in die Kniekehle hinein."
+  },
+  "rolle-oberschenkel-vorn": {
+   "name": "Oberschenkel vorn ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Quadrizeps",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Unterarmstütz und leg beide Oberschenkel auf die Rolle.",
+    "Zieh dich mit den Armen langsam vor und zurück, von unterhalb der Hüftknochen bis oberhalb der Kniescheiben.",
+    "Spann den Bauch an, damit du nicht ins Hohlkreuz fällst. Weniger Druck bekommst du, wenn du mehr auf die Arme stützt."
+   ],
+   "mistake": "Die Rolle liegt auf Kniescheibe oder Hüftknochen."
+  },
+  "rolle-oberschenkel-vorn-einzeln": {
+   "name": "Oberschenkel vorn einzeln ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Quadrizeps",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Unterarmstütz mit einem Oberschenkel auf der Rolle, das andere Bein angewinkelt zur Seite ablegen.",
+    "Roll langsam zwischen Hüftbeuge und kurz über dem Knie.",
+    "Atme weiter. Wird es zu viel, stütz mehr auf die Arme und das abgelegte Bein oder rolle beidbeinig."
+   ],
+   "mistake": "Du hältst die Luft an und lässt den unteren Rücken durchhängen."
+  },
+  "rolle-oberschenkel-aussen": {
+   "name": "Oberschenkel außen ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Abduktoren",
+    "Quadrizeps"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf die Seite, die Rolle unter der Außenseite des unteren Oberschenkels, und stütz dich auf den Unterarm.",
+    "Stell den oberen Fuß vor dir auf und die freie Hand vor die Brust.",
+    "Roll langsam zwischen Hüfte und Knie, ohne den Hüftknochen oder das Knie zu überrollen.",
+    "Die Stelle ist empfindlich: Gib viel Gewicht auf Fuß und Arme, nur angenehmer Druck."
+   ],
+   "mistake": "Du legst dein ganzes Gewicht auf das untere Bein."
+  },
+  "rolle-oberschenkel-innen": {
+   "name": "Oberschenkel innen ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Adduktoren"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Geh bäuchlings in den Unterarmstütz und leg ein Bein angewinkelt zur Seite, die Innenseite des Oberschenkels auf der Rolle.",
+    "Die Rolle liegt längs zu deinem Körper. Verlagere dich langsam seitlich, vom oberen Oberschenkel bis kurz vor das Knie.",
+    "Bleib weg von Leiste und Knie und nimm den Druck über die Unterarme zurück, wenn es sticht."
+   ],
+   "mistake": "Die Rolle drückt auf die Knieinnenseite."
+  },
+  "rolle-gesaess": {
+   "name": "Gesäß ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Po",
+    "Abduktoren"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich auf die Rolle, Hände hinten am Boden, und leg einen Knöchel über das andere Knie.",
+    "Kipp leicht zur Seite des angewinkelten Beins und roll langsam über diese Gesäßhälfte.",
+    "Bleib auf dem Muskel, nicht auf Steißbein oder Hüftknochen. Bei Ziehen ins Bein hör auf."
+   ],
+   "mistake": "Du sitzt gerade auf Steißbein oder Kreuzbein."
+  },
+  "rolle-oberer-ruecken": {
+   "name": "Oberen Rücken ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Rücken",
+    "Brustwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich rücklings auf die Rolle unter den Schulterblättern, Füße aufgestellt, Hände stützen den Hinterkopf.",
+    "Heb das Becken leicht an.",
+    "Schieb dich langsam vor und zurück, von knapp unter den Schulterblättern bis zu den Schultern.",
+    "Nie in die Lendenwirbelsäule oder den Nacken rollen."
+   ],
+   "mistake": "Die Rolle wandert bis in den unteren Rücken."
+  },
+  "rolle-lat": {
+   "name": "Seitlichen Rücken ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf die Seite, die Rolle knapp unter der Achsel, den unteren Arm lang über den Kopf.",
+    "Oberes Bein aufstellen und die freie Hand vor dir aufstützen.",
+    "Roll langsam ein kurzes Stück entlang der seitlichen Rückenmuskeln, ohne in die Achselhöhle zu drücken.",
+    "Bei Kribbeln im Arm sofort aufhören."
+   ],
+   "mistake": "Die Rolle klemmt die Achsel oder Schulter ein."
+  },
+  "rolle-fusssohle": {
+   "name": "Fußsohle auf der Rolle ausrollen",
+   "group": "roller",
+   "muscles": [
+    "Fußsohle"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Wand",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich barfuß oder in Socken vor eine Wand, stütz dich mit den Händen ab und setz einen Fuß auf die Rolle.",
+    "Roll mit leichtem Druck langsam zwischen Ferse und Fußballen.",
+    "Lass das meiste Gewicht auf dem Standbein. Im Sitzen wird es sanfter."
+   ],
+   "mistake": "Du stellst dich mit dem ganzen Gewicht auf die Rolle."
+  },
+  "rolle-vorschieben": {
+   "name": "Rolle im Knien nach vorn schieben",
+   "group": "roller",
+   "muscles": [
+    "Rücken",
+    "Schultern",
+    "Brustwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Knie dich hin und leg die Unterarme nebeneinander auf die Rolle, die Daumen zeigen nach oben.",
+    "Schieb die Rolle langsam nach vorn, das Becken bleibt hinten, die Brust sinkt Richtung Boden.",
+    "Atme aus, spür die Dehnung seitlich am Rücken und zieh die Rolle wieder zurück."
+   ],
+   "mistake": "Du fällst ins Hohlkreuz."
+  },
+  "rolle-wand": {
+   "name": "Unterarme mit der Rolle an der Wand hochschieben",
+   "group": "roller",
+   "muscles": [
+    "Schultern",
+    "Rücken"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Wand",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell dich vor die Wand und leg die Unterarme an die quer gehaltene Rolle, etwa auf Brusthöhe.",
+    "Roll sie mit sanftem Druck nach oben, bis die Arme fast gestreckt sind.",
+    "Halte die Rippen unten und die Schultern weg von den Ohren, dann langsam zurück."
+   ],
+   "mistake": "Du ziehst die Schultern hoch und machst ein Hohlkreuz."
+  },
+  "rolle-brust-oeffnen": {
+   "name": "Brust öffnen längs auf der Rolle",
+   "group": "roller",
+   "muscles": [
+    "Brust",
+    "Schultern",
+    "Brustwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Lange Faszienrolle (ca. 90 cm), Matte",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich längs auf die Rolle, sodass Kopf und Becken aufliegen. Die Füße stehen am Boden.",
+    "Führ die Arme langsam vom Körper weg zur Seite, Handflächen nach oben.",
+    "Halte und atme ruhig in den Brustkorb. Nur so weit, wie es sich angenehm in Brust und Schultern anfühlt.",
+    "Deine Rolle ist kürzer? Dann roll eine feste Decke längs zusammen, sodass Kopf und Becken aufliegen."
+   ],
+   "mistake": "Du erzwingst, dass die Hände den Boden berühren."
+  },
+  "rolle-dead-bug": {
+   "name": "Dead Bug längs auf der Rolle",
+   "group": "roller",
+   "muscles": [
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Lange Faszienrolle (ca. 90 cm), Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich längs auf die Rolle, Kopf und Becken aufgelegt, Arme zur Decke, Knie im rechten Winkel in der Luft.",
+    "Streck langsam einen Arm nach hinten und das gegenüberliegende Bein nach vorn.",
+    "Halte den Bauch fest, ohne von der Rolle zu kippen, und wechsle die Seite.",
+    "Mit kurzer Rolle oder bei Zug im unteren Rücken: Übe flach auf der Matte."
+   ],
+   "mistake": "Der untere Rücken hebt sich von der Rolle ab."
+  },
+  "rolle-bruecke": {
+   "name": "Schulterbrücke mit den Füßen auf der Rolle",
+   "group": "roller",
+   "muscles": [
+    "Po",
+    "Beinbeuger",
+    "Bauch"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Faszienrolle, Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Arme neben dem Körper, beide Füße auf die Rolle.",
+    "Drück die Fersen in die Rolle und heb das Becken, bis Schultern bis Knie eine Linie bilden.",
+    "Halte die Rolle ruhig und senk das Becken langsam ab. Das Gewicht bleibt auf den Schultern, nicht im Nacken."
+   ],
+   "mistake": "Du überstreckst den unteren Rücken."
   }
  },
  "plans": [
@@ -18350,6 +20374,2183 @@
        ],
        "rest": 10,
        "hint": "Langsam, mit jedem Ausatmen etwas weiter.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-yoga-einstieg",
+   "name": "Yoga für Einsteiger",
+   "for": "all",
+   "place": "home",
+   "type": "yoga",
+   "days_per_week": 2,
+   "summary": "Drei ruhige Einheiten mit einfachen Haltungen, ganz ohne Vorkenntnisse. Einmal pro Woche reicht für die Wochen-Quest, zweimal bringt dich schneller weiter.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ankommen",
+     "minutes": 15,
+     "exercises": [
+      {
+       "exercise": "schneidersitz-atmung",
+       "sets": 1,
+       "reps": [
+        60,
+        90
+       ],
+       "rest": 10,
+       "hint": "Setz dich auf ein Kissen, wenn der Rücken rund wird.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "katze-kuh",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 10,
+       "hint": "Im Takt deines Atems.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kindhaltung",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Kissen unter die Stirn, wenn sie nicht zum Boden kommt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "herabschauender-hund",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 20,
+       "hint": "Knie ruhig gebeugt lassen, erst den Rücken lang machen.",
+       "optional": false,
+       "alternative": "welpe"
+      },
+      {
+       "exercise": "tiefer-ausfallschritt",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Decke unter das hintere Knie.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sphinx",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Der Rücken soll sich angenehm anfühlen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterbruecke-yoga",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 15,
+       "hint": "Druck in die Füße, Nacken locker.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegende-drehung",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Beide Schultern bleiben schwer am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Stehen & Balance",
+     "minutes": 13,
+     "exercises": [
+      {
+       "exercise": "berg",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 5,
+       "hint": "Hier beginnt jede Haltung im Stehen: ruhig und lang.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stehende-vorbeuge",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Knie weich, Kopf hängen lassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stuhl",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 20,
+       "hint": "Zu schwer: weniger tief setzen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "krieger-2",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Vorderes Knie zeigt über die Zehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dreieck",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Hand aufs Schienbein oder auf ein paar dicke Bücher, nie aufs Knie.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "baum",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Fuß an den Knöchel oder die Wade, eine Hand an die Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "goettin",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 15,
+       "hint": "Knie zeigen in Richtung der Zehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kindhaltung",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "In den Rücken atmen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Sitzen & Dehnen",
+     "minutes": 14,
+     "exercises": [
+      {
+       "exercise": "seitdehnung-sitzend",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Beide Sitzknochen bleiben am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "drehsitz",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Erst lang werden, dann drehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kopf-knie",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Knie leicht beugen, damit der Rücken lang bleibt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schmetterling",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Die Knie sinken von allein, nicht nachdrücken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kobra",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 15,
+       "hint": "Klein bleiben, der Rücken hebt, nicht die Arme.",
+       "optional": false,
+       "alternative": "sphinx"
+      },
+      {
+       "exercise": "glueckliches-baby",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Hände an die Schienbeine, wenn du die Füße nicht erreichst.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beine-an-der-wand",
+       "sets": 1,
+       "reps": [
+        60,
+        180
+       ],
+       "rest": 10,
+       "hint": "Becken so nah an die Wand, wie es bequem ist.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-yoga-ganzkoerper",
+   "name": "Yoga Ganzkörper",
+   "for": "all",
+   "place": "home",
+   "type": "yoga",
+   "days_per_week": 3,
+   "summary": "Der große Plan mit vielen Haltungen: drei lange Einheiten von Kopf bis Fuß. Für alle, die die Grundhaltungen schon kennen.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Stehen & Beine",
+     "minutes": 22,
+     "exercises": [
+      {
+       "exercise": "katze-kuh",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 5,
+       "hint": "Im Takt deines Atems.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sonnengruss-a",
+       "sets": 1,
+       "reps": [
+        3,
+        5
+       ],
+       "rest": 20,
+       "hint": "Zu schwer: beim Tiefen Stütz die Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stuhl",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Gewicht auf den Fersen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "krieger-1",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Hintere Ferse am Boden, Schritt lieber breiter als auf einer Linie.",
+       "optional": false,
+       "alternative": "hoher-ausfallschritt"
+      },
+      {
+       "exercise": "krieger-2",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 5,
+       "hint": "Vorderes Knie zeigt über die Zehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "umgekehrter-krieger",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 5,
+       "hint": "Vorderes Knie bleibt gebeugt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitlicher-winkel",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Unterarm auf den Oberschenkel, aber nicht hineinhängen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "dreieck",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Beide Seiten des Rumpfes bleiben lang.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "pyramide",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Hände auf Bücher, wenn der Boden zu weit weg ist.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "graetsche-stehend",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Aus der Hüfte beugen, Knie weich.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "baum",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Ein fester Punkt für den Blick hilft.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Rücken & Kraft",
+     "minutes": 18,
+     "exercises": [
+      {
+       "exercise": "katze-kuh",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 5,
+       "hint": "Zum Aufwärmen im Takt deines Atems.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "welpe",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Hüfte bleibt über den Knien.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "delfin",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 20,
+       "hint": "Zu schwer: Knie stärker beugen.",
+       "optional": false,
+       "alternative": "herabschauender-hund"
+      },
+      {
+       "exercise": "chaturanga",
+       "sets": 2,
+       "reps": [
+        5,
+        15
+       ],
+       "rest": 20,
+       "hint": "Zu schwer: Knie am Boden lassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "aufschauender-hund",
+       "sets": 1,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 15,
+       "hint": "Schultern weg von den Ohren.",
+       "optional": false,
+       "alternative": "kobra"
+      },
+      {
+       "exercise": "dreibeiniger-hund",
+       "sets": 1,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 10,
+       "hint": "Beide Hüften bleiben auf einer Höhe.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "heuschrecke",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 15,
+       "hint": "Lang nach vorn und hinten, nicht hoch.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterbruecke-yoga",
+       "sets": 2,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 15,
+       "hint": "Knie bleiben hüftbreit.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "boot",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 20,
+       "hint": "Zu schwer: Knie gebeugt lassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "umgekehrtes-brett",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 20,
+       "hint": "Zu schwer: Knie beugen, Füße flach.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "fisch",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 10,
+       "hint": "Das Gewicht liegt auf den Unterarmen, nicht auf dem Kopf.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegende-drehung",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Mit jedem Ausatmen schwerer werden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "c",
+     "name": "Hüfte & Dehnen",
+     "minutes": 22,
+     "exercises": [
+      {
+       "exercise": "schneidersitz-atmung",
+       "sets": 1,
+       "reps": [
+        60,
+        90
+       ],
+       "rest": 5,
+       "hint": "Ruhig ankommen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitdehnung-sitzend",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 5,
+       "hint": "Beide Sitzknochen bleiben am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "tiefer-ausfallschritt",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Decke unter das hintere Knie.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "halber-spagat",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Vorderes Knie darf gebeugt bleiben.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "eidechse",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Zu schwer: auf den Händen bleiben, hinteres Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "taube",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zieht es im Knie, nimm die Alternative.",
+       "optional": false,
+       "alternative": "figur-vier"
+      },
+      {
+       "exercise": "kopf-knie",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Lang nach vorn, nicht rund nach unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "drehsitz",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Beim Einatmen länger, beim Ausatmen weiter.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kuhgesicht",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Hände erreichen sich nicht? Nimm ein Handtuch dazwischen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beinrueckseite-liegend",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Gurt oder Handtuch um den Fuß.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegender-schmetterling",
+       "sets": 1,
+       "reps": [
+        60,
+        120
+       ],
+       "rest": 10,
+       "hint": "Kissen unter die Knie, wenn es zieht.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-yoga-fortgeschritten",
+   "name": "Yoga für Fortgeschrittene",
+   "for": "all",
+   "place": "home",
+   "type": "yoga",
+   "days_per_week": 2,
+   "summary": "Balance, tiefe Rückbeugen und große Dehnungen. Erst sinnvoll, wenn du „Yoga Ganzkörper“ sicher und ohne Beschwerden schaffst.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Balance & Standkraft",
+     "minutes": 26,
+     "exercises": [
+      {
+       "exercise": "sonnengruss-a",
+       "sets": 1,
+       "reps": [
+        2,
+        3
+       ],
+       "rest": 15,
+       "hint": "Ruhig warm werden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sonnengruss-b",
+       "sets": 1,
+       "reps": [
+        2,
+        4
+       ],
+       "rest": 30,
+       "hint": "Zu schwer: Knie beim Tiefen Stütz ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stuhl-drehung",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Beide Knie bleiben auf einer Höhe.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hoher-ausfallschritt",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Hintere Ferse schiebt nach hinten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "krieger-3",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 15,
+       "hint": "Beide Hüften zeigen zum Boden. Unsicher: Hände an die Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "halbmond",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 15,
+       "hint": "Hand auf Bücher, Rücken an die Wand als Hilfe.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "gedrehtes-dreieck",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Kürzerer Schritt und Hand auf Bücher machen es leichter.",
+       "optional": false,
+       "alternative": "dreieck"
+      },
+      {
+       "exercise": "adler",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Zehenspitze darf den Boden berühren.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "taenzer",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 15,
+       "hint": "Eine Hand an die Wand, bis die Balance steht.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stehende-vorbeuge",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Ausatmen und schwer werden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Rückbeugen & Spagat",
+     "minutes": 24,
+     "exercises": [
+      {
+       "exercise": "katze-kuh",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 5,
+       "hint": "Im Takt deines Atems.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sonnengruss-b",
+       "sets": 1,
+       "reps": [
+        2,
+        4
+       ],
+       "rest": 30,
+       "hint": "Rückbeugen nie kalt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "heuschrecke",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 15,
+       "hint": "Lang nach vorn und hinten, nicht hoch.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bogen",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 20,
+       "hint": "Füße in die Hände drücken statt ziehen.",
+       "optional": false,
+       "alternative": "kobra"
+      },
+      {
+       "exercise": "kamel",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 20,
+       "hint": "Zu tief: Hände bleiben an der Hüfte.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kindhaltung",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Der Rücken darf wieder rund werden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "eidechse",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zu leicht: Unterarme ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "halber-spagat",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zehen heranziehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "spagat",
+       "sets": 1,
+       "reps": [
+        20,
+        60
+       ],
+       "rest": 15,
+       "hint": "Kissen oder Bücher unter die Hüfte, nie federn.",
+       "optional": false,
+       "alternative": "tiefer-ausfallschritt"
+      },
+      {
+       "exercise": "drehsitz",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Zum Ausgleich ruhig drehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-yoga-sonnengruss",
+   "name": "Sonnengruß",
+   "for": "all",
+   "place": "home",
+   "type": "yoga",
+   "days_per_week": 3,
+   "summary": "Die bekannteste Bewegungsfolge im Yoga, einmal in der einfachen und einmal in der langen Form. Kurz und fließend, gut für den Morgen.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Sonnengruß A",
+     "minutes": 11,
+     "exercises": [
+      {
+       "exercise": "berg",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 5,
+       "hint": "Drei ruhige Atemzüge zum Start.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sonnengruss-a",
+       "sets": 1,
+       "reps": [
+        3,
+        6
+       ],
+       "rest": 30,
+       "hint": "Jede Bewegung ein Atemzug. Zu schwer: Knie ablegen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kindhaltung",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 5,
+       "hint": "Atem wieder ruhig werden lassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Sonnengruß B",
+     "minutes": 14,
+     "exercises": [
+      {
+       "exercise": "sonnengruss-a",
+       "sets": 1,
+       "reps": [
+        2,
+        3
+       ],
+       "rest": 20,
+       "hint": "Zum Warmwerden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sonnengruss-b",
+       "sets": 1,
+       "reps": [
+        2,
+        4
+       ],
+       "rest": 30,
+       "hint": "Wird der Atem hektisch, mach eine Pause im Herabschauenden Hund.",
+       "optional": false,
+       "alternative": "hund-kobra-flow"
+      },
+      {
+       "exercise": "stehende-vorbeuge",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 5,
+       "hint": "Knie weich, Kopf hängen lassen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-yoga-ruecken",
+   "name": "Yoga für Rücken & Schultern",
+   "for": "all",
+   "place": "home",
+   "type": "yoga",
+   "days_per_week": 2,
+   "summary": "Für alle, die viel sitzen: sanft strecken, kräftigen und drehen. Kein Ersatz für eine Behandlung bei Schmerzen.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Strecken & Drehen",
+     "minutes": 13,
+     "exercises": [
+      {
+       "exercise": "katze-kuh",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 5,
+       "hint": "Im Takt deines Atems.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "thread-the-needle",
+       "sets": 1,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 10,
+       "hint": "Die Hüfte bleibt über den Knien.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "welpe",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Brust sinken lassen, Bauch leicht fest.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "herabschauender-hund",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 15,
+       "hint": "Knie gebeugt, Rücken lang.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "drehsitz",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Erst lang werden, dann drehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kuhgesicht",
+       "sets": 1,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 10,
+       "hint": "Handtuch zwischen die Hände, wenn sie sich nicht erreichen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegende-drehung",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Beide Schultern bleiben schwer am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Aufrichten & Kräftigen",
+     "minutes": 11,
+     "exercises": [
+      {
+       "exercise": "kindhaltung",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 5,
+       "hint": "In den Rücken atmen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "sphinx",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Ellbogen unter den Schultern.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kobra",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 15,
+       "hint": "Der Rücken hebt, nicht die Arme.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "heuschrecke",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 15,
+       "hint": "Zu schwer: nur Brust oder nur Beine heben.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterbruecke-yoga",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 15,
+       "hint": "Po und Beinrückseite arbeiten, der Nacken ruht.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "glueckliches-baby",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Der untere Rücken sinkt zum Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-yoga-abend",
+   "name": "Yoga am Abend",
+   "for": "all",
+   "place": "home",
+   "type": "yoga",
+   "days_per_week": 3,
+   "summary": "Lange, ruhige Haltungen im Sitzen und Liegen zum Runterkommen. Kissen und Decke bereitlegen.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Ruhig werden",
+     "minutes": 12,
+     "exercises": [
+      {
+       "exercise": "schneidersitz-atmung",
+       "sets": 1,
+       "reps": [
+        60,
+        120
+       ],
+       "rest": 5,
+       "hint": "Länger aus- als einatmen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitdehnung-sitzend",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 5,
+       "hint": "Beide Sitzknochen bleiben am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schmetterling",
+       "sets": 1,
+       "reps": [
+        60,
+        90
+       ],
+       "rest": 5,
+       "hint": "Rund werden ist hier erlaubt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kindhaltung",
+       "sets": 1,
+       "reps": [
+        60,
+        90
+       ],
+       "rest": 5,
+       "hint": "Kissen unter Brust oder Stirn.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegende-drehung",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 5,
+       "hint": "Kissen unter das Knie, wenn es in der Luft hängt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Beine hoch",
+     "minutes": 12,
+     "exercises": [
+      {
+       "exercise": "kopf-knie",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 5,
+       "hint": "Knie leicht beugen, nichts erzwingen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "glueckliches-baby",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 5,
+       "hint": "Sanft von Seite zu Seite schaukeln.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "liegender-schmetterling",
+       "sets": 1,
+       "reps": [
+        60,
+        120
+       ],
+       "rest": 5,
+       "hint": "Kissen unter die Knie.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beine-an-der-wand",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 5,
+       "hint": "Kribbeln die Füße, Beine anwinkeln.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "shavasana",
+       "sets": 1,
+       "reps": [
+        120,
+        300
+       ],
+       "rest": 0,
+       "hint": "Nicht auslassen: Hier darf alles nachwirken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-feet-einstieg",
+   "name": "Fußgewölbe: Einstieg",
+   "for": "all",
+   "place": "home",
+   "type": "feet",
+   "days_per_week": 3,
+   "summary": "Für Plattfüße, Senkfüße und müde Füße: die kleinen Fußmuskeln wecken, meist im Sitzen. Du brauchst nur einen Stuhl, ein Handtuch und einen kleinen Ball.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Wecken & Greifen",
+     "minutes": 18,
+     "exercises": [
+      {
+       "exercise": "fusssohle-ball",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Angenehmer Druck, langsam.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "zehen-spreizen",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 20,
+       "hint": "Klappt noch nicht? Hilf mit den Fingern nach.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "grosszehe-heben",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 20,
+       "hint": "Die anderen Zehen bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kurzer-fuss-sitzend",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Jedes Mal etwa 5 Sekunden halten, die Zehen bleiben lang.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "handtuch-greifen",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 30,
+       "hint": "Die Ferse bleibt am Boden.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Kraft & Kontrolle",
+     "minutes": 18,
+     "exercises": [
+      {
+       "exercise": "sprunggelenk-kreisen",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 10,
+       "hint": "Große, langsame Kreise.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kleine-zehen-heben",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 20,
+       "hint": "Die Großzehe drückt in den Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kurzer-fuss-sitzend",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Jedes Mal etwa 5 Sekunden halten, die Zehen bleiben lang.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "handtuch-wischen",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Das Knie bleibt ruhig, nur der Fuß bewegt sich.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "murmeln-aufheben",
+       "sets": 1,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 20,
+       "hint": "Ohne Murmeln gehen auch Stifte oder ein kleines Tuch.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "fersenheben-ball",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "Am Stuhl festhalten, Ball die ganze Zeit leicht drücken.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-feet-aufbau",
+   "name": "Fußgewölbe: Aufbau",
+   "for": "all",
+   "place": "home",
+   "type": "feet",
+   "days_per_week": 3,
+   "summary": "Die nächste Stufe im Stehen: Gewölbe halten, während dein ganzes Gewicht auf dem Fuß steht. Fang damit an, wenn „Fußgewölbe: Einstieg“ leicht fällt. Du brauchst eine Treppenstufe mit Geländer.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Stehen & Balance",
+     "minutes": 19,
+     "exercises": [
+      {
+       "exercise": "fussraupe",
+       "sets": 1,
+       "reps": [
+        4,
+        6
+       ],
+       "rest": 20,
+       "hint": "Klein anfangen, ein paar Zentimeter reichen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kurzer-fuss-stehend",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Jedes Mal etwa 5 Sekunden halten.",
+       "optional": false,
+       "alternative": "kurzer-fuss-sitzend"
+      },
+      {
+       "exercise": "fersenheben-ball",
+       "sets": 3,
+       "reps": [
+        10,
+        15
+       ],
+       "rest": 45,
+       "hint": "Oben kurz halten, langsam ab.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand",
+       "sets": 2,
+       "reps": [
+        20,
+        45
+       ],
+       "rest": 20,
+       "hint": "Zu leicht: Kopf langsam drehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand-tippen",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Das Standknie zeigt über den zweiten Zeh.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "zehengang",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 30,
+       "hint": "Hoch auf den Ballen bleiben.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Stufe & Gehen",
+     "minutes": 24,
+     "exercises": [
+      {
+       "exercise": "fersengang",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 30,
+       "hint": "Kurze Schritte, Zehen hoch.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kurzer-fuss-stehend",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Gewicht auf Ferse, Groß- und Kleinzehenballen.",
+       "optional": false,
+       "alternative": "kurzer-fuss-sitzend"
+      },
+      {
+       "exercise": "stufe-langsam-absenken",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 60,
+       "hint": "Am Geländer festhalten, 3 bis 4 Sekunden ablassen.",
+       "optional": false,
+       "alternative": "fersenheben-ball"
+      },
+      {
+       "exercise": "einbeinstand-tippen",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Das Gewölbe bleibt oben, auch wenn der andere Fuß tippt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "handtuch-greifen",
+       "sets": 2,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 30,
+       "hint": "Zu leicht: ein Buch auf das Handtuchende legen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "fusssohle-ball",
+       "sets": 1,
+       "reps": [
+        45,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zum Ausklang, angenehmer Druck.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-roller-ganzkoerper",
+   "name": "Faszienrolle Ganzkörper",
+   "for": "all",
+   "place": "home",
+   "type": "roller",
+   "days_per_week": 2,
+   "summary": "Einmal Beine und Po, einmal Rücken und Schultern. Gut nach dem Training oder an freien Tagen.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Beine & Po",
+     "minutes": 11,
+     "exercises": [
+      {
+       "exercise": "rolle-wade",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zu stark: das andere Bein trägt mehr.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-beinrueckseite",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Vor der Kniekehle stoppen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-oberschenkel-vorn",
+       "sets": 2,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 15,
+       "hint": "Vor der Kniescheibe stoppen, Bauch fest.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-oberschenkel-aussen",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Meist empfindlich: viel Gewicht auf Arm und oberes Bein.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-oberschenkel-innen",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Nicht bis in die Leiste rollen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-gesaess",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zur Seite des überkreuzten Beins kippen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Rücken & Schultern",
+     "minutes": 10,
+     "exercises": [
+      {
+       "exercise": "rolle-oberer-ruecken",
+       "sets": 2,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 15,
+       "hint": "Von knapp unter den Schulterblättern bis zu den Schultern, nie tiefer.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bws-streckung-rolle",
+       "sets": 2,
+       "reps": [
+        6,
+        8
+       ],
+       "rest": 15,
+       "hint": "Das Becken bleibt am Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-lat",
+       "sets": 1,
+       "reps": [
+        30,
+        45
+       ],
+       "rest": 10,
+       "hint": "Nicht direkt in die Achselhöhle drücken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-vorschieben",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 15,
+       "hint": "Brust sinkt, der untere Rücken bleibt ruhig.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-brust-oeffnen",
+       "sets": 1,
+       "reps": [
+        60,
+        90
+       ],
+       "rest": 10,
+       "hint": "Kurze Rolle? Nimm eine längs gerollte Decke.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-fusssohle",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 5,
+       "hint": "Zum Abschluss, mit einer Hand an der Wand.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-roller-aktiv",
+   "name": "Rolle & Rumpf",
+   "for": "all",
+   "place": "home",
+   "type": "roller",
+   "days_per_week": 2,
+   "summary": "Hier rollst du kaum: Die Rolle macht Übungen für Bauch, Rücken und Haltung wackeliger. Für alle, die sich auf der Rolle schon sicher fühlen. Für zwei Übungen brauchst du eine lange Rolle (ca. 90 cm) oder eine gerollte Decke.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Haltung & Stabilität",
+     "minutes": 11,
+     "exercises": [
+      {
+       "exercise": "rolle-oberer-ruecken",
+       "sets": 1,
+       "reps": [
+        30,
+        60
+       ],
+       "rest": 10,
+       "hint": "Zum Einstieg.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-brust-oeffnen",
+       "sets": 1,
+       "reps": [
+        60,
+        90
+       ],
+       "rest": 10,
+       "hint": "Kurze Rolle? Nimm eine längs gerollte Decke.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-dead-bug",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Kurze Rolle oder zu wacklig: flach auf der Matte üben.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-bruecke",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 30,
+       "hint": "Die Rolle darf nicht wegrollen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-wand",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 20,
+       "hint": "Rippen unten, kein Hohlkreuz.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "rolle-vorschieben",
+       "sets": 1,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 10,
+       "hint": "Zum Ausklang lang werden.",
        "optional": false,
        "alternative": null
       }

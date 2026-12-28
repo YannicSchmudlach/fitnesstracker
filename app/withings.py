@@ -1,4 +1,4 @@
-"""Anbindung an Withings: Zustimmung, Tokens und Abgleich der Gewichte. Tokens, Codes und Secret werden nie geloggt."""
+"""Anbindung an Withings: Zustimmung, Tokens und Abgleich der Gewichte und Schritte. Tokens, Codes und Secret werden nie geloggt."""
 
 import hashlib
 import hmac
@@ -9,7 +9,7 @@ import os
 import threading
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
@@ -17,6 +17,8 @@ from app import db, logic
 
 AUTHORIZE = "https://account.withings.com/oauth2_user/authorize2"
 API = "https://wbsapi.withings.net"
+SCOPE = "user.metrics,user.activity"
+STEP_DAYS = 7
 TIMEOUT = 10
 INTERVAL = 15 * 60
 MAX_PAGES = 100
@@ -46,12 +48,13 @@ def state(session: str) -> str:
 def status(user: int, redirect_uri: str, session: str) -> dict | None:
     if not config():
         return None
-    query = {"response_type": "code", "client_id": config()[0], "scope": "user.metrics",
+    query = {"response_type": "code", "client_id": config()[0], "scope": SCOPE,
              "redirect_uri": redirect_uri, "state": state(session)}
     with db.connect() as con:
-        link = con.execute("SELECT synced, failed FROM withings WHERE user_id = ?", (user,)).fetchone()
+        link = con.execute("SELECT synced, failed, activity FROM withings WHERE user_id = ?", (user,)).fetchone()
     return {"url": f"{AUTHORIZE}?{urlencode(query)}", "connected": bool(link),
-            "synced": link["synced"] if link else None, "failed": bool(link and link["failed"])}
+            "synced": link["synced"] if link else None, "failed": bool(link and link["failed"]),
+            "activity": bool(link and link["activity"])}
 
 
 def post(path: str, form: dict, token: str | None = None) -> dict:
@@ -83,12 +86,15 @@ def connect(user: int, code: str, redirect_uri: str) -> None:
         body, tokens = _tokens(grant_type="authorization_code", code=code, redirect_uri=redirect_uri)
         if "userid" not in body:
             raise WithingsError("Keine gültige Antwort")
+        # Die Person kann einzelne Rechte abwählen; ohne Angabe gelten die angefragten.
+        activity = "user.activity" in str(body.get("scope", SCOPE)).replace(" ", "").split(",")
         with db.connect() as con:
             con.execute(
-                "INSERT INTO withings(user_id, withings_id, access, refresh, expires) VALUES(?, ?, ?, ?, ?) "
+                "INSERT INTO withings(user_id, withings_id, access, refresh, expires, activity) VALUES(?, ?, ?, ?, ?, ?) "
                 "ON CONFLICT(user_id) DO UPDATE SET withings_id = excluded.withings_id, access = excluded.access, "
-                "refresh = excluded.refresh, expires = excluded.expires, since = 0, synced = NULL, failed = 0",
-                (user, str(body["userid"]), *tokens),
+                "refresh = excluded.refresh, expires = excluded.expires, activity = excluded.activity, "
+                "since = 0, synced = NULL, failed = 0",
+                (user, str(body["userid"]), *tokens, activity),
             )
         _sync(user)
 
@@ -113,14 +119,18 @@ def _sync(user: int) -> None:
                 con.execute("UPDATE withings SET access = ?, refresh = ?, expires = ? "
                             "WHERE user_id = ? AND withings_id = ?", (*tokens, *same))
             access = tokens[0]
-        weights, since = _measurements(access, link["since"])
-        with db.connect() as con:
-            con.execute("BEGIN IMMEDIATE")
-            if con.execute("UPDATE withings SET since = ?, synced = ?, failed = 0 WHERE user_id = ? AND withings_id = ?",
-                           (since, int(time.time()), *same)).rowcount:
-                # Vorhandenes bleibt: Handeinträge und die erste Messung des Tages zählen.
-                con.executemany("INSERT INTO weights(user_id, date, kg) VALUES(?, ?, ?) ON CONFLICT DO NOTHING",
-                                [(user, day, kg) for day, kg in weights])
+        try:
+            weights, since = _measurements(access, link["since"])
+            with db.connect() as con:
+                con.execute("BEGIN IMMEDIATE")
+                if con.execute("UPDATE withings SET since = ?, synced = ?, failed = 0 WHERE user_id = ? AND withings_id = ?",
+                               (since, int(time.time()), *same)).rowcount:
+                    # Vorhandenes bleibt: Handeinträge und die erste Messung des Tages zählen.
+                    con.executemany("INSERT INTO weights(user_id, date, kg) VALUES(?, ?, ?) ON CONFLICT DO NOTHING",
+                                    [(user, day, kg) for day, kg in weights])
+        finally:  # unabhängig: ein Fehler bei den Gewichten hält die Schritte nicht auf und umgekehrt
+            if link["activity"]:
+                _save_steps(same, _steps(access))
     except Exception as error:
         reason = str(error) if isinstance(error, WithingsError) else type(error).__name__
         log.warning("Withings-Abgleich für Konto %s fehlgeschlagen: %s", user, reason)
@@ -129,19 +139,55 @@ def _sync(user: int) -> None:
                         "WHERE user_id = ? AND withings_id = ?", (isinstance(error, Rejected), *same))
 
 
+def _pages(path: str, form: dict, access: str, key: str) -> tuple[dict, list]:
+    """Erste Antwort und die Zeilen aller Seiten."""
+    rows, first, offset = [], None, {}
+    for _ in range(MAX_PAGES):
+        body = post(path, form | offset, access)
+        first = first or body
+        rows += body[key]
+        if not body.get("more"):
+            return first, rows
+        offset = {"offset": body["offset"]}
+    raise WithingsError("Zu viele Seiten")
+
+
+def _steps(access: str) -> dict[str, int]:
+    """Schritte je Tag der letzten Tage, bei mehreren Zeilen der höchste Wert."""
+    now = datetime.now(timezone.utc).date()
+    form = {"action": "getactivity", "data_fields": "steps",
+            "startdateymd": (now - timedelta(STEP_DAYS - 1)).isoformat(),
+            "enddateymd": (now + timedelta(1)).isoformat()}  # östlich von UTC ist schon morgen
+    days: dict[str, int] = {}
+    for row in _pages("/v2/measure", form, access, "activities")[1]:
+        try:
+            data = logic.StepsData(date=row["date"], steps=row["steps"])
+            if data.date > datetime.now(ZoneInfo(row["timezone"])).date().isoformat():
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        days[data.date] = max(days.get(data.date, 0), min(data.steps, logic.MAX_VALUE))
+    return days
+
+
+def _save_steps(same: tuple[int, str], days: dict[str, int]) -> None:
+    """In alle Schritte-Quests des Tages. Ein höherer Wert von Hand bleibt."""
+    user = same[0]
+    with db.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        if not con.execute("SELECT 1 FROM withings WHERE user_id = ? AND withings_id = ?", same).fetchone():
+            return
+        quests = [q for q in db.rows(con, "quests", user) if logic.is_steps(q)]
+        con.executemany(
+            "INSERT INTO entries(quest_id, date, value, user_id) VALUES(?, ?, ?, ?) "
+            "ON CONFLICT(quest_id, date) DO UPDATE SET value = max(value, excluded.value)",
+            [(q["id"], day, steps, user) for day, steps in days.items() for q in quests if logic.is_active(q, day)])
+
+
 def _measurements(access: str, since: int) -> tuple[list[tuple[str, float]], int]:
     """Gewichte als (Tag, kg) nach Messzeit und der Stand für den nächsten Abruf."""
     form = {"action": "getmeas", "meastypes": 1, "category": 1, "lastupdate": since}
-    groups, first, offset = [], None, {}
-    for _ in range(MAX_PAGES):
-        body = post("/measure", form | offset, access)
-        first = first or body
-        groups += body["measuregrps"]
-        if not body.get("more"):
-            break
-        offset = {"offset": body["offset"]}
-    else:
-        raise WithingsError("Zu viele Seiten")
+    first, groups = _pages("/measure", form, access, "measuregrps")
     zone = ZoneInfo(first["timezone"])
     today = datetime.now(zone).date().isoformat()
     weights = []

@@ -413,7 +413,7 @@ function editor() {
     h('button', {
       class: 'btn ghost wide', 'data-key': 'addex', disabled: draft.exercises.length >= 40,
       onclick: async () => {
-        const pick = await pickExercise(person(draft.person), true);
+        const pick = await pickExercise(person(), true);
         if (!pick) return;
         draft.exercises = draft.exercises.filter((e) => e.name || e.sets.some((s) => s.weight || s.reps)); // unberührte Leerzeile ersetzen
         draft.exercises.push(newExercise(P.exercises[pick.exercise]?.name ?? pick.name));

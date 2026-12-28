@@ -192,6 +192,20 @@ const DETAILS = {
     ${limb('M92 92Q90 72 101 54', 24)}${limb('M100 56Q90 36 92 12', 8)}${limb('M106 58Q126 40 122 12', 8)}
     <circle cx="111" cy="38" r="12" fill="${SKIN}" ${rim}/>${shape('M98 38Q98 22 114 24Q124 26 124 34Q112 30 108 36L100 46z', INK, rim)}
     ${line('M142 46q22 14 22 40M157 80l7 8 6-9M56 44Q38 58 36 82M45 74l-9 9-7-10', RIM, 2.5)}`,
+  // Baum: auf einem Bein, Hände über dem Kopf zusammen.
+  yoga: () => `<circle cx="100" cy="74" r="62" fill="none" stroke="#f3ead9" stroke-width="1.6" opacity=".4" stroke-dasharray="4 7"/>
+    ${shape('M36 138Q100 130 164 138L172 148H28z', MID, rim)}
+    ${limb('M100 88L101 114 101 136', 13)}${limb('M96 88L66 104 97 116', 12)}
+    ${limb('M100 88L100 58', 22)}
+    ${limb('M92 56L74 34 98 8', 8)}${limb('M108 56L126 34 102 8', 8)}
+    <circle cx="100" cy="37" r="12" fill="${SKIN}" ${rim}/>${shape('M87 40Q85 22 100 23Q115 22 113 40Q108 29 99 29Q90 31 87 40z', INK, rim)}
+    ${line('M94 39q3 3 5 0M102 39q3 3 5 0', INK, 1.6)}
+    ${line('M36 62q12-10 0-22M164 62q-12-10 0-22M40 108l-14 6M160 108l14 6', RIM, 2.5)}`,
+  // Zwei Schuhsohlen-Spuren, die nach oben weglaufen.
+  // Nach rechts oben gerückt, damit nichts hinter Stand und Balken liegt.
+  steps: () => `<g transform="translate(66 -4) scale(.8)">${[[46, 118, -10, 1], [92, 98, 12, 0.92], [106, 58, -8, 0.8], [146, 40, 14, 0.7]].map(([x, y, turn, size]) =>
+      `<g transform="translate(${x} ${y}) rotate(${turn + 35}) scale(${size})">${shape('M0 -30C12 -30 17 -18 15 -6S8 8 9 12H-9C-8 6 -15 0 -15 -10S-12 -30 0 -30z', INK, rim)}${rounded(-9, 17, 18, 13, 6, INK, rim)}${line('M-8 -12H8M-6 -3H6', '#f3ead9', 2.5)}</g>`).join('')}
+    ${line('M14 92l24-16M22 140l20-12M150 110l30-20M162 134l22-14', RIM, 2.5)}</g>`,
   // Schneidersitz von vorn, Hände auf den Knien.
   // Aufgeschlagenes Buch, aus dem Funken steigen.
   read: () => `${shape('M12 58L100 74 188 58V130L100 146 12 130z', INK, rim)}
@@ -241,9 +255,11 @@ const DETAILS = {
     ${shape('M101 126c-11-3-14-15-5-27 1 6 4 7 7 7-1-13 4-19 11-25-1 13 12 18 9 31-2 10-11 16-22 14z', '#ffd9a0')}`,
 };
 
-const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
-const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', read: 'book', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
-const kindOf = (q) => (/mobil|dehn|stretch|yoga/i.test(q.name) ? 'mobility'
+const EXTRA = { omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', water: '#1f8fb8', creatine: '#c8641a', flame: '#ff4b1f', push: '#ff6a00', pull: '#7a5cff', legs: '#12a594' };
+const ICON_OF = { omega: 'pill', d3: 'pill', b12: 'pill', iron: 'pill', endurance: 'runner', mobility: 'stretch', meditate: 'lotus', read: 'book', yoga: 'yoga', steps: 'steps', water: 'drop', creatine: 'bolt', flame: 'flame', push: 'dumbbell', legs: 'shoe', pull: 'target' };
+const kindOf = (q) => (/yoga/i.test(q.name) ? 'yoga'
+  : /schritt/i.test(q.name) || q.unit?.trim().toLowerCase() === 'schritte' ? 'steps'
+  : /mobil|dehn|stretch/i.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'
   : /(?<!\p{L})(lesen|buch|bücher)(?!\p{L})/iu.test(q.name) ? 'read'
   : /kreatin|creatin|protein|supplement/i.test(q.name) ? 'creatine'
@@ -268,6 +284,8 @@ export function questArt(quest) {
 // Liniensymbole in einheitlichem Stil, die Farbe kommt aus der Klasse.
 const ICONS = {
   stretch: 'M14.500 3a2 2 0 100 4 2 2 0 000-4zM13 9l-2 6 6 1v5M11 15l-4 5H3M7 4l6 5 7-1',
+  yoga: 'M12 7.500a2 2 0 100-4 2 2 0 000 4zM12 9.500v6.500M12 16v5M12 15l5 1-4 3M5 3l3 6 4 2 4-2 3-6',
+  steps: 'M8 3c2 0 3 2 3 4.500S10 12 8.500 12 5 10 5 7.500 6 3 8 3zM6 15h4v1a2 2 0 01-4 0zM16 8c2 0 3 2 3 4.500S17.500 17 16 17s-3-2-3-4.500S14 8 16 8zM14 20h4a2 2 0 01-4 0z',
   runner: 'M15 3a2 2 0 100 4 2 2 0 000-4zM13 8l-4 6 5 3-1 5M9 14l-2 4H3M12 9l-5 1-1 3M13 9l3 4h4',
   book: 'M12 6v14M12 6C9 4 6 4 3 4.500V18c3-.5 6-.5 9 2 3-2.500 6-2.500 9-2V4.500C18 4 15 4 12 6z',
   lotus: 'M12 3a2 2 0 100 4 2 2 0 000-4zM12 10v5M12 10l-5 3-2 4M12 10l5 3 2 4M7 20h10l-5-5z',

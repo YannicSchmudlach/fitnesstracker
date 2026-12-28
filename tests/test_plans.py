@@ -43,7 +43,7 @@ def test_plans_json_is_consistent():
     names = {p["name"] for p in logic.PLANS["plans"]}
     for plan in logic.PLANS["plans"]:
         key = plan["key"]
-        assert plan["type"] in {"fullbody", "split", "push", "pull", "legs", "core", "mobility"}, key
+        assert plan["type"] in {"fullbody", "split", "push", "pull", "legs", "core", *logic.GENTLE}, key
         assert plan["for"] in {"m", "f", "duo", "all"}, key
         assert plan["place"] in {"gym", "home", "office", "any"}, key
         summary = plan.get("summary") or ""
@@ -77,7 +77,7 @@ def test_catalog_is_consistent():
     names = [e["name"].casefold() for e in logic.CATALOG.values()]
     assert len(set(names)) == len(names)
     for key, e in logic.CATALOG.items():
-        assert e["group"] in {"push", "pull", "legs", "core", "full", "mobility"}, key
+        assert e["group"] in {"push", "pull", "legs", "core", "full", *logic.GENTLE}, key
         assert e["load"] in {"kg", "bodyweight", "optional"} and e["unit"] in {"reps", "seconds"}, key
         assert set(e["places"]) <= {"gym", "home", "office"}, key
         assert e["muscles"] and e["steps"], key
@@ -88,7 +88,7 @@ def test_every_exercise_has_its_own_figure():
     static = Path(logic.__file__).parent / "static"
     imported = re.findall(r"from '\./(poses-[a-z-]+\.js)'", (static / "figures.js").read_text(encoding="utf-8"))
     source = "\n".join((static / f).read_text(encoding="utf-8") for f in imported)
-    drawn = re.findall(r"^  '?([a-z-]+)'?: \{.*pose:", source, re.M)
+    drawn = re.findall(r"^  '?([a-z0-9-]+)'?: \{.*pose:", source, re.M)
     assert sorted(drawn) == sorted(logic.CATALOG)
 
 
@@ -102,10 +102,26 @@ def test_mobility_plans(api):
     used = {k for p in mobility for d in p["days"] for x in d["exercises"] for k in (x["exercise"], x["alternative"]) if k}
     assert mobility and {logic.CATALOG[k]["group"] for k in used} == {"mobility"}
     key = mobility[0]["key"]
-    assert plans(api)["state"][key]["starter"] is False and plans(api)["mobility"]
+    assert plans(api)["state"][key]["starter"] is False and plans(api)["care"]["mobility"]
     api.post("/api/workouts", json=body(plan=key, plan_day=mobility[0]["days"][0]["key"]))
     state = plans(api)["state"]
     assert state[key]["starter"] is False and state["mann-gym-split"]["starter"] is True
+
+
+def test_gentle_plans_have_no_start_phase():
+    for kind in logic.GENTLE:
+        plan = {"key": "p", "type": kind, "days": [{"key": "a"}]}
+        assert logic.plan_state(plan, [], T)["starter"] is False
+    care = logic.PLANS["care"]
+    assert set(care) == logic.GENTLE and all(c["title"] and c["text"] for c in care.values())
+
+
+def test_gentle_exercises_have_no_records():
+    for group in logic.GENTLE & {e["group"] for e in logic.CATALOG.values()}:
+        name = next(e["name"] for e in logic.CATALOG.values() if e["group"] == group)
+        workouts = [{"id": i, "date": f"2026-03-0{i}", "exercises": [{"name": name.upper(), "sets": [{"weight": i, "reps": i}]}]}
+                    for i in (1, 2)]
+        assert logic.records(workouts) == ({1: [], 2: []}, {}, {}), group
 
 
 def test_next_day_and_start_phase(api):
@@ -125,10 +141,9 @@ def test_own_plans_settings_and_separation(api):
     key = api.post("/api/plans", json=PLAN).json()["key"]
     number = key.removeprefix("own-")
     assert api.put("/api/settings", json={"plan": key}).status_code == 204
-    api.put("/api/settings", json={"person": "f"})
     api.post("/api/workouts", json=body(plan=key, plan_day="x"))
     result = plans(api)
-    assert (result["active"], result["person"], result["state"][key]["next"]) == (key, "f", "y")
+    assert (result["active"], result["person"], result["state"][key]["next"]) == (key, "m", "y")
     assert api.put(f"/api/plans/{number}", json=PLAN | {"name": "Neu"}).status_code == 200
     bad = PLAN | {"days": [PLAN["days"][0]] * 2}
     assert api.post("/api/plans", json=bad).status_code == 422
@@ -147,7 +162,7 @@ def test_own_plans_settings_and_separation(api):
     assert other.post("/api/import", params={"today": T}, json=backup).status_code == 204
     copy = export(other)
     new = f"own-{copy['plans'][0]['id']}"
-    assert new != key and copy["active_plan"] == copy["workouts"][0]["plan"] == new and copy["person"] == "f"
+    assert new != key and copy["active_plan"] == copy["workouts"][0]["plan"] == new and copy["person"] == "m"
     assert export(api) == backup
 
     assert api.delete(f"/api/plans/{number}", headers={"content-type": "application/json"}).status_code == 204
@@ -251,7 +266,7 @@ def test_migration_to_4(tmp_path, monkeypatch, version):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 7
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 8
     assert con.execute("SELECT name, plan FROM workouts").fetchall() == [("Alt", None)]
     assert json.loads(con.execute("SELECT exercises FROM workouts").fetchone()[0])[0]["name"] == "Kniebeugen"
 

@@ -1,5 +1,5 @@
 // Geführtes Training (eine Übung im Mittelpunkt), allein oder zu zweit an einem Gerät.
-import { careInfo, fig, howTo, isMobility, keyByName, P, PERSON, person, personPills, setPerson, targetText } from './catalog.js';
+import { careInfo, fig, howTo, isGentle, keyByName, P, PERSON, person, targetText } from './catalog.js';
 import { draft, draftActions, emptySets, lastValues, metaRow, redraw, setRows, start } from './training.js';
 import { $, api, ask, attempt, h, modal, today, toast } from './ui.js';
 
@@ -26,29 +26,24 @@ function sideItems(plan, day, who, starter) {
   return items;
 }
 
-/** duo: {partner, side} oder nichts. */
+/** duo: {partner} oder nichts. */
 export async function startDay(plan, dayKey, duo) {
   const day = plan.days.find((d) => d.key === dayKey);
   const { starter } = P.state[plan.key];
-  const who = duo?.side ?? person(plan.for);
+  const who = person();
   const started = await start({
     date: today(), name: day.name, guided: true, step: 0, plan: plan.key, plan_day: day.key, starter,
-    person: duo || ['m', 'f', 'duo'].includes(plan.for) ? who : null,
     exercises: sideItems(plan, day, who, starter),
-    ...(duo && { duo: { ...duo, show: duo.side === 'm' ? 0 : 1 }, other: sideItems(plan, day, other(who), starter) }),
+    ...(duo && { duo: { ...duo, show: who === 'm' ? 0 : 1 }, other: sideItems(plan, day, other(who), starter) }),
   });
-  // Wer ohne aktiven Plan loslegt, bekommt diesen als Plan. Mobility nicht: ein Warm-up wäre sonst der Hauptplan.
-  if (started && !P.active && !isMobility(plan) && await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) P.active = plan.key;
+  // Wer ohne aktiven Plan loslegt, bekommt diesen als Plan. Sanfte Pläne nicht: ein Warm-up wäre sonst der Hauptplan.
+  if (started && !P.active && !isGentle(plan) && await attempt(() => api('/api/settings', 'PUT', { plan: plan.key }))) P.active = plan.key;
 }
 
-/** Fragt Partnername und Seite ab. */
+/** Fragt den Partnernamen ab. Ich bin die Figur meines Kontos, der Partner die andere. */
 export function duoStart(plan, done) {
-  let side = person(plan?.for);
   const name = h('input', { maxlength: 20, autocomplete: 'off', autofocus: true, placeholder: 'z. B. Alex' });
   const error = h('p', { class: 'error', role: 'alert' });
-  const sides = h('div', {});
-  const draw = () => sides.replaceChildren(personPills(side, (p) => { side = p; draw(); $(`[data-key="person-${p}"]`, sides).focus(); }, 'Du trainierst als'));
-  draw();
   const pair = (plan?.for === 'm' || plan?.for === 'f') && P.plans.find((p) => p.for === 'duo' && p.place === plan.place && p.type === plan.type);
   const dialog = modal('sheet',
     h('form', {
@@ -57,12 +52,11 @@ export function duoStart(plan, done) {
         e.preventDefault();
         if (!name.value.trim()) return (error.textContent = 'Wie heißt dein Partner?');
         dialog.close();
-        done({ partner: name.value.trim(), side });
+        done({ partner: name.value.trim() });
       },
     },
     h('h2', {}, 'Zu zweit'),
     h('label', {}, h('span', { class: 'mono' }, 'Name deines Partners'), name),
-    sides,
     pair && h('p', { class: 'hint' }, `Tipp: „${pair.name}“ hat Startgewichte für euch beide.`),
     error,
     h('div', { class: 'row end' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => dialog.close() }, 'Abbrechen'), h('button', { class: 'btn' }, 'Los'))));
@@ -75,7 +69,7 @@ export function toDuo(duo) {
   const wrap = (e, sets) => ({ name: e.name.trim(), unit: e.unit ?? 'reps', sets, t: { figure: keyByName(e.name) } });
   draft.exercises = list.map((e) => wrap(e, e.sets));
   draft.other = list.map((e) => wrap(e, emptySets(e.sets.length)));
-  Object.assign(draft, { guided: true, step: 0, duo: { ...duo, show: duo.side === 'm' ? 0 : 1 }, person: duo.side });
+  Object.assign(draft, { guided: true, step: 0, duo: { ...duo, show: person() === 'm' ? 0 : 1 } });
   redraw();
   scrollTo(0, 0);
 }
@@ -84,7 +78,7 @@ const filled = (e) => e.sets.some((s) => s.reps.trim());
 
 /** Wer ist dran: erster leerer Satz in der Reihenfolge Er, Sie. */
 function turn(i) {
-  const lists = draft.person === 'm' ? [[0, draft.exercises[i]], [1, draft.other[i]]] : [[1, draft.other[i]], [0, draft.exercises[i]]];
+  const lists = person() === 'm' ? [[0, draft.exercises[i]], [1, draft.other[i]]] : [[1, draft.other[i]], [0, draft.exercises[i]]];
   const rounds = Math.max(...lists.map(([, e]) => e.sets.length));
   for (let j = 0; j < rounds; j++) {
     for (const [who, e] of lists) if (e.sets[j] && !e.sets[j].reps.trim()) return { who, set: j };
@@ -107,7 +101,7 @@ function card(i, who) {
   const exercise = list[i];
   const { t } = exercise;
   const info = P.exercises[keyByName(exercise.name)]; // Ausführung nur, wenn Name und Katalog passen
-  const side = draft.duo ? (who ? other(draft.person) : draft.person) : person(draft.person);
+  const side = who ? other(person()) : person();
   const prefix = who ? 'p' : 'e';
   const owner = draft.duo ? (who ? draft.duo.partner : 'Du') : '';
   // Werte des Partners kennt dieses Gerät nicht.
@@ -164,7 +158,7 @@ function coreAppend() {
       class: 'pill', 'data-key': `core-${d.key}`,
       onclick: () => {
         const at = draft.exercises.length;
-        const who = draft.duo ? draft.person : person(draft.person);
+        const who = person();
         const items = (side) => dayItems(d, side, starter).map((x) => ({ ...x, t: { ...x.t, core: true } }));
         draft.exercises.push(...items(who));
         draft.other?.push(...items(other(who)));
@@ -181,18 +175,18 @@ export function guidedView() {
   const i = draft.step;
   const plan = P.plans.find((p) => p.key === draft.plan);
   const next = draft.exercises[i + 1];
-  const who = draft.duo ? draft.person : person(draft.person);
+  const who = person();
   const done = (k) => filled(draft.exercises[k]) || (draft.duo && filled(draft.other[k]));
 
   const cards = draft.duo
-    ? (draft.person === 'm' ? [0, 1] : [1, 0]).map((k) => {
+    ? (who === 'm' ? [0, 1] : [1, 0]).map((k) => {
       const el = card(i, k);
       el.classList.toggle('show', draft.duo.show === k);
       return el;
     })
     : [card(i, 0)];
   const stage = h('div', { class: draft.duo ? 'stage duo' : 'stage' }, cards);
-  const tabs = draft.duo && h('div', { class: 'row duotabs' }, (draft.person === 'm' ? [0, 1] : [1, 0]).map((k) => h('button', {
+  const tabs = draft.duo && h('div', { class: 'row duotabs' }, (who === 'm' ? [0, 1] : [1, 0]).map((k) => h('button', {
     class: 'pill', 'data-tab': String(k), 'data-key': `tab${k}`, 'aria-pressed': String(draft.duo.show === k),
     onclick: () => { draft.duo.show = k; redraw(`tab${k}`); },
   }, k ? draft.duo.partner : 'Du')));
@@ -204,7 +198,6 @@ export function guidedView() {
     metaRow(),
     draft.starter && h('p', { class: 'notice' }, 'Einstiegsphase (Woche 1–2): je Übung ein Satz weniger. Lass dir noch etwa 4 Wiederholungen Reserve.'),
     i === 0 && careInfo(plan),
-    !draft.duo && !draft.person && personPills(who, async (p) => { await attempt(() => setPerson(p)); redraw(`person-${p}`); }),
     h('nav', { class: 'stepper', 'aria-label': 'Übungen' }, draft.exercises.map((e, k) => h('button', {
       class: `pill${done(k) ? ' ok' : ''}`, 'data-key': `step${k}`, 'aria-current': k === i ? 'step' : null,
       'aria-label': `Übung ${k + 1}: ${e.name}${done(k) ? ', eingetragen' : ''}`, onclick: () => jump(k),
@@ -220,7 +213,7 @@ export function guidedView() {
     h('div', { class: 'row stepnav' },
       h('button', { class: 'btn ghost', 'data-key': 'back1', disabled: i === 0, onclick: () => jump(i - 1) }, '‹ Zurück'),
       h('button', { class: 'btn', 'data-key': 'next1', disabled: i === count - 1, onclick: () => jump(i + 1) }, 'Weiter ›')),
-    !draft.core && !draft.id && plan?.key !== P.core && !isMobility(plan) && coreAppend(),
+    !draft.core && !draft.id && plan?.key !== P.core && !isGentle(plan) && coreAppend(),
     draftActions(),
   ].flat().filter(Boolean);
 
