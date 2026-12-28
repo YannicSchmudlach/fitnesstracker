@@ -6,6 +6,9 @@ services:
       - "127.0.0.1:5173:8000"
     volumes:
       - data:/data
+    environment:
+      IRON_ARC_HOST: ${IRON_ARC_HOST:-}  # zusätzlicher Name, z. B. raspberry.<tailnet>.ts.net (in .env)
+      FORWARDED_ALLOW_IPS: "*"  # HTTPS-Proxy davor; unbedenklich, solange der Port nur an 127.0.0.1 hängt
     restart: unless-stopped
 
 volumes:

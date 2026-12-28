@@ -104,10 +104,24 @@ docker compose cp web:/tmp/backup.db ./backup.db
 docker compose exec web python -m app.reset_password <name>
 ```
 
+## Auf einem Raspberry Pi
+
+Läuft auf einem 64-Bit-System mit Docker. Damit Handy und Tablet auch unterwegs drankommen, ohne den Router zu öffnen,
+stellt [Tailscale](https://tailscale.com/) die App per HTTPS nur für deine eigenen Geräte bereit:
+
+```bash
+git clone https://github.com/YannicSchmudlach/fitnesstracker.git && cd fitnesstracker
+echo "IRON_ARC_HOST=<rechnername>.<tailnet>.ts.net" > .env
+docker compose up --build -d
+sudo tailscale serve --bg 5173
+```
+
+`IRON_ARC_HOST` ist der Name, unter dem du die App aufrufst. Jeden anderen lehnt sie ab.
+
 ## Sicherheit
 
-- Die App ist nur auf diesem Rechner erreichbar (`127.0.0.1`). Wer sie für andere Geräte öffnet, sollte vorher
-  HTTPS einrichten und die Registrierung einschränken. Beides ist nicht eingebaut.
+- Der Port hängt nur an `127.0.0.1`. Andere Geräte erreichen die App erst über einen HTTPS-Proxy wie Tailscale.
+- Wer die Seite erreicht, kann sich registrieren. Stelle sie deshalb nicht offen ins Internet.
 - Passwörter werden nur als scrypt-Hash gespeichert, Sitzungs-Token nur gehasht.
 - Die Schriften lädt der Browser von Google Fonts. Ohne Internet nimmt er eine Systemschrift.
 

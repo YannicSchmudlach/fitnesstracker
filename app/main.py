@@ -1,4 +1,5 @@
 import json
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
@@ -49,7 +50,7 @@ async def guard(request: Request, call_next):
     return response
 
 
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", os.environ.get("IRON_ARC_HOST") or "localhost"])
 
 
 @app.exception_handler(RequestValidationError)

@@ -21,6 +21,8 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
 - Daten liegen in SQLite in einem Docker-Volume und überstehen Neustart und Neubau. Export/Import als JSON dient als Backup.
 - Der Port bleibt an `127.0.0.1` gebunden. Zugriff von anderen Geräten erst, wenn der Nutzer es will, und dann nur mit
   HTTPS und eingeschränkter Registrierung (z. B. Einladungscode).
+- Betrieb auf dem Raspberry Pi: Tailscale Serve liefert HTTPS und lässt nur eigene Geräte zu, das ersetzt den
+  Einladungscode. Der erlaubte Name steht als `IRON_ARC_HOST` in `.env` (nicht im Git).
 - Stil ja, fremde Inhalte nein: kein Logo, Name, Text oder Bild von Life Reset kopieren. Illustrationen sind eigene SVG/CSS.
 
 ## Umfang Version 1
