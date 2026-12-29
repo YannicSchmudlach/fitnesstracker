@@ -36,7 +36,7 @@ export const fig = (key, who, size = 'thumb', label = '') =>
 export const howTo = (e) => [h('ol', {}, e.steps.map((s) => h('li', {}, s))), h('p', {}, h('strong', {}, 'Häufigster Fehler: '), e.mistake)];
 
 /** Bereiche ohne Bewertung. */
-export const GENTLE = ['mobility', 'yoga', 'roller', 'feet'];
+export const GENTLE = ['mobility', 'yoga', 'roller', 'feet', 'balance', 'posture'];
 const groupsOf = (plan) => plan?.days.flatMap((d) => d.exercises.flatMap((x) => (x.m ? [x.m, x.f] : [x])))
   .map((x) => P.exercises[x.exercise]?.group) ?? [];
 

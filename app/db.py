@@ -124,7 +124,19 @@ MIGRATION_13 = """
 ALTER TABLE quests ADD COLUMN art TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 13;
 """
-VERSION = 13
+# "Balance-Training" und "Haltungs-Training" für alle Konten.
+MIGRATION_14 = """
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Balance-Training', 'check', 1, '', '[]', '2000-01-01', id, 'week' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL
+      AND lower(trim(q.name)) = 'balance-training');
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
+  SELECT 'Haltungs-Training', 'check', 1, '', '[]', '2000-01-01', id, 'week' FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL
+      AND lower(trim(q.name)) = 'haltungs-training');
+PRAGMA user_version = 14;
+"""
+VERSION = 14
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -167,7 +179,7 @@ def init():
             steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "")
             steps += (MIGRATION_9 if version < 9 else "") + (MIGRATION_10 if version < 10 else "")
             steps += (MIGRATION_11 if version < 11 else "") + (MIGRATION_12 if version < 12 else "")
-            steps += MIGRATION_13
+            steps += (MIGRATION_13 if version < 13 else "") + MIGRATION_14
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

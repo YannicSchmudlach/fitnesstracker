@@ -56,9 +56,9 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - **Alles auf einen Blick:** das heutige Training, deine Streak mit dem, was heute noch fehlt, dein Level und deine Quests.
 - **Täglich:** Wasser in Litern, 10.000 Schritte, Kreatin, Omega 3, Vitamin D3, Vitamin B12 und Lesen sind schon angelegt.
   Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst. Er oder Sie legst du dort einmal fest, es bestimmt deine Figur.
-- **Wöchentlich:** Mobility Training, Yoga, Plattfuß-Training, Ausdauertraining (2×) und Meditieren.
+- **Wöchentlich:** Mobility Training, Yoga, Plattfuß-Training, Balance-Training, Haltungs-Training, Ausdauertraining (2×) und Meditieren.
   Bei „Er“ kommt Tractus-Training dazu.
-- **Gleich loslegen:** Yoga, Mobility, Tractus- oder Plattfuß-Training antippen und ein fertiges Training wählen.
+- **Gleich loslegen:** Yoga, Mobility, Tractus-, Plattfuß-, Balance- oder Haltungs-Training antippen und ein fertiges Training wählen.
   Speicherst du es, ist die Quest abgehakt.
 - **Eigene Quests** anlegen, bearbeiten und löschen, zum Abhaken oder mit Menge, täglich oder wöchentlich, mit eigenem Bild.
 - **Kalender:** zeigt, an welchen Tagen du trainiert oder alle Tages-Quests geschafft hast. Vergangene Tage kannst du nachtragen.
@@ -74,9 +74,10 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - **Zu zweit:** zwei Personen, ein Gerät, satzweise abwechselnd. Gespeichert wird in beide Konten.
 - **Deine Woche:** Trainings auf Wochentage legen, mit Uhrzeit, wenn du willst. „Im Wechsel“ nimmt immer den nächsten
   Trainingstag. Vorgezogen oder nachgeholt zählt in derselben Woche auch.
-- **59 fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core, Mobility, Yoga, Faszienrolle
-  und Füße. Oder einen eigenen bauen, leer oder als Kopie.
-- **410 Übungen** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß), jede mit eigener
+- **65 fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core, Mobility, Yoga, Faszienrolle,
+  Füße, Balance und Haltung. Oder einen eigenen bauen, leer oder als Kopie.
+- **429 Übungen** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß, Balance, Haltung),
+  jede mit eigener
   animierter Zeichnung, Anleitung und typischem Fehler.
 - **Freies Training:** leer starten oder aus einer eigenen Vorlage.
 - **Verlauf:** alle Trainings nach Monaten, zum Ansehen, Bearbeiten und Löschen.
@@ -87,7 +88,7 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
   Das ist eine Spielwertung, keine Messung.
 - **Körper:** dein Körpergewicht als Kurve, von einem Monat bis „Alles“.
 - **Übungen:** Gewicht und Wiederholungen je Übung als Kurve und deine Bestleistungen (keine bei Mobility, Yoga,
-  Faszienrolle und Füßen).
+  Faszienrolle, Füßen, Balance und Haltung).
 - Ein neues Level und neue Bestleistungen werden mit einer Animation gefeiert.
 
 ### 🏆 Bestenliste

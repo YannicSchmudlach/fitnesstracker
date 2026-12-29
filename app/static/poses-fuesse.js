@@ -9,7 +9,7 @@ const FAR = '#5b2f1c', TOWEL = '#d8c8a8';
 
 // ---------- Nahaufnahme ----------
 // Zeichenfläche: Kreis mit Radius 46 um (0,0), y nach oben. draw(t) liefert Pfade über die Helfer in t.
-function zoom(c, target, draw, r = 42) {
+export function zoom(c, target, draw, r = 42) {
   const k = r / 46;
   const bg = (pr) => {
     pr([c[0] - r, c[1] + r]); pr([c[0] + r, c[1] - r]);
@@ -84,7 +84,7 @@ const ground = (t, y = -23, x1 = -38, x2 = 40) => t.line(`M${x1} ${y}L${x2} ${y}
 // Fuß von oben, Zehen nach oben, große Zehe links. spread: Zehen abspreizen, curl: Zehen einrollen, yaw: um die Ferse gedreht.
 const HEEL = [0, -28];
 const TOES = [[-10.5, 11, 15, 6, 16], [-1, 14, 12, 3.7, 6], [6.5, 12.5, 10.5, 3.4, -2], [13, 10, 9, 3.2, -12], [18.5, 6, 8, 3, -24]];
-function topFoot(t, { spread = 0, curl = 0, yaw = 0, dx = 0, dy = 0 } = {}) {
+export function topFoot(t, { spread = 0, curl = 0, yaw = 0, dx = 0, dy = 0 } = {}) {
   const move = (p) => add(turn(p, HEEL, yaw), [dx, dy]).slice(0, 2);
   const m = (x, y) => xy(move([x, y]));
   const d = `M${m(-7, -36)}C${m(-18, -33)} ${m(-14, -18)} ${m(-12, -10)}C${m(-11, -2)} ${m(-18, 5)} ${m(-16, 11)}`

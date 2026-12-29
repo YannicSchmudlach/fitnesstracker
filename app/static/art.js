@@ -247,21 +247,44 @@ const DETAILS = {
     ${line('M80 132C92 130 94 108 110 108C128 108 130 130 144 132', RIM, 5)}${line('M166 118q14 2 18 10M150 136v-8', MID, 3)}
     <circle cx="82" cy="84" r="6" fill="none" stroke="${MID}" stroke-width="3"/>
     ${line('M111 134V118M103 125l8-9 8 9M8 96h28M14 114h22M6 72h30', RIM, 3.5)}`,
+  // Einbeinstand mit ausgebreiteten Armen auf einem durchhängenden Seil.
+  balance: () => `${rounded(6, 112, 12, 36, 3, INK, rim)}${rounded(182, 112, 12, 36, 3, INK, rim)}
+    ${line('M14 118Q100 146 186 118', '#f3ead9', 4)}
+    ${limb('M100 86L98 110 100 129', 13)}${limb('M100 86L132 94 122 118', 12)}
+    ${limb('M100 86L100 56', 22)}
+    ${limb('M93 56L66 56 40 42', 8)}${limb('M107 56L134 56 160 42', 8)}
+    ${shape('M90 128H108L112 135H90z', '#f3ead9', rim)}
+    <circle cx="100" cy="35" r="12" fill="${SKIN}" ${rim}/>${shape('M87 38Q85 20 100 21Q115 20 113 38Q108 27 99 27Q90 29 87 38z', INK, rim)}
+    ${line('M30 66q-9 12 0 24M170 66q9 12 0 24M58 18l8 10M142 18l-8 10', RIM, 2.5)}`,
+  // Profil: blass der vorgeschobene Kopf, davor der aufgerichtete mit Lot über der Schulter.
+  posture: () => `<g fill="none" stroke="#f3ead9" stroke-width="2" stroke-dasharray="4 5" opacity=".6"><circle cx="148" cy="66" r="23"/><path d="M110 98L136 84"/></g>
+    ${shape('M58 150C58 118 70 98 90 92H112C130 100 136 124 134 150z', INK, rim)}
+    ${limb('M100 94L100 62', 17)}
+    <circle cx="102" cy="44" r="24" fill="${SKIN}" ${rim}/>${shape('M124 40L134 52 123 54z', SKIN)}
+    ${shape('M78 52Q70 18 102 17Q128 17 127 38Q114 30 104 33Q102 48 90 50L86 66z', INK, rim)}
+    ${line('M112 44h7', INK, 2.5)}${line('M100 6V142', RIM, 2)}<ellipse cx="100" cy="46" rx="4.5" ry="7" fill="${SKIN}" ${rim}/>
+    <circle cx="100" cy="112" r="5" fill="${RIM}"/>
+    ${line('M184 32H146M156 22l-10 10 10 10M24 118V84M14 94l10-10 10 10', RIM, 4)}`,
   star: () => `<circle cx="100" cy="75" r="62" fill="none" stroke="#f3ead9" stroke-width="1.6" opacity=".4" stroke-dasharray="4 7"/>
     ${shape('M100 22L115 58 154 61 124 86 134 124 100 103 66 124 76 86 46 61 85 58z', INK, rim)}
     ${shape('M100 46L108 66 130 68 113 82 118 104 100 92 82 104 87 82 70 68 92 66z', RIM)}`,
 };
 
-const EXTRA = { star: '#a8520f', omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', feet: '#2b6fc4', water: '#1f8fb8', creatine: '#c8641a', legs: '#12a594' };
+const EXTRA = { star: '#a8520f', omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', feet: '#2b6fc4', water: '#1f8fb8', balance: '#4553c4', posture: '#8c8a1e', creatine: '#c8641a', legs: '#12a594' };
 const YOGA = /yoga/i;
 const TRACTUS = /tractus|läuferknie/i;
 const FEET = /plattfu(ß|ss)|fu(ß|ss)gewölbe|fu(ß|ss)training/i;
 const STRETCH = /mobil|dehn|stretch/i;
+const BALANCE = /balance|gleichgewicht/i;
+const POSTURE = /(?<!\p{L})(kopf|körper|sitz)?haltung|nackentraining/iu; // nicht "Buchhaltung"
 /** Für welche Quests gibt es eine Trainingsauswahl? */
-export const trainingOf = (q) => (YOGA.test(q.name) ? 'yoga' : TRACTUS.test(q.name) ? 'tractus' : FEET.test(q.name) ? 'feet' : STRETCH.test(q.name) ? 'mobility' : null);
+export const trainingOf = (q) => (YOGA.test(q.name) ? 'yoga' : TRACTUS.test(q.name) ? 'tractus' : FEET.test(q.name) ? 'feet'
+  : BALANCE.test(q.name) ? 'balance' : POSTURE.test(q.name) ? 'posture' : STRETCH.test(q.name) ? 'mobility' : null);
 const kindOf = (q) => (q.art ? q.art : YOGA.test(q.name) ? 'yoga'
   : TRACTUS.test(q.name) ? 'legs' // Laufschuh, sonst hinge das Bild an der ID
   : FEET.test(q.name) ? 'feet'
+  : BALANCE.test(q.name) ? 'balance'
+  : POSTURE.test(q.name) ? 'posture'
   : /schritt/i.test(q.name) || q.unit?.trim().toLowerCase() === 'schritte' ? 'steps'
   : STRETCH.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'

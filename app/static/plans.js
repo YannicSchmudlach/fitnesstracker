@@ -42,7 +42,7 @@ export const go = async (next) => { showPlansPage(next); await render(); scrollT
 
 const PLACES = { gym: 'Gym', home: 'Zuhause', office: 'Büro', any: 'Überall' };
 const WHO = { all: 'Für alle', m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
-export const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße' };
+export const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße', balance: 'Balance', posture: 'Haltung' };
 const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
   [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.schedule.some((s) => s.plan === plan.key) ? '✓ In deiner Woche' : P.active === plan.key && '✓ Aktiv']
@@ -210,7 +210,7 @@ function edit(key, plan) {
   return go({ name: 'edit', key, plan, original: JSON.stringify(plan) });
 }
 
-const GROUPS = { '': 'Alle', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße', push: 'Push', pull: 'Pull', legs: 'Beine', core: 'Rumpf', full: 'Ganzkörper' };
+const GROUPS = { '': 'Alle', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße', balance: 'Balance', posture: 'Haltung', push: 'Push', pull: 'Pull', legs: 'Beine', core: 'Rumpf', full: 'Ganzkörper' };
 const chosen = { group: '', cali: false, home: false, muscle: '' }; // Filter bleiben bis zum Neuladen, der Suchtext nicht
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');
 /** Beide Schreibweisen, damit „Hüfte“, „Huefte“ und „hufte“ gleich viel finden. */

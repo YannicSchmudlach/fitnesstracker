@@ -80,7 +80,7 @@ Annahmen (von Claude, änderbar):
   (seit Version 12 über alle Orts-Varianten); was wann dran ist, sagt seit Version 9 der Wochenplan.
 - Einstiegsphase (seit Version 12 über alle Orts-Varianten gezählt): Bei fertigen Plänen ist in den ersten 14 Tagen
   jede Übung einen Satz kürzer (mindestens 1). Sie beginnt mit dem ersten Training des Plans und nach 28 oder mehr Tagen
-  Pause erneut. Eigene Pläne und sanfte Pläne (Mobility, Yoga, Faszienrolle, Füße) haben keine Einstiegsphase.
+  Pause erneut. Eigene Pläne und sanfte Pläne (Mobility, Yoga, Faszienrolle, Füße, Balance, Haltung) haben keine Einstiegsphase.
 - Eigener Plan: leer beginnen oder einen fertigen kopieren und anpassen. Vorlagen aus Version 1 bleiben.
 - Geführtes Training: eine Übung nach der anderen mit Bild, Ziel (Sätze, Wiederholungen, Pause) und nächster Übung.
 - Duo an **einem** Gerät: beide wechseln sich satzweise ab, jeder mit eigenen Gewichten und ggf. eigener Variante.
@@ -128,7 +128,7 @@ Vom Nutzer festgelegt:
 - Fertige Mobility-Pläne.
 
 Annahmen (von Claude, änderbar):
-- Bereiche (`group`): push, pull, legs, core, full, mobility, yoga, roller (Faszienrolle), feet (Füße). „Calisthenics“ ist das Feld `calisthenics`.
+- Bereiche (`group`): push, pull, legs, core, full, mobility, yoga, roller (Faszienrolle), feet (Füße), balance (Balance), posture (Haltung). „Calisthenics“ ist das Feld `calisthenics`.
 - `assisted`: Maschinen mit Unterstützungsgewicht (mehr ist leichter). Sie zählen für XP und „Letztes Mal“, aber nicht für
   Rekorde, Bestleistungen und Diagramm.
 - `places`: `home` nur, wenn zwei 10-kg-Hanteln, Matte, Stuhl, Wand oder Alltagsdinge (Springseil, Besenstiel, Ball) reichen, `office` nur ohne Gerät.
@@ -160,7 +160,7 @@ Annahmen (von Claude, änderbar):
   des Handys.
 - Konten aus der Zeit davor wählen Er/Sie einmal neu (der alte Wert ließ sich versehentlich umschalten). Ändern lässt es
   sich nicht mehr, auch nicht per Import. Im Duo ist die eigene Figur die des Kontos, der Partner die andere.
-- „Keine Bewertung“ heißt: Übungen aus Mobility, Yoga, Faszienrolle und Füße zählen nicht für Rekorde, Bestleistungen und
+- „Keine Bewertung“ heißt: Übungen aus Mobility, Yoga, Faszienrolle, Füße, Balance und Haltung zählen nicht für Rekorde, Bestleistungen und
   Diagramm. XP, Sätze, Streak und „Letztes Mal“ bleiben.
 - Backups vor Version 5 bekommen beim Import Yoga und Schritte dazu.
 
@@ -214,7 +214,8 @@ Annahmen (von Claude, änderbar):
   aus Kraft (0,5), Schritten (0,25) und Wasserziel (0,25). Quests werden am Namen erkannt.
 - Eine Spielwertung, keine medizinische Messung. Privat, in Export (Version 9) und Import; ältere Backups lassen das
   Profil stehen.
-- Die Auswahl gibt es bei Wochen-Quests mit „yoga“, „mobil“/„dehn“/„stretch“ „tractus“/„läuferknie“ oder „plattfuß“/„fußgewölbe“/„fußtraining“ (auch mit „ss“) im Namen. Das
+- Die Auswahl gibt es bei Wochen-Quests mit „yoga“, „mobil“/„dehn“/„stretch“ „tractus“/„läuferknie“, „plattfuß“/„fußgewölbe“/„fußtraining“ (auch mit „ss“), „balance“/„gleichgewicht“
+  oder „haltung“ (allein oder als Kopf-, Körper-, Sitzhaltung)/„nackentraining“ im Namen. Das
   Training startet für heute; Speichern hakt die Quest für das Datum des Trainings ab. Von Hand geht weiterhin.
 - „Plattfuß-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Backups vor Version 9 bekommen sie beim Import dazu.
 - Konten, deren Schritte-Quest erst später begonnen hätte, bekommen sie ab dem Tag des Updates.
@@ -295,6 +296,19 @@ Annahmen (von Claude, änderbar):
 - Web-Grenzen: Der Ton braucht den Tipp auf „▶ Start“ und ein entsperrtes Handy (die App hält den Bildschirm an). Damit er
   trotz Stummschalter kommt, kann laufende Musik anhalten.
 
+## Umfang Version 15: Balance und Haltung
+Vom Nutzer festgelegt:
+- Recherche zu Balance und vorgeschobenem Kopf bzw. schlechter Haltung aus seriösen Quellen, je eine wöchentliche
+  Aufgabe mit Übungen.
+
+Annahmen (von Claude, änderbar):
+- „Balance-Training“ und „Haltungs-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Auswahl wie beim
+  Plattfuß-Training, erkannt am Namen.
+- Die Bereiche `balance` und `posture` sind sanft (keine Rekorde, keine Einstiegsphase). 19 neue Übungen, 6 Pläne.
+- Studien nutzten meist 2–3 Trainings pro Woche, das steht im Hinweistext. Der Kopfwinkel aus einem Foto ist keine
+  Diagnose, die App misst nichts.
+- Backups vor Version 11 bekommen beide Quests beim Import dazu.
+
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
 - Erledigte Quest: 20 XP, Supplements (Kreatin, Omega 3, D3, B12, Eisen) nur 5 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
@@ -305,7 +319,7 @@ Annahmen (von Claude, änderbar):
 - Ein Tag zählt für die Streak, wenn ein Workout gespeichert wurde oder alle Quests des Tages erledigt sind.
   Ein noch offener heutiger Tag bricht die Streak nicht.
 - Bestleistung = höchstes Gewicht einer Übung, bei gleichem Gewicht die meisten Wiederholungen. Der allererste Eintrag zählt nicht als Rekord.
-  Unterstützte Maschinen und sanfte Übungen (Mobility, Yoga, Faszienrolle, Füße) haben keine Bestleistungen.
+  Unterstützte Maschinen und sanfte Übungen (Mobility, Yoga, Faszienrolle, Füße, Balance, Haltung) haben keine Bestleistungen.
 
 ## Design
 - Fast schwarzer, warmer Hintergrund (`#0b0a08`), Karten `#1a1713` mit feinem Rand, Text creme (`#f3ead9`),

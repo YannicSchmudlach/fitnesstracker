@@ -18,6 +18,14 @@
   "feet": {
    "title": "So trainierst du deine Füße",
    "text": "Üb barfuß, langsam und lieber wenige saubere Wiederholungen. Die Übungen kräftigen Füße und Waden und können Beschwerden lindern, die Form eines Plattfußes ändern sie meist nicht. In Studien wurde meist zwei- bis dreimal pro Woche über mehrere Wochen geübt. Ein Krampf in der Fußsohle ist am Anfang normal: Pause machen, Fuß ausschütteln. Bei Diabetes oder wenig Gefühl in den Füßen frag vorher ärztlich nach und üb nicht barfuß. Lass es ärztlich abklären, wenn dein Fuß schmerzt, taub ist, neu absinkt, nur eine Seite betroffen ist oder du nicht auf den Zehenspitzen stehen kannst."
+  },
+  "balance": {
+   "title": "So übst du Balance",
+   "text": "Stell dich immer neben eine Wand oder einen stabilen Stuhl, auf rutschfesten Boden und ohne Stolperfallen. Leichtes Wackeln gehört dazu, denn daraus lernt dein Körper. Wird es zu leicht, nimm die Hand von der Stütze, halte länger, stell dich auf ein Kissen oder schließ zuletzt die Augen. In Studien mit jungen Erwachsenen half am meisten dreimal pro Woche 11 bis 15 Minuten, über 11 bis 12 Wochen. Einmal ist ein Anfang, öfter ist besser. Hör auf bei starkem Schwindel, Brustschmerz oder Schmerzen. Wird dir immer wieder schwindlig oder stürzt du ohne Grund, lass das ärztlich abklären."
+  },
+  "posture": {
+   "title": "So trainierst du deine Haltung",
+   "text": "Üb langsam und mit wenig Kraft, es darf im Nacken ziehen, aber nicht stark schmerzen. In Studien mit meist zwei bis drei Trainings pro Woche richtete sich der Kopf nach einigen Wochen messbar auf, im Schnitt um etwa 3 Grad. Einmal ist ein Anfang, öfter ist besser. Ein Winkel aus einem Foto ist keine Diagnose, und ein vorgeschobener Kopf muss keine Beschwerden machen. Stell den Bildschirm auf Augenhöhe und wechsle oft die Position. Geh bald zum Arzt bei neuen Kopfschmerzen, Schwindel oder Sehstörungen, zunehmendem Kribbeln, Taubheit oder Schwäche in den Armen, unsicherem Gang oder nach einem Unfall."
   }
  },
  "exercises": {
@@ -10518,6 +10526,477 @@
     "Halte die Rolle ruhig und senk das Becken langsam ab. Das Gewicht bleibt auf den Schultern, nicht im Nacken."
    ],
    "mistake": "Du überstreckst den unteren Rücken."
+  },
+  "fersen-zehen-wippe": {
+   "name": "Fersen-Zehen-Wippe",
+   "group": "balance",
+   "muscles": [
+    "Waden",
+    "Schienbein",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Stell dich hüftbreit vor einen stabilen Stuhl und leg die Hände locker auf die Lehne.",
+    "Heb langsam die Fersen, bis du auf den Zehenballen stehst, und halte kurz.",
+    "Senk ab, roll weiter auf die Fersen und zieh die Zehen hoch."
+   ],
+   "mistake": "Du holst Schwung aus der Hüfte und knickst nach vorn ab."
+  },
+  "tandemstand": {
+   "name": "Tandemstand",
+   "group": "balance",
+   "muscles": [
+    "Sprunggelenk",
+    "Hüfte",
+    "Rumpf"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich neben eine Wand oder einen stabilen Stuhl.",
+    "Setz einen Fuß genau vor den anderen, die Ferse berührt die Zehen.",
+    "Schau geradeaus und halte still, die Hand bleibt nah an der Stütze.",
+    "Danach steht der andere Fuß vorn."
+   ],
+   "mistake": "Du schaust auf die Füße und hältst die Luft an."
+  },
+  "seiltaenzergang": {
+   "name": "Seiltänzergang",
+   "group": "balance",
+   "muscles": [
+    "Sprunggelenk",
+    "Hüfte",
+    "Rumpf"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh neben einer Wand, der Blick bleibt vorn.",
+    "Setz bei jedem Schritt die Ferse direkt vor die Zehen des anderen Fußes.",
+    "Geh langsam wie auf einem Seil und dreh am Ende in Ruhe um."
+   ],
+   "mistake": "Du wirst schnell, um das Wackeln zu überspielen."
+  },
+  "seitwaertsgehen": {
+   "name": "Seitwärtsgehen",
+   "group": "balance",
+   "muscles": [
+    "Abduktoren",
+    "Hüfte"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich mit geschlossenen Füßen und leicht gebeugten Knien hin.",
+    "Mach einen langsamen Schritt zur Seite und zieh den anderen Fuß heran.",
+    "Das Becken bleibt waagerecht. Geh alle Schritte in eine Richtung, dann zurück."
+   ],
+   "mistake": "Der Oberkörper kippt bei jedem Schritt zur Seite."
+  },
+  "ueberkreuzschritte": {
+   "name": "Überkreuzschritte",
+   "group": "balance",
+   "muscles": [
+    "Hüfte",
+    "Adduktoren",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich mit dem Gesicht zur Wand, die Hände sind nah dran.",
+    "Kreuz einen Fuß langsam vor dem anderen zur Seite.",
+    "Setz den hinteren Fuß daneben, bis du wieder normal stehst.",
+    "Geh alle Schritte in eine Richtung, dann zurück."
+   ],
+   "mistake": "Du kreuzt zu hastig und bleibst am anderen Fuß hängen."
+  },
+  "einbeinstand-frei": {
+   "name": "Einbeinstand",
+   "group": "balance",
+   "muscles": [
+    "Sprunggelenk",
+    "Po",
+    "Rumpf"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich neben eine Wand oder einen stabilen Stuhl.",
+    "Heb einen Fuß ab, das Knie des Standbeins bleibt leicht gebeugt.",
+    "Such dir einen festen Punkt vor dir und halte das Becken waagerecht.",
+    "Stütz dich nur ab, wenn du es brauchst."
+   ],
+   "mistake": "Das Standbein ist durchgestreckt und das Becken kippt."
+  },
+  "gehen-kopfdrehen": {
+   "name": "Gehen mit Kopfdrehen",
+   "group": "balance",
+   "muscles": [
+    "Sprunggelenk",
+    "Hüfte",
+    "Nacken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh langsam einen Flur entlang, die Wände sind in Reichweite.",
+    "Dreh den Kopf ruhig nach links und nach rechts, langsamer als deine Schritte.",
+    "Lauf dabei geradeaus weiter und lass die Arme mitschwingen."
+   ],
+   "mistake": "Du drehst den ganzen Oberkörper mit oder den Kopf im Takt der Schritte."
+  },
+  "einbeinstand-augen-zu": {
+   "name": "Einbeinstand mit geschlossenen Augen",
+   "group": "balance",
+   "muscles": [
+    "Sprunggelenk",
+    "Po",
+    "Rumpf"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich in eine Zimmerecke mit einem stabilen Stuhl vor dir.",
+    "Heb einen Fuß ab und finde mit offenen Augen dein Gleichgewicht.",
+    "Schließ die Augen und halte. Wird es zu viel, Augen auf und Fuß absetzen."
+   ],
+   "mistake": "Du schließt die Augen, bevor du sicher stehst."
+  },
+  "einbeinstand-kissen": {
+   "name": "Einbeinstand auf dem Kissen",
+   "group": "balance",
+   "muscles": [
+    "Sprunggelenk",
+    "Po",
+    "Rumpf"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Kissen oder Decke",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg ein festes Kissen oder eine gefaltete Decke rutschfest neben eine Wand.",
+    "Stell dich mit einem Fuß mittig darauf und heb den anderen ab.",
+    "Das Knie bleibt leicht gebeugt, der Blick vorn. Kleine Wackler sind gewollt."
+   ],
+   "mistake": "Das Kissen liegt auf glattem Boden und rutscht."
+  },
+  "stufe-aufsteigen": {
+   "name": "Langsames Aufsteigen auf die Stufe",
+   "group": "balance",
+   "muscles": [
+    "Oberschenkel",
+    "Po",
+    "Sprunggelenk"
+   ],
+   "places": [
+    "gym",
+    "home"
+   ],
+   "equipment": "Treppenstufe",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Stell dich vor eine Treppenstufe, ein Geländer oder eine Wand ist in Reichweite.",
+    "Setz einen Fuß ganz auf und steig langsam hoch, bis du sicher stehst.",
+    "Steig ebenso langsam rückwärts wieder ab."
+   ],
+   "mistake": "Du stößt dich mit dem unteren Fuß ab, statt oben zu arbeiten."
+  },
+  "kinn-rueckzug-wand": {
+   "name": "Kinn-Rückzug an der Wand",
+   "group": "posture",
+   "muscles": [
+    "Nacken",
+    "Tiefe Halsmuskeln"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Wand",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Lehn Rücken, Schultern und Hinterkopf an die Wand. Kommt der Kopf nicht hin, leg ein gefaltetes Handtuch dahinter.",
+    "Zieh das Kinn sanft ein und schieb den Hinterkopf an der Wand nach oben, bis der Nacken lang wird.",
+    "Halte etwa 5 Sekunden und lass locker."
+   ],
+   "mistake": "Du drückst den Kopf fest nach hinten, statt lang zu werden."
+  },
+  "kinn-rueckzug-vierfuessler": {
+   "name": "Kinn-Rückzug im Vierfüßlerstand",
+   "group": "posture",
+   "muscles": [
+    "Nacken",
+    "Tiefe Halsmuskeln"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Vierfüßlerstand, Hände unter den Schultern, Rücken gerade.",
+    "Lass den Kopf ein kleines Stück sinken, der Blick geht zum Boden.",
+    "Zieh das Kinn ein und heb den Kopf gerade nach oben, bis er in einer Linie mit dem Rücken ist.",
+    "Halte 2 Sekunden und lass langsam locker."
+   ],
+   "mistake": "Du hebst den Blick nach vorn und knickst im Nacken ab."
+  },
+  "kinnnicken-bauchlage": {
+   "name": "Kinnnicken in Bauchlage",
+   "group": "posture",
+   "muscles": [
+    "Nacken",
+    "Tiefe Halsmuskeln",
+    "Oberer Rücken"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, Handtuch",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Bauch, die Arme neben dem Körper, die Stirn auf ein kleines gefaltetes Handtuch.",
+    "Spann Bauch und Po leicht an und zieh das Kinn sanft ein.",
+    "Heb die Stirn ein paar Millimeter ab, der Blick bleibt am Boden.",
+    "Halte 5 Sekunden und leg den Kopf wieder ab."
+   ],
+   "mistake": "Du schaust nach vorn und überstreckst den Nacken."
+  },
+  "stirndruck": {
+   "name": "Stirn gegen die Hand drücken",
+   "group": "posture",
+   "muscles": [
+    "Vordere Halsmuskeln"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Setz dich aufrecht hin, der Kopf steht über den Schultern.",
+    "Leg eine Hand flach an die Stirn.",
+    "Drück die Stirn sanft in die Hand. Die Hand hält dagegen, der Kopf bewegt sich nicht.",
+    "Steigere den Druck langsam und atme weiter."
+   ],
+   "mistake": "Du drückst ruckartig oder schiebst das Kinn vor."
+  },
+  "schlaefendruck": {
+   "name": "Kopf seitlich gegen die Hand drücken",
+   "group": "posture",
+   "muscles": [
+    "Seitliche Halsmuskeln"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "seconds",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Setz dich aufrecht hin, beide Schultern bleiben unten.",
+    "Leg eine Hand seitlich an den Kopf, knapp über das Ohr.",
+    "Drück den Kopf sanft in die Hand, ohne dass er sich bewegt, und atme weiter."
+   ],
+   "mistake": "Du ziehst die Schulter zum Ohr."
+  },
+  "schulterblaetter-zusammen": {
+   "name": "Schulterblätter zusammenziehen",
+   "group": "posture",
+   "muscles": [
+    "Oberer Rücken",
+    "Schulterblätter"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "ohne Gerät",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Sitz oder steh aufrecht, die Arme hängen locker.",
+    "Zieh die Schulterblätter sanft nach hinten und leicht nach unten zusammen.",
+    "Halte etwa 5 Sekunden und lass locker."
+   ],
+   "mistake": "Du ziehst die Schultern hoch oder gehst ins Hohlkreuz."
+  },
+  "y-heben-vierfuessler": {
+   "name": "Y-Heben im Vierfüßlerstand",
+   "group": "posture",
+   "muscles": [
+    "Oberer Rücken",
+    "Schulterblätter",
+    "Hintere Schulter"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Vierfüßlerstand und zieh das Kinn leicht ein, der Blick bleibt am Boden.",
+    "Heb einen Arm gestreckt schräg nach vorn oben, der Daumen zeigt zur Decke. Mit beiden Armen ergäbe das ein Y.",
+    "Halte 2 Sekunden und senk den Arm langsam ab."
+   ],
+   "mistake": "Die Schulter wandert zum Ohr."
+  },
+  "t-heben-vierfuessler": {
+   "name": "T-Heben im Vierfüßlerstand",
+   "group": "posture",
+   "muscles": [
+    "Oberer Rücken",
+    "Schulterblätter",
+    "Hintere Schulter"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Vierfüßlerstand und zieh das Kinn leicht ein, der Blick bleibt am Boden.",
+    "Heb einen Arm gestreckt zur Seite bis auf Schulterhöhe. Mit beiden Armen ergäbe das ein T.",
+    "Halte 2 Sekunden und senk den Arm langsam ab."
+   ],
+   "mistake": "Du drehst den Oberkörper auf, statt nur den Arm zu heben."
+  },
+  "w-heben-vierfuessler": {
+   "name": "W-Heben im Vierfüßlerstand",
+   "group": "posture",
+   "muscles": [
+    "Oberer Rücken",
+    "Schulterblätter",
+    "Hintere Schulter"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Geh in den Vierfüßlerstand und zieh das Kinn leicht ein, der Blick bleibt am Boden.",
+    "Beug den Ellbogen und heb den Arm seitlich, die Hand ist etwa auf Kopfhöhe. Mit beiden Armen ergäbe das ein W.",
+    "Halte 2 Sekunden und senk den Arm langsam ab."
+   ],
+   "mistake": "Der Ellbogen sinkt ab und nur die Hand geht hoch."
   }
  },
  "plans": [
@@ -22787,6 +23266,584 @@
        ],
        "rest": 20,
        "hint": "Das Becken bleibt waagerecht.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-ueberall-balance-einstieg",
+   "name": "Balance: Einstieg",
+   "for": "all",
+   "place": "any",
+   "type": "balance",
+   "days_per_week": 3,
+   "summary": "Sicher anfangen, mit einer Wand oder einem Stuhl in Reichweite. Du brauchst sonst nichts und kannst auch im Büro üben.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Sicher stehen & gehen",
+     "minutes": 14,
+     "exercises": [
+      {
+       "exercise": "fersen-zehen-wippe",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 20,
+       "hint": "Langsam, oben und hinten je 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "tandemstand",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 15,
+       "hint": "Zu schwer? Stell die Füße leicht versetzt.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seitwaertsgehen",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 20,
+       "hint": "Kleine Schritte, das Becken bleibt ruhig.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seiltaenzergang",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 20,
+       "hint": "Schau nach vorn, nicht auf die Füße.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand-frei",
+       "sets": 2,
+       "reps": [
+        10,
+        20
+       ],
+       "rest": 15,
+       "hint": "Ein Finger an der Stütze ist erlaubt.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-balance-aufbau",
+   "name": "Balance: Aufbau",
+   "for": "all",
+   "place": "home",
+   "type": "balance",
+   "days_per_week": 3,
+   "summary": "Für alle, die 20 Sekunden sicher auf einem Bein stehen. Zwei Trainings im Wechsel, eins im Stand, eins im Gehen. Du brauchst eine Treppenstufe.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Stabil im Stand",
+     "minutes": 13,
+     "exercises": [
+      {
+       "exercise": "tandemstand",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 15,
+       "hint": "Die Hand schwebt nur noch über der Stütze.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand-frei",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 15,
+       "hint": "Das Becken bleibt waagerecht.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stufe-aufsteigen",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Drei Sekunden hoch, drei Sekunden runter.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand-tippen",
+       "sets": 2,
+       "reps": [
+        3,
+        5
+       ],
+       "rest": 30,
+       "hint": "Eine Runde vorn, seitlich, hinten zählt als eine Wiederholung.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Sicher in Bewegung",
+     "minutes": 10,
+     "exercises": [
+      {
+       "exercise": "zehengang",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 20,
+       "hint": "Die Fersen bleiben oben.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "ueberkreuzschritte",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 20,
+       "hint": "Langsam, die Hände nah an der Wand.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "seiltaenzergang",
+       "sets": 2,
+       "reps": [
+        30,
+        40
+       ],
+       "rest": 20,
+       "hint": "Ferse direkt vor die Zehen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "gehen-kopfdrehen",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 20,
+       "hint": "Kopf langsam drehen, geradeaus weitergehen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-balance-fortgeschritten",
+   "name": "Balance: Fortgeschritten",
+   "for": "all",
+   "place": "home",
+   "type": "balance",
+   "days_per_week": 2,
+   "summary": "Weicher Untergrund und geschlossene Augen. Erst machen, wenn du 40 Sekunden ruhig auf einem Bein stehst, und immer mit Wand oder Stuhl in Reichweite.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Wackelig & blind",
+     "minutes": 12,
+     "exercises": [
+      {
+       "exercise": "gehen-kopfdrehen",
+       "sets": 2,
+       "reps": [
+        30,
+        40
+       ],
+       "rest": 20,
+       "hint": "Zum Aufwärmen, ruhig und gerade.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand-kissen",
+       "sets": 2,
+       "reps": [
+        20,
+        40
+       ],
+       "rest": 20,
+       "hint": "Rutscht das Kissen, nimm eine gefaltete Decke auf der Matte.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "einbeinstand-augen-zu",
+       "sets": 2,
+       "reps": [
+        5,
+        20
+       ],
+       "rest": 20,
+       "hint": "Schon 5 Sekunden sind gut. Augen auf, sobald du kippst.",
+       "optional": false,
+       "alternative": "einbeinstand-frei"
+      },
+      {
+       "exercise": "krieger-3",
+       "sets": 2,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 20,
+       "hint": "Fingerspitzen an die Wand, wenn du wackelst.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-ueberall-posture-einstieg",
+   "name": "Haltung: Einstieg",
+   "for": "all",
+   "place": "any",
+   "type": "posture",
+   "days_per_week": 3,
+   "summary": "Gegen den vorgeschobenen Kopf: Nacken lang machen, Schulterblätter wecken, Brust öffnen. Du brauchst nur eine Wand, einen Türrahmen und einen Stuhl.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Kopf über die Schultern",
+     "minutes": 13,
+     "exercises": [
+      {
+       "exercise": "kinn-rueckzug-wand",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Jedes Mal etwa 5 Sekunden halten.",
+       "optional": false,
+       "alternative": "kinn-rueckzug"
+      },
+      {
+       "exercise": "schulterblaetter-zusammen",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Jedes Mal etwa 5 Sekunden halten, die Schultern bleiben unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "wall-angels",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 30,
+       "hint": "Nur so hoch, wie die Arme Kontakt zur Wand halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "brustdehnung-tuerrahmen",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 15,
+       "hint": "Atme ruhig in die Brust.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "nackendehnung",
+       "sets": 1,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 10,
+       "hint": "Nur das Gewicht der Hand, nicht ziehen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-posture-aufbau",
+   "name": "Haltung: Aufbau",
+   "for": "all",
+   "place": "home",
+   "type": "posture",
+   "days_per_week": 3,
+   "summary": "Mehr Kraft für Nacken und oberen Rücken, zwei Trainings im Wechsel. Gut, wenn dir der Einstieg leichtfällt. Du brauchst eine Matte und ein kleines Handtuch.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Nacken stärken",
+     "minutes": 15,
+     "exercises": [
+      {
+       "exercise": "kinn-rueckzug-vierfuessler",
+       "sets": 3,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 30,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "kinnnicken-bauchlage",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Etwa 5 Sekunden halten, die Stirn kommt kaum hoch.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "stirndruck",
+       "sets": 3,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 20,
+       "hint": "Sanft anfangen, höchstens mittlere Kraft.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schlaefendruck",
+       "sets": 2,
+       "reps": [
+        5,
+        10
+       ],
+       "rest": 15,
+       "hint": "Der Kopf bleibt gerade.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "nackendehnung",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 10,
+       "hint": "Zum Ausklang, ganz locker.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Oberer Rücken",
+     "minutes": 16,
+     "exercises": [
+      {
+       "exercise": "kinn-rueckzug",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 20,
+       "hint": "So halten, dann beginnt jede Übung mit langem Nacken.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "y-heben-vierfuessler",
+       "sets": 2,
+       "reps": [
+        4,
+        6
+       ],
+       "rest": 20,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "t-heben-vierfuessler",
+       "sets": 2,
+       "reps": [
+        4,
+        6
+       ],
+       "rest": 20,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "w-heben-vierfuessler",
+       "sets": 2,
+       "reps": [
+        4,
+        6
+       ],
+       "rest": 20,
+       "hint": "Oben 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "bws-rotation-vierfuessler",
+       "sets": 1,
+       "reps": [
+        6,
+        8
+       ],
+       "rest": 20,
+       "hint": "Der Blick folgt dem Ellbogen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "brustdehnung-tuerrahmen",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 15,
+       "hint": "Ruhig atmen, kein Hohlkreuz.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-ueberall-posture-schreibtisch",
+   "name": "Haltung: Schreibtisch",
+   "for": "all",
+   "place": "any",
+   "type": "posture",
+   "days_per_week": 5,
+   "summary": "Ein paar Minuten zwischendurch, ohne Matte und ohne Umziehen. Lieber oft und kurz als selten und lang.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Kurz aufrichten",
+     "minutes": 6,
+     "exercises": [
+      {
+       "exercise": "kinn-rueckzug",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 10,
+       "hint": "Jedes Mal 2 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "schulterblaetter-zusammen",
+       "sets": 1,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 10,
+       "hint": "Jedes Mal etwa 5 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "nackendrehung",
+       "sets": 1,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 10,
+       "hint": "Langsam und nur so weit, wie es angenehm ist.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "nackendehnung",
+       "sets": 1,
+       "reps": [
+        15,
+        20
+       ],
+       "rest": 10,
+       "hint": "Die Schulter bleibt unten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "brustdehnung-tuerrahmen",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 0,
+       "hint": "Zum Schluss einmal weit aufmachen.",
        "optional": false,
        "alternative": null
       }

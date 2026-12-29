@@ -598,7 +598,7 @@ def export(user: User, response: Response):
     response.headers["Content-Disposition"] = "attachment"  # Dateiname mit Datum kommt vom Link
     with db.connect() as con:
         me = con.execute("SELECT plan, person FROM users WHERE id = ?", (user,)).fetchone()
-        head = {"app": "iron-arc", "version": 10, "active_plan": me["plan"], "person": me["person"],
+        head = {"app": "iron-arc", "version": 11, "active_plan": me["plan"], "person": me["person"],
                 "fitness": fitness_of(con, user)}
         return head | {"schedule": schedule_of(con, user)} | {
             table: db.rows(con, table, user) for table in (*db.USER_TABLES, "weights")
@@ -653,7 +653,8 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
         if backup.version == 1 and not any(q["period"] == "week" for q in data["quests"]):
             add_default(con, user, logic.DEFAULT_QUESTS[2])
         # Später dazugekommene Quests soll jedes Konto behalten: Ausdauer ab Version 4, Yoga und Schritte ab 5,
-        # Tractus-Training (nur Konten mit "Er") ab 6, Plattfuß-Training ab 9.
+        # Tractus-Training (nur Konten mit "Er") ab 6, Plattfuß-Training ab 9,
+        # Balance- und Haltungs-Training ab 11.
         live = [q for q in data["quests"] if q["deleted_on"] is None]
         names = {q["name"].casefold() for q in live}
         if backup.version < 4 and "ausdauertraining" not in names:
@@ -667,6 +668,10 @@ def import_backup(user: User, backup: logic.Backup, today: logic.Day):
             add_tractus(con, user, today)
         if backup.version < 9 and logic.name_key(logic.FEET["name"]) not in names:
             add_default(con, user, logic.FEET, today)
+        if backup.version < 11:
+            for quest in (logic.BALANCE, logic.POSTURE):
+                if logic.name_key(quest["name"]) not in names:
+                    add_default(con, user, quest, today)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

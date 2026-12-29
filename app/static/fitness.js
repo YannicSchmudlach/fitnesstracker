@@ -72,7 +72,7 @@ export function fitnessSection(fitness, quiz, months) {
         ['Körper', 'Krafttraining, Schritte und dein Wasserziel'],
         ['Cardio', 'dein Schritteziel und Ausdauer-Quests'],
         ['Ausdauer', 'abgehakte Ausdauer-Quests (Joggen, Radfahren …)'],
-        ['Beweglichkeit', 'Mobility, Yoga, Faszienrolle, Füße und Dehn-Quests'],
+        ['Beweglichkeit', 'Mobility, Yoga, Faszienrolle, Füße, Balance, Haltung und Dehn-Quests'],
         ['Kraft', 'Sätze im Krafttraining'],
       ].map(([name, how]) => h('li', {}, h('strong', {}, `${name}: `), how)))),
     h('p', { class: 'hint' }, 'Spielwertung aus deiner Einschätzung und deinen Einträgen, keine medizinische Messung.'),

@@ -64,6 +64,8 @@ const PICKS = {
   mobility: ['Mobility', (p) => p.type === 'mobility'],
   tractus: ['Tractus-Training', (p) => p.key === 'alle-home-roller-tractus'],
   feet: ['Plattfuß-Training', (p) => p.type === 'feet'],
+  balance: ['Balance-Training', (p) => p.type === 'balance'],
+  posture: ['Haltungs-Training', (p) => p.type === 'posture'],
 };
 
 /** Von „Heute“ aus ein fertiges Training zur Quest wählen und sofort starten. */
@@ -98,7 +100,7 @@ export const pickTraining = once(async (quest, edit) => {
       ],
       plans.map((plan) => [
         h('h3', { class: 'label' }, plan.name),
-        (kind === 'tractus' || kind === 'feet') && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
+        ['tractus', 'feet', 'balance', 'posture'].includes(kind) && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
         h('ul', { class: 'links' }, plan.days.map((d) => h('li', {}, button(plan, d, {},
           h('strong', {}, d.name), h('span', { class: 'push' }, `${d.minutes} Min.`))))),
       ]),
