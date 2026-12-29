@@ -1,21 +1,28 @@
 // Geführtes Training (eine Übung im Mittelpunkt), allein oder zu zweit an einem Gerät.
 import { questArt, trainingOf } from './art.js';
-import { careInfo, fig, howTo, isGentle, keyByName, loadPlans, P, PERSON, person, setText, targetText, tipByName, tipOf, unitByName } from './catalog.js';
+import { careInfo, fig, GENTLE, howTo, isGentle, keyByName, loadPlans, P, PERSON, person, setName, setText, targetText, tipByName, tipOf, unitByName } from './catalog.js';
 import { pickExercise } from './plans.js';
 import { sparks } from './levelup.js';
+import { awake, beep, unlockSound } from './sound.js';
 import { draft, draftActions, emptySets, lastValues, metaRow, redraw, start, store, textInput } from './training.js';
 import { $, api, art, ask, attempt, h, modal, niceDay, num, once, today, toast } from './ui.js';
 import { resetUnit } from './week.js';
 
 const fewer = (sets, starter) => (starter ? Math.max(1, sets - 1) : sets);
 
+// Auf Zeit und je Seite: jede Seite ist ein eigener Satz (links, rechts, links, …), mit eigener Zeit und Pause.
+const isSides = (unit, info) => unit === 'seconds' && !!info?.per_side;
+const roundsOf = (e) => e.sets.length / (e.t.sides ? 2 : 1);
+const roundSets = (rounds, sides) => emptySets(Math.min(50, rounds * (sides ? 2 : 1)));
+
 /** Eine Planübung als Eingabekarte. t merkt Ziel und Bild im Entwurf. */
 function item(x, rest, starter) {
   const e = P.exercises[x.exercise];
   const unit = e?.unit ?? 'reps';
+  const sides = isSides(unit, e);
   const out = {
-    name: e?.name ?? x.name, unit, sets: emptySets(fewer(x.sets, starter)),
-    t: { figure: x.exercise ?? x.figure ?? keyByName(x.name), reps: x.reps, rest, hint: x.hint ?? '', optional: !!x.optional },
+    name: e?.name ?? x.name, unit, sets: roundSets(fewer(x.sets, starter), sides),
+    t: { figure: x.exercise ?? x.figure ?? keyByName(x.name), reps: x.reps, rest, hint: x.hint ?? '', optional: !!x.optional, ...(sides && { sides }) },
   };
   if (x.alternative) out.t.alt = item({ ...x, exercise: x.alternative, name: '', alternative: null, hint: '', optional: false }, rest, starter);
   return out;
@@ -26,7 +33,7 @@ const other = (who) => (who === 'm' ? 'f' : 'm');
 /** Vorschläge gibt es nur aus den eigenen Trainings, nicht für den Partner. */
 function withTips(items, who, place) {
   if (who !== person()) return items;
-  for (const x of items.flatMap((i) => (i.t.alt ? [i, i.t.alt] : [i]))) x.t.tip = tipOf(x.name, x.unit, x.t.reps, place, x.sets.length);
+  for (const x of items.flatMap((i) => (i.t.alt ? [i, i.t.alt] : [i]))) x.t.tip = tipOf(x.name, x.unit, x.t.reps, place, roundsOf(x));
   return items;
 }
 /** Ein Plan für eine Person: die Hinweise (Startgewichte) gelten nicht für die andere. */
@@ -127,7 +134,9 @@ export function toDuo(duo) {
   const wrap = (e, sets, own) => {
     const name = e.name.trim();
     const unit = e.unit ?? 'reps';
-    return { name, unit, sets, t: { figure: keyByName(name), ...(own && { tip: tipByName(name, unit) }) } };
+    const sides = isSides(unit, P.exercises[keyByName(name)]);
+    // Ein eingetragener Satz galt „je Seite“: er zählt für links und rechts.
+    return { name, unit, sets: sides ? sets.flatMap((s) => [s, { ...s }]) : sets, t: { figure: keyByName(name), ...(own && { tip: tipByName(name, unit) }), ...(sides && { sides }) } };
   };
   draft.exercises = list.map((e) => wrap(e, e.sets, true));
   draft.other = list.map((e) => wrap(e, emptySets(e.sets.length)));
@@ -197,7 +206,12 @@ function restBar() {
     if (draft?.rest && draft.rest.end <= Date.now()) {
       delete draft.rest;
       store();
-      if (live) { navigator.vibrate?.(200); toast('Pause vorbei'); }
+      if (live) {
+        navigator.vibrate?.(200);
+        toast('Pause vorbei');
+        // Nur bei Übungen auf Zeit: beim Krafttraining soll nicht jede Pause die Musik unterbrechen.
+        if (draft.exercises[draft.step]?.unit === 'seconds') beep('rest');
+      }
     }
     bar.hidden = !draft?.rest;
     if (!draft?.rest) return;
@@ -213,7 +227,11 @@ function restBar() {
       onclick: () => { if (!draft.rest) return; draft.rest.end += 15000; draft.rest.total += 15000; store(); paint(); },
     }, '+15 s'),
     h('button', { class: 'btn', 'data-key': 'restgo', onclick: () => { delete draft.rest; store(); paint(); } }, 'Pause beenden'));
-  ticking = setInterval(() => (bar.isConnected ? paint(true) : clearInterval(ticking)), 250);
+  ticking = setInterval(() => {
+    if (!bar.isConnected) { clearInterval(ticking); return awake(false); }
+    paint(true);
+    awake(!!(draft?.rest || draft?.watch));
+  }, 250);
   paint();
   return { bar, paint };
 }
@@ -236,22 +254,43 @@ function stopwatch(i, who) {
   const [lo, hi] = exercise().t.reps ?? [];
   const full = Math.max((hi ?? 60) * 1.25, 1);
   const mark = (at) => h('b', { style: `left: ${(at / full) * 100}%`, 'data-label': `${at} s` });
+  const gentle = GENTLE.includes(P.exercises[keyByName(exercise().name)]?.group);
+  /** Trägt die Zeit in den offenen Satz ein. */
+  const enter = (seconds) => {
+    const j = openSet();
+    const set = exercise().sets[j];
+    set.reps = String(seconds);
+    delete draft.watch;
+    store();
+    typed = set; // wie frisch getippt: der Haken bestätigt
+    tick(i, who, j, true);
+  };
+  // Nur aus dem Takt, nie aus paint(): das läuft schon beim Aufbau der Ansicht, ein redraw dort wäre eine Rekursion.
+  const check = () => {
+    const watch = draft?.watch;
+    if (watch?.i !== i || watch.who !== who) return;
+    // Der Satz wurde anders erledigt: die verwaiste Uhr würde sonst später von selbst eintragen.
+    if (!running()) { delete draft.watch; return store(); }
+    if (!hi || watch.rang || Date.now() - watch.start < hi * 1000) return;
+    watch.rang = true;
+    store();
+    beep('hold');
+    navigator.vibrate?.(200);
+    // Nur sanfte Übungen: bei Plank und Co. kann längeres Halten eine Bestleistung sein.
+    if (gentle) enter(hi);
+  };
   const button = h('button', {
     class: 'btn wide', 'data-key': `${who ? 'p' : 'e'}${i}watch`,
     onclick: () => {
       const j = openSet();
       if (!running()) {
+        unlockSound();
         delete draft.rest; // der nächste Satz läuft, die Pause ist vorbei
         draft.watch = { i, who, set: j, start: Date.now() };
         store();
         return paint();
       }
-      const set = exercise().sets[j];
-      set.reps = String(Math.max(1, Math.min(1000, Math.round((Date.now() - draft.watch.start) / 1000))));
-      delete draft.watch;
-      store();
-      typed = set; // wie frisch getippt: der Haken bestätigt
-      tick(i, who, j);
+      enter(Math.max(1, Math.min(1000, Math.round((Date.now() - draft.watch.start) / 1000))));
     },
   });
   const paint = () => {
@@ -261,7 +300,7 @@ function stopwatch(i, who) {
     if (box.hidden) return;
     const on = running();
     const s = on ? Math.floor((Date.now() - draft.watch.start) / 1000) : 0;
-    label.textContent = `Satz ${j + 1}`;
+    label.textContent = `Satz ${setName(exercise(), j)}`;
     time.textContent = clock(s);
     fill.style.width = `${Math.min(100, (s / full) * 100)}%`;
     fill.className = lo && s >= lo ? 'ok' : '';
@@ -270,7 +309,11 @@ function stopwatch(i, who) {
   };
   box.append(label, time, h('div', { class: 'watchbar', 'aria-hidden': 'true' }, fill, lo && [mark(lo), hi > lo && mark(hi)]), status, button);
   box.paint = paint;
-  ticker = setInterval(() => (box.isConnected ? paint() : clearInterval(ticker)), 250);
+  ticker = setInterval(() => {
+    if (!box.isConnected) return clearInterval(ticker);
+    check();
+    paint();
+  }, 250);
   return box;
 }
 
@@ -308,7 +351,7 @@ function cheer(i, who, j) {
 let typed; // Satz, in dem zuletzt getippt wurde
 
 /** Haken: übernimmt für leere Felder den Vorschlag. Haken weg: die Werte werden wieder zum Vorschlag. */
-function tick(i, who, j) {
+function tick(i, who, j, fromWatch) {
   const exercise = (who ? draft.other : draft.exercises)[i];
   const set = exercise.sets[j];
   const prefix = who ? 'p' : 'e';
@@ -334,7 +377,9 @@ function tick(i, who, j) {
   Object.assign(set, { weight, reps, rested: true });
   delete set.was;
   if (!rested) startRest(i, j);
-  redraw(j < exercise.sets.length - 1 ? `${prefix}${i}c${j + 1}` : 'next1');
+  // Aus der Stoppuhr ist der nächste Handgriff wieder „Start“, der Haken würde am Handy wegscrollen.
+  redraw(fromWatch && !draft.duo && !exercise.sets.every(isDone) ? `${prefix}${i}watch`
+    : j < exercise.sets.length - 1 ? `${prefix}${i}c${j + 1}` : 'next1');
   cheer(i, who, j);
 }
 
@@ -343,14 +388,16 @@ function setTable(exercise, i, who, label, onRest) {
   const seconds = exercise.unit === 'seconds';
   const info = P.exercises[keyByName(exercise.name)];
   const kg = info?.load !== 'bodyweight' || exercise.sets.some((s) => s.weight) || !!exercise.t.tip?.sets.some((s) => s.weight);
-  const cls = kg ? 'setrow' : 'setrow nokg';
+  const { sides } = exercise.t;
+  const cls = `setrow${kg ? '' : ' nokg'}${sides ? ' sides' : ''}`;
   return [
     h('div', { class: `${cls} mono` }, h('span', {}, 'Satz'), kg && h('span', {}, 'kg'),
-      h('span', {}, `${seconds ? 'Sek.' : 'Wdh.'}${info?.per_side ? ' je Seite' : ''}`), h('span', {}, 'Fertig')),
+      h('span', {}, `${seconds ? 'Sek.' : 'Wdh.'}${info?.per_side && !sides ? ' je Seite' : ''}`), h('span', {}, 'Fertig')),
     exercise.sets.map((set, j) => {
-      const reps = textInput(set, 'reps', { inputmode: 'numeric', maxlength: 4, 'aria-label': `${label} Satz ${j + 1} ${seconds ? 'Sekunden' : 'Wiederholungen'}`, 'data-key': `${prefix}${i}r${j}` });
+      const nr = setName(exercise, j);
+      const reps = textInput(set, 'reps', { inputmode: 'numeric', maxlength: 4, 'aria-label': `${label} Satz ${nr} ${seconds ? 'Sekunden' : 'Wiederholungen'}`, 'data-key': `${prefix}${i}r${j}` });
       // change statt input: die Pause soll erst beginnen, wenn die Zahl fertig getippt ist.
-      const weight = kg && textInput(set, 'weight', { inputmode: 'decimal', maxlength: 8, 'aria-label': `${label} Satz ${j + 1} Gewicht in kg`, 'data-key': `${prefix}${i}s${j}` });
+      const weight = kg && textInput(set, 'weight', { inputmode: 'decimal', maxlength: 8, 'aria-label': `${label} Satz ${nr} Gewicht in kg`, 'data-key': `${prefix}${i}s${j}` });
       if (weight) weight.addEventListener('change', () => cheer(i, who, j));
       reps.addEventListener('change', () => {
         cheer(i, who, j);
@@ -362,10 +409,10 @@ function setTable(exercise, i, who, label, onRest) {
         onRest();
       });
       return h('div', { class: cls, 'data-set': String(j), oninput: () => { typed = set; } },
-        h('b', {}, String(j + 1)),
+        h('b', {}, nr),
         weight,
         reps,
-        h('button', { class: 'check', 'data-key': `${prefix}${i}c${j}`, 'aria-label': `${label} Satz ${j + 1} fertig`, onclick: () => tick(i, who, j) }, '✓'));
+        h('button', { class: 'check', 'data-key': `${prefix}${i}c${j}`, 'aria-label': `${label} Satz ${nr} fertig`, onclick: () => tick(i, who, j) }, '✓'));
     }),
   ];
 }
@@ -401,7 +448,7 @@ function refresh(root, i) {
   for (const el of root.querySelectorAll('[data-who]')) {
     const mine = now?.who === Number(el.dataset.who);
     el.classList.toggle('dran', mine);
-    el.querySelector('.turnbadge').textContent = !now ? 'Fertig' : mine ? `Dran: Satz ${now.set + 1}` : 'Pause';
+    el.querySelector('.turnbadge').textContent = !now ? 'Fertig' : mine ? `Dran: Satz ${setName(lists[now.who][i], now.set)}` : 'Pause';
   }
   for (const el of root.querySelectorAll('[data-tab]')) el.classList.toggle('dran', now?.who === Number(el.dataset.tab));
 }
@@ -416,7 +463,7 @@ async function swap(list, i) {
   if (!(await confirmLoss(current, 'Übung tauschen?', 'Tauschen'))) return false;
   const { alt, ...t } = current.t;
   // Der Hinweis gehört nur zur Hauptübung: er bleibt bei ihr im Entwurf.
-  list[i] = { ...alt, sets: emptySets(current.sets.length), t: { ...alt.t, alt: { ...current, sets: [], t } } };
+  list[i] = { ...alt, sets: roundSets(roundsOf(current), alt.t.sides), t: { ...alt.t, alt: { ...current, sets: [], t } } };
   return true;
 }
 
@@ -428,9 +475,10 @@ async function replace(list, i, who) {
   const name = P.exercises[pick.exercise]?.name ?? pick.name;
   const unit = P.exercises[pick.exercise]?.unit ?? unitByName(name);
   const { reps, rest, optional, core } = current.t;
+  const sides = isSides(unit, P.exercises[pick.exercise ?? keyByName(name)]);
   list[i] = {
-    name, unit, sets: emptySets(current.sets.length),
-    t: { figure: pick.exercise ?? keyByName(name), ...(unit === current.unit && { reps }), rest, hint: '', optional, core, ...(!who && { tip: tipByName(name, unit) }) },
+    name, unit, sets: roundSets(roundsOf(current), sides),
+    t: { figure: pick.exercise ?? keyByName(name), ...(unit === current.unit && { reps }), rest, hint: '', optional, core, ...(!who && { tip: tipByName(name, unit) }), ...(sides && { sides }) },
   };
   return true;
 }
@@ -493,6 +541,12 @@ function card(i, who, plan, onRest) {
   const meta = [draft.starter && 'Einstiegsphase (ein Satz weniger)', t.rest != null && `Pause ${t.rest} s`, t.optional && 'Optional']
     .filter(Boolean).join(' · ');
   const picture = fig(t.figure, side, 'big', exercise.name);
+  const more = t.sides ? 2 : 1;
+  // Die Uhr der alten Übung darf nicht in die neue eintragen.
+  const changed = (key) => {
+    if (draft.watch?.i === i && draft.watch.who === who) delete draft.watch;
+    redraw(key);
+  };
   if (!who && cheering?.i === i && cheering.until > Date.now()) {
     picture.classList.add('cheering');
     picture.append(cheerBox());
@@ -502,7 +556,7 @@ function card(i, who, plan, onRest) {
     h('div', { class: 'focuspic' }, picture,
       h('div', { class: 'exhead' },
         h('div', { class: 'extitle' }, h('h2', {}, exercise.name), meta && h('span', { class: 'hint' }, meta)),
-        h('p', { class: 'target' }, targetText(exercise.sets.length, t.reps, exercise.unit, info?.per_side)),
+        h('p', { class: 'target' }, targetText(roundsOf(exercise), t.reps, exercise.unit, info?.per_side)),
         h('div', { class: 'exlinks' },
           info && link('So geht’s', `${prefix}${i}how`, () => sheet('sheet howto info', exercise.name,
             fig(t.figure, side, 'big', exercise.name), t.hint && h('p', { class: 'hint' }, t.hint), info.load_hint && h('p', { class: 'hint' }, `kg: ${info.load_hint}`), howTo(info))),
@@ -518,22 +572,24 @@ function card(i, who, plan, onRest) {
     h('p', { class: 'hint' }, 'Der Haken übernimmt den Vorschlag. Antippen ändert ihn.'),
     h('div', { class: 'row' },
       h('button', {
-        class: 'btn ghost', 'data-key': `${prefix}${i}add`, disabled: exercise.sets.length >= 50,
-        onclick: () => { exercise.sets.push(...emptySets(1)); redraw(`${prefix}${i}add`); },
+        class: 'btn ghost', 'data-key': `${prefix}${i}add`, disabled: exercise.sets.length + more > 50,
+        onclick: () => { exercise.sets.push(...emptySets(more)); redraw(`${prefix}${i}add`); },
       }, '+ Satz'),
       h('button', {
         class: 'btn ghost', 'data-key': `${prefix}${i}other`,
-        onclick: async () => { if (await replace(list, i, who)) redraw(`${prefix}${i}other`); },
+        onclick: async () => { if (await replace(list, i, who)) changed(`${prefix}${i}other`); },
       }, 'Andere Übung'),
       t.alt && h('button', {
         class: 'btn ghost', 'data-key': `${prefix}${i}swap`,
-        onclick: async () => { if (await swap(list, i)) redraw(`${prefix}${i}swap`); },
+        onclick: async () => { if (await swap(list, i)) changed(`${prefix}${i}swap`); },
       }, `Tauschen: ${t.alt.name}`))));
 }
 
 function jump(i) {
   delete draft.finish;
-  draft.step = Math.max(0, Math.min(i, draft.exercises.length - 1));
+  const step = Math.max(0, Math.min(i, draft.exercises.length - 1));
+  if (step !== draft.step) delete draft.watch; // bei der Rückkehr hätte niemand die Zeit gehalten
+  draft.step = step;
   if (draft.duo) draft.duo.show = turn(draft.step)?.who ?? 0;
   redraw();
   $('.stepper [aria-current]')?.focus({ preventScroll: true });
@@ -542,6 +598,7 @@ function jump(i) {
 
 function finish() {
   draft.finish = true;
+  delete draft.watch;
   redraw();
   $('#view').focus({ preventScroll: true });
   scrollTo(0, 0);

@@ -74,6 +74,9 @@ export function targetText(sets, reps, unit, perSide) {
   return `${sets} × ${span(reps)}${unit === 'seconds' ? ' s' : ''}${perSide ? ' je Seite' : ''}`;
 }
 
+/** Name des Satzes j; bei Übungen auf Zeit je Seite (t.sides) abwechselnd „1 links“, „1 rechts“. */
+export const setName = (exercise, j) => (exercise.t?.sides ? `${Math.floor(j / 2) + 1} ${j % 2 ? 'rechts' : 'links'}` : String(j + 1));
+
 /** „40 kg × 8“, ohne Gewicht „12 Wdh.“, auf Zeit „30 s“. */
 export function setText({ weight, reps }, unit = 'reps') {
   const count = unit === 'seconds' ? `${reps} s` : weight > 0 ? String(reps) : `${reps} Wdh.`;

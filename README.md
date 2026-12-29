@@ -67,7 +67,9 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 - **Mit einem Tipp starten:** Oben steht die Einheit, die heute dran ist. Gibt es sie auch für zuhause oder das Büro,
   wechselst du den Ort direkt dort. Ohne eigenen Plan schlägt die App dir ein Training vor.
 - **Geführtes Training:** eine Übung nach der anderen, mit animierter Zeichnung, Ziel, deinen letzten Werten und deiner
-  Bestleistung. Ein Haken übernimmt den Vorschlag und startet die Pause. Übungen auf Zeit haben eine Stoppuhr.
+  Bestleistung. Ein Haken übernimmt den Vorschlag und startet die Pause. Übungen auf Zeit haben eine Stoppuhr mit Ton am Ende
+  der Haltezeit, und jede Seite ist ein eigener Satz. Das iPhone muss dafür entsperrt bleiben (die App hält den Bildschirm
+  an); laufende Musik kann durch den Ton anhalten.
 - **Vorschläge zum Steigern:** erst mehr Wiederholungen, dann mehr Gewicht, passend zu deinen letzten Sätzen.
 - **Zu zweit:** zwei Personen, ein Gerät, satzweise abwechselnd. Gespeichert wird in beide Konten.
 - **Deine Woche:** Trainings auf Wochentage legen, mit Uhrzeit, wenn du willst. „Im Wechsel“ nimmt immer den nächsten

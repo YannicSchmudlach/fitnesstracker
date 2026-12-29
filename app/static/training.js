@@ -1,6 +1,6 @@
 import { render, setChips } from './app.js';
 import { icon } from './art.js';
-import { infoByName, loadPlans, P, person, setText, unitByName, volume } from './catalog.js';
+import { infoByName, loadPlans, P, person, setName, setText, unitByName, volume } from './catalog.js';
 import { duoStart, fillWeights, guidedView, toDuo } from './guided.js';
 import { levelUpShown, sparks } from './levelup.js';
 import { detachPlanDraft, go, loadPlanDraft, pickExercise, plansPage, showPlansPage } from './plans.js';
@@ -260,7 +260,7 @@ function parseList(list, prefix) {
       const weight = set.weight.trim().replace(',', '.');
       const reps = set.reps.trim();
       if (!weight && !reps) return;
-      const where = `${exercise.name || 'Übung ohne Namen'}, Satz ${j + 1}`;
+      const where = `${exercise.name || 'Übung ohne Namen'}, Satz ${setName(exercise, j)}`;
       const [w, r] = [`${prefix}${i}s${j}`, `${prefix}${i}r${j}`];
       if (weight && !/^\d+(\.\d+)?$/.test(weight)) fail(w, `${where}: Gewicht ist keine Zahl.`, at);
       if (!/^\d+$/.test(reps)) fail(r, `${where}: ${noun} als ganze Zahl eintragen.`, at);

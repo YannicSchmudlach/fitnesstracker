@@ -283,6 +283,18 @@ Annahmen (von Claude, änderbar):
 - Verlauf nach Monaten, Pausen ab 28 Tagen sind sichtbar. Bestenliste mit „Letzte Woche“, kein Monats-Tab.
 - Pläne: oben der eigene oder ein passender Plan, Filter auf Person und Ort vorbelegt und eingeklappt.
 
+## Umfang Version 14: Ton und Seiten
+Vom Nutzer festgelegt:
+- Ton, wenn die Haltezeit einer Übung abgelaufen ist (vor allem Mobility und Yoga).
+- Übungen auf Zeit „je Seite“: jede Seite ist ein eigener Satz mit eigener Zeit und Pause (2 × je Seite = 4 Sätze).
+
+Annahmen (von Claude, änderbar):
+- Ton am oberen Zielwert. Sanfte Übungen tragen die Zeit dann selbst ein, Plank und Co. läuft weiter. Ein kurzer Ton
+  auch am Ende der Pause, nur bei Übungen auf Zeit.
+- Übungen mit Wiederholungen bleiben „je Seite“ in einem Satz. Gespeichert werden einfach die Sätze.
+- Web-Grenzen: Der Ton braucht den Tipp auf „▶ Start“ und ein entsperrtes Handy (die App hält den Bildschirm an). Damit er
+  trotz Stummschalter kommt, kann laufende Musik anhalten.
+
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
 - Erledigte Quest: 20 XP, Supplements (Kreatin, Omega 3, D3, B12, Eisen) nur 5 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
