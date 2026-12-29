@@ -9,12 +9,27 @@ services:
     volumes:
       - data:/data
     environment:
-      IRON_ARC_HOST: ${IRON_ARC_HOST:-}  # zusätzlicher Name, z. B. raspberry.<tailnet>.ts.net (in .env)
+      IRON_ARC_HOST: ${IRON_ARC_HOST:-}  # zusätzlicher Name, z. B. iron-arc.<tailnet>.ts.net (in .env)
       WITHINGS_CLIENT_ID: ${WITHINGS_CLIENT_ID:-}  # Waage, siehe README; leer = aus
       WITHINGS_CLIENT_SECRET: ${WITHINGS_CLIENT_SECRET:-}
       FORWARDED_ALLOW_IPS: "*"  # HTTPS-Proxy davor; unbedenklich, solange der Port nur an 127.0.0.1 hängt
     restart: unless-stopped
     stop_grace_period: 20s  # ein gerade erneuertes Withings-Token noch speichern
 
+  # HTTPS nur für das eigene Tailnet, eigener Name "iron-arc". Läuft nur mit COMPOSE_PROFILES=tailscale in .env.
+  tailscale:
+    image: tailscale/tailscale:latest
+    profiles: [tailscale]
+    volumes:
+      - tailscale:/var/lib/tailscale
+      - ./tailscale:/config:ro
+    environment:
+      TS_HOSTNAME: iron-arc
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_AUTH_ONCE: "true"  # Anmeldung bleibt nach Neustart und Update bestehen
+      TS_SERVE_CONFIG: /config/serve.json
+    restart: unless-stopped
+
 volumes:
   data:
+  tailscale:

@@ -181,37 +181,39 @@ docker compose exec web python -m app.reset_password <name>
 
 ## Auf einem Raspberry Pi
 
-Läuft auf einem 64-Bit-System. Damit Handy und Tablet auch unterwegs drankommen, ohne den Router zu öffnen,
-stellt [Tailscale](https://tailscale.com/) die App per HTTPS nur für deine eigenen Geräte bereit.
+Läuft auf einem 64-Bit-System mit [Docker](https://docs.docker.com/engine/install/debian/). Damit Handy und Tablet auch
+unterwegs drankommen, ohne den Router zu öffnen, startet ein kleiner [Tailscale](https://tailscale.com/)-Container mit.
+Iron Arc bekommt so einen eigenen Namen mit HTTPS, nur für deine Geräte. Andere Dienste auf dem Pi stört das nicht.
 
-**1. Docker und Tailscale installieren**, danach einmal ab- und wieder anmelden:
+**1. In der [Tailscale-Verwaltung](https://login.tailscale.com/admin/dns)** unter „DNS“ MagicDNS und HTTPS einschalten. Dort
+steht auch der Name deines Tailnets (`<tailnet>.ts.net`). „iron-arc“ steht danach in einem öffentlichen
+Zertifikatsverzeichnis, die App bleibt trotzdem nur für deine Geräte erreichbar.
 
-```bash
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker $USER
-curl -fsSL https://tailscale.com/install.sh | sh
-sudo tailscale up
-```
-
-**2. In der [Tailscale-Verwaltung](https://login.tailscale.com/admin) einstellen:**
-- Unter „DNS“ MagicDNS und HTTPS einschalten. Der Rechnername steht danach in einem öffentlichen Zertifikatsverzeichnis,
-  die App bleibt trotzdem nur für deine Geräte erreichbar.
-- Unter „Machines“ beim Pi „Disable key expiry“ wählen. Sonst fällt der Zugang nach 180 Tagen aus.
-
-**3. Iron Arc starten.** Den vollen Namen des Pi zeigt `tailscale status --json | grep -m1 DNSName` (ohne den Punkt am Ende):
+**2. Iron Arc starten:**
 
 ```bash
-git clone https://github.com/YannicSchmudlach/fitnesstracker.git && cd fitnesstracker
-echo "IRON_ARC_HOST=<rechnername>.<tailnet>.ts.net" >> .env
-docker compose up --build -d
-sudo tailscale serve --bg 5173
+cd /opt
+sudo git clone https://github.com/YannicSchmudlach/fitnesstracker.git && cd fitnesstracker
+echo "COMPOSE_PROFILES=tailscale" | sudo tee -a .env
+echo "IRON_ARC_HOST=iron-arc.<tailnet>.ts.net" | sudo tee -a .env
+sudo docker compose up --build -d
 ```
 
-**4. Auf dem Handy** die Tailscale-App installieren, anmelden und `https://<rechnername>.<tailnet>.ts.net` öffnen.
-Eine zweite Person lädst du in dein Tailnet ein oder gibst ihr unter „Machines“ mit „Share“ nur den Pi frei.
+**3. Einmal anmelden:** Den neuesten Link aus dem Protokoll im Browser öffnen und bestätigen.
 
-App und Freigabe starten nach einem Neustart des Pi von selbst. `IRON_ARC_HOST` ist der Name, unter dem du die App
-aufrufst, jeden anderen lehnt sie ab. `tailscale funnel` nicht benutzen: Das stellt die App offen ins Internet.
+```bash
+sudo docker compose logs tailscale | grep login.tailscale.com
+```
+
+**4. In der Verwaltung** unter „Machines“ bei `iron-arc` „Disable key expiry“ wählen. Sonst fällt der Zugang nach
+180 Tagen aus.
+
+**5. Auf dem Handy** die Tailscale-App installieren, anmelden und `https://iron-arc.<tailnet>.ts.net` öffnen. Der erste
+Aufruf dauert etwas, weil das Zertifikat erst geholt wird. Einer zweiten Person gibst du bei `iron-arc` mit „Share“ nur
+Iron Arc frei, nicht den ganzen Pi.
+
+Nach einem Neustart des Pi läuft alles von selbst wieder an. Updates: `sudo sh update.sh`. `IRON_ARC_HOST` ist der Name,
+unter dem du die App aufrufst, jeden anderen lehnt sie ab. Funnel nicht einschalten: Das stellt die App offen ins Internet.
 
 **Vom PC umziehen:** am PC über das Konto-Symbol exportieren, auf dem Pi ein Konto anlegen und die Datei dort importieren.
 
