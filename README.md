@@ -33,7 +33,7 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 
 | Was | Befehl |
 |---|---|
-| Neue Version einspielen | `git pull`, dann `docker compose up --build -d` |
+| Neue Version einspielen | `sh update.sh`, siehe [Updates](#updates-ohne-datenverlust) |
 | Protokoll ansehen | `docker compose logs -f` |
 | Stoppen | `docker compose down` |
 
@@ -149,6 +149,30 @@ docker compose exec web python -c "import sqlite3; sqlite3.connect('/data/ironar
 docker compose cp web:/tmp/backup.db ./backup.db
 ```
 
+### Updates ohne Datenverlust
+
+```bash
+sh update.sh
+```
+
+Das Skript holt die neue Version, baut sie, legt eine geprüfte Kopie der ganzen Datenbank in den Ordner `backups/` und
+schaltet erst dann um. Scheitert ein Schritt davor, läuft die bisherige Version weiter. Startet die neue Version nicht,
+zeigt es die Befehle, mit denen du zum alten Stand und den alten Daten zurückkommst.
+
+Zusätzlich sichert die App selbst vor jedem Umbau der Datenbank eine Kopie im Volume (`ironarc.db.v<nummer>.bak`).
+
+**Eine Sicherung zurückspielen** (ersetzt alle Konten, der Stand davor bleibt als `ironarc.db.vor-restore.bak` im Volume):
+
+```bash
+docker compose stop
+docker run --rm -i -v fitnesstracker_data:/data fitnesstracker-web python -m app.backup restore < backups/<datei>.db
+docker compose up -d
+```
+
+> [!TIP]
+> `backups/` liegt auf derselben SD-Karte. Kopiere ab und zu eine Datei auf ein anderes Gerät. Sie enthält alle Konten,
+> also nicht weitergeben.
+
 **Passwort vergessen?** E-Mail-Adressen gibt es nicht, deshalb setzt du es im Container neu:
 
 ```bash
@@ -157,17 +181,39 @@ docker compose exec web python -m app.reset_password <name>
 
 ## Auf einem Raspberry Pi
 
-Läuft auf einem 64-Bit-System mit Docker. Damit Handy und Tablet auch unterwegs drankommen, ohne den Router zu öffnen,
-stellt [Tailscale](https://tailscale.com/) die App per HTTPS nur für deine eigenen Geräte bereit:
+Läuft auf einem 64-Bit-System. Damit Handy und Tablet auch unterwegs drankommen, ohne den Router zu öffnen,
+stellt [Tailscale](https://tailscale.com/) die App per HTTPS nur für deine eigenen Geräte bereit.
+
+**1. Docker und Tailscale installieren**, danach einmal ab- und wieder anmelden:
+
+```bash
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+```
+
+**2. In der [Tailscale-Verwaltung](https://login.tailscale.com/admin) einstellen:**
+- Unter „DNS“ MagicDNS und HTTPS einschalten. Der Rechnername steht danach in einem öffentlichen Zertifikatsverzeichnis,
+  die App bleibt trotzdem nur für deine Geräte erreichbar.
+- Unter „Machines“ beim Pi „Disable key expiry“ wählen. Sonst fällt der Zugang nach 180 Tagen aus.
+
+**3. Iron Arc starten.** Den vollen Namen des Pi zeigt `tailscale status --json | grep -m1 DNSName` (ohne den Punkt am Ende):
 
 ```bash
 git clone https://github.com/YannicSchmudlach/fitnesstracker.git && cd fitnesstracker
-echo "IRON_ARC_HOST=<rechnername>.<tailnet>.ts.net" > .env
+echo "IRON_ARC_HOST=<rechnername>.<tailnet>.ts.net" >> .env
 docker compose up --build -d
 sudo tailscale serve --bg 5173
 ```
 
-`IRON_ARC_HOST` ist der Name, unter dem du die App aufrufst. Jeden anderen lehnt sie ab.
+**4. Auf dem Handy** die Tailscale-App installieren, anmelden und `https://<rechnername>.<tailnet>.ts.net` öffnen.
+Eine zweite Person lädst du in dein Tailnet ein oder gibst ihr unter „Machines“ mit „Share“ nur den Pi frei.
+
+App und Freigabe starten nach einem Neustart des Pi von selbst. `IRON_ARC_HOST` ist der Name, unter dem du die App
+aufrufst, jeden anderen lehnt sie ab. `tailscale funnel` nicht benutzen: Das stellt die App offen ins Internet.
+
+**Vom PC umziehen:** am PC über das Konto-Symbol exportieren, auf dem Pi ein Konto anlegen und die Datei dort importieren.
 
 ## Sicherheit
 
@@ -195,6 +241,7 @@ app/
 ├── auth.py            Passwörter und Sitzungen
 ├── withings.py        Abgleich mit Withings
 ├── reset_password.py  Passwort neu setzen
+├── backup.py          Datenbank sichern und zurückspielen
 ├── plans.json         Übungen und Trainingspläne
 └── static/            Oberfläche: HTML, CSS, JavaScript und SVG-Zeichnungen
 tests/                 pytest

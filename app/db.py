@@ -1,7 +1,7 @@
 import json
 import os
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 
 SCHEMA = """
 CREATE TABLE quests(id INTEGER PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL, target REAL NOT NULL,
@@ -124,14 +124,26 @@ MIGRATION_13 = """
 ALTER TABLE quests ADD COLUMN art TEXT NOT NULL DEFAULT '';
 PRAGMA user_version = 13;
 """
+VERSION = 13
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
+
+
+def path() -> str:
+    return os.environ.get("IRON_ARC_DB", "/data/ironarc.db")
+
+
+def copy(source: str, target: str) -> None:
+    """Vollständige Kopie, auch während die App läuft. Fehlt die Quelle, gibt es einen Fehler statt einer leeren Datei."""
+    with closing(sqlite3.connect(f"file:{source}?mode=ro", uri=True)) as a, closing(sqlite3.connect(target, timeout=10)) as b:
+        a.execute("PRAGMA user_version")
+        a.backup(b)
 
 
 @contextmanager
 def connect():
     """Eine Verbindung je Anfrage; alles darin läuft in einer Transaktion."""
-    con = sqlite3.connect(os.environ.get("IRON_ARC_DB", "/data/ironarc.db"), timeout=10)
+    con = sqlite3.connect(path(), timeout=10)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     try:
@@ -144,7 +156,11 @@ def connect():
 def init():
     with connect() as con:
         version = con.execute("PRAGMA user_version").fetchone()[0]
-        if version < 13:
+        if version > VERSION:
+            raise RuntimeError("Die Datenbank stammt aus einer neueren Version von Iron Arc. Bitte die App aktualisieren.")
+        if version < VERSION:
+            if version:
+                copy(path(), f"{path()}.v{version}.bak")  # Netz für jedes Update, auch ohne update.sh
             steps = (SCHEMA if version < 1 else "") + (MIGRATION_2 if version < 2 else "")
             steps += (MIGRATION_3 if version < 3 else "") + (MIGRATION_4 if version < 4 else "")
             steps += (MIGRATION_5 if version < 5 else "") + (MIGRATION_6 if version < 6 else "")

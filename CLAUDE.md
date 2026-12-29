@@ -23,6 +23,10 @@ Gewohnheiten abhaken („Kreatin genommen“, „3 Liter Wasser getrunken“). E
   HTTPS und eingeschränkter Registrierung (z. B. Einladungscode).
 - Betrieb auf dem Raspberry Pi: Tailscale Serve liefert HTTPS und lässt nur eigene Geräte zu, das ersetzt den
   Einladungscode. Der erlaubte Name steht als `IRON_ARC_HOST` in `.env` (nicht im Git).
+- **Updates dürfen nie Daten verlieren** (vom Nutzer festgelegt). `update.sh` baut, sichert nach `backups/` und schaltet
+  erst dann um; `db.init()` legt vor jeder Migration eine Kopie ins Volume. Neue Migration: `MIGRATION_n` anhängen,
+  `VERSION` erhöhen, nie eine alte ändern oder Nutzerdaten löschen. Projektname in `compose.yaml` nie ändern, sonst
+  startet die App mit einem leeren Volume.
 - Stil ja, fremde Inhalte nein: kein Logo, Name, Text oder Bild von Life Reset kopieren. Illustrationen sind eigene SVG/CSS.
 
 ## Umfang Version 1

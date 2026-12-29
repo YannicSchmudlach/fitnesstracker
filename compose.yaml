@@ -1,3 +1,5 @@
+name: fitnesstracker  # fester Name: das Daten-Volume heißt so in jedem Ordner gleich
+
 services:
   web:
     build: .
