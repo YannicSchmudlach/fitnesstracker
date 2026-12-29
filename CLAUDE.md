@@ -304,7 +304,7 @@ Vom Nutzer festgelegt:
 Annahmen (von Claude, änderbar):
 - „Balance-Training“ und „Haltungs-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Auswahl wie beim
   Plattfuß-Training, erkannt am Namen.
-- Die Bereiche `balance` und `posture` sind sanft (keine Rekorde, keine Einstiegsphase). 19 neue Übungen, 6 Pläne.
+- Die Bereiche `balance` und `posture` sind sanft (keine Rekorde, keine Einstiegsphase). 20 neue Übungen, 6 Pläne.
 - Studien nutzten meist 2–3 Trainings pro Woche, das steht im Hinweistext. Der Kopfwinkel aus einem Foto ist keine
   Diagnose, die App misst nichts.
 - Backups vor Version 11 bekommen beide Quests beim Import dazu.

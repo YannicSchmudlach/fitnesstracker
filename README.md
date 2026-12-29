@@ -76,7 +76,7 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
   Trainingstag. Vorgezogen oder nachgeholt zählt in derselben Woche auch.
 - **65 fertige Pläne** für Gym, Zuhause und Büro: Ganzkörper, Push, Pull, Beine, Split, Core, Mobility, Yoga, Faszienrolle,
   Füße, Balance und Haltung. Oder einen eigenen bauen, leer oder als Kopie.
-- **429 Übungen** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß, Balance, Haltung),
+- **430 Übungen** (Gym, Calisthenics, Kettlebell, Mobility, Yoga, Faszienrolle, Übungen gegen Plattfuß, Balance, Haltung),
   jede mit eigener
   animierter Zeichnung, Anleitung und typischem Fehler.
 - **Freies Training:** leer starten oder aus einer eigenen Vorlage.

@@ -10852,6 +10852,31 @@
    ],
    "mistake": "Du schaust nach vorn und überstreckst den Nacken."
   },
+  "kopfheben-rueckenlage": {
+   "name": "Kopfheben in Rückenlage",
+   "group": "posture",
+   "muscles": [
+    "Vordere Halsmuskeln",
+    "Tiefe Halsmuskeln"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, Knie angewinkelt, die Arme neben dem Körper.",
+    "Zieh das Kinn sanft ein, bis der Nacken lang wird. Der Kopf liegt noch auf.",
+    "Heb den Kopf nur 2 bis 3 cm an, das Kinn bleibt eingezogen und die Schultern bleiben liegen.",
+    "Halte 2 Sekunden und leg den Kopf langsam ab. Schafft es der Nacken noch nicht, übe erst nur das Einziehen."
+   ],
+   "mistake": "Das Kinn schiebt sich nach vorn oben oder du rollst wie beim Crunch hoch."
+  },
   "stirndruck": {
    "name": "Stirn gegen die Hand drücken",
    "group": "posture",
@@ -23628,7 +23653,7 @@
     {
      "key": "a",
      "name": "Nacken stärken",
-     "minutes": 15,
+     "minutes": 17,
      "exercises": [
       {
        "exercise": "kinn-rueckzug-vierfuessler",
@@ -23641,6 +23666,18 @@
        "hint": "Oben 2 Sekunden halten.",
        "optional": false,
        "alternative": null
+      },
+      {
+       "exercise": "kopfheben-rueckenlage",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Nur 2 bis 3 cm hoch, 2 Sekunden halten.",
+       "optional": false,
+       "alternative": "kinn-rueckzug-wand"
       },
       {
        "exercise": "kinnnicken-bauchlage",
