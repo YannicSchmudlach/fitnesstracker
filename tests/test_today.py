@@ -86,7 +86,7 @@ def test_art_is_saved_changed_and_backed_up(api):
     assert changed != old and next(q["art"] for q in day(api)["quests"] if q["id"] == changed) == "creatine"
 
     backup = api.get("/api/export").json()
-    assert backup["version"] == 12
+    assert backup["version"] == 13
     restore = lambda data: api.post("/api/import", params={"today": T}, json=data).status_code
     assert restore(backup) == 204 and art() == "water"
     for row in backup["quests"]:

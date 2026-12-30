@@ -54,7 +54,7 @@ Dann <http://localhost:5173> öffnen und ein Konto anlegen. Fertig.
 
 ### 🔥 Heute
 - **Alles auf einen Blick:** das heutige Training, deine Streak mit dem, was heute noch fehlt, dein Level und deine Quests.
-- **Täglich:** Wasser in Litern, 10.000 Schritte, Kreatin, Omega 3, Vitamin D3, Vitamin B12 und Lesen sind schon angelegt.
+- **Täglich:** Wasser in Litern, 10.000 Schritte, Kreatin, Omega 3, Vitamin D3, Vitamin B12, Protein-Shake und Lesen sind schon angelegt.
   Eisen kommt dazu, wenn du beim Registrieren „Sie“ wählst. Er oder Sie legst du dort einmal fest, es bestimmt deine Figur.
 - **Wöchentlich:** Mobility Training, Yoga, Plattfuß-Training, Balance-Training, Haltungs-Training, Hohlkreuz-Training, Ausdauertraining (2×) und Meditieren.
   Bei „Er“ kommt Tractus-Training dazu.

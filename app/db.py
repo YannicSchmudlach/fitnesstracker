@@ -144,7 +144,14 @@ INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period)
       AND lower(trim(q.name)) = 'hohlkreuz-training');
 PRAGMA user_version = 15;
 """
-VERSION = 15
+# "Protein-Shake" als tägliches Supplement, erst ab heute (+2 Stunden wie oben): sonst bräche es frühere Streaks.
+MIGRATION_16 = """
+INSERT INTO quests(name, kind, target, unit, steps, created_on, user_id, period, supplement)
+  SELECT 'Protein-Shake', 'check', 1, '', '[]', date('now', '+2 hours'), id, 'day', 1 FROM users WHERE NOT EXISTS (
+    SELECT 1 FROM quests q WHERE q.user_id = users.id AND q.deleted_on IS NULL AND q.name LIKE '%protein%');
+PRAGMA user_version = 16;
+"""
+VERSION = 16
 JSON_COLUMNS = ("steps", "exercises", "days")
 INTERNAL_COLUMNS = ("client_key", "sort", "user_id")  # weder in der API noch im Backup
 
@@ -187,7 +194,8 @@ def init():
             steps += (MIGRATION_7 if version < 7 else "") + (MIGRATION_8 if version < 8 else "")
             steps += (MIGRATION_9 if version < 9 else "") + (MIGRATION_10 if version < 10 else "")
             steps += (MIGRATION_11 if version < 11 else "") + (MIGRATION_12 if version < 12 else "")
-            steps += (MIGRATION_13 if version < 13 else "") + (MIGRATION_14 if version < 14 else "") + MIGRATION_15
+            steps += (MIGRATION_13 if version < 13 else "") + (MIGRATION_14 if version < 14 else "")
+            steps += (MIGRATION_15 if version < 15 else "") + MIGRATION_16
             # Eine leere Installation hat nichts zu übernehmen: die Startquests bekommt jedes Konto selbst.
             fresh = "" if version else "DELETE FROM quests;"
             con.executescript(f"BEGIN IMMEDIATE;{steps}{fresh}COMMIT;")

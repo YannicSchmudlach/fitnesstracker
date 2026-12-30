@@ -310,5 +310,5 @@ def test_new_accounts_get_supplements(monkeypatch):
             assert register(first, name).status_code == 201
             result = day(first, T, T)
             names = [q["name"] for q in result["quests"]]
-            assert names == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12", "Schritte", "Lesen"]
+            assert names == ["Kreatin", "Wasser", "Omega 3", "Vitamin D3", "Vitamin B12", "Protein-Shake", "Schritte", "Lesen"]
             assert [q["name"] for q in result["weekly"]] == ["Mobility Training", "Ausdauertraining", "Meditieren", "Yoga", "Plattfuß-Training", "Balance-Training", "Haltungs-Training", "Hohlkreuz-Training", "Tractus-Training"]

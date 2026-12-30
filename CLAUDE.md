@@ -320,10 +320,12 @@ Annahmen (von Claude, änderbar):
   dem vorhandenen Katalog.
 - Der Hinweistext sagt offen: Ein leichtes Hohlkreuz ist normal, die Studienlage ist gemischt, Bauchfett verschwindet dadurch nicht.
 - Backups vor Version 12 bekommen die Quest beim Import dazu.
+- Später vom Nutzer dazu: „Protein-Shake“ als tägliches Supplement (5 XP) für alle Konten, bei bestehenden erst ab dem Tag
+  des Updates. Wer schon eine Quest mit „Protein“ im Namen hat, bekommt keine zweite; Backups vor Version 13 ebenso.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.
-- Erledigte Quest: 20 XP, Supplements (Kreatin, Omega 3, D3, B12, Eisen) nur 5 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
+- Erledigte Quest: 20 XP, Supplements (Kreatin, Omega 3, D3, B12, Protein-Shake, Eisen) nur 5 XP. Workout: 50 XP + 5 XP je Satz mit Wiederholungen > 0, höchstens 200 XP pro Tag aus Training.
 - Wochen-Quest: 50 XP, sobald das Wochenziel erreicht ist, einmal pro Woche und auf den Tag gebucht, an dem es erreicht wurde.
   Sie zählt als eine erledigte Quest (Disziplin), ist aber für die Tages-Streak egal.
 - Von Level n zu n+1 braucht es 100 × n XP, Start bei Level 1.
