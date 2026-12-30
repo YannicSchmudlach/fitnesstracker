@@ -265,26 +265,34 @@ const DETAILS = {
     ${line('M112 44h7', INK, 2.5)}${line('M100 6V142', RIM, 2)}<ellipse cx="100" cy="46" rx="4.5" ry="7" fill="${SKIN}" ${rim}/>
     <circle cx="100" cy="112" r="5" fill="${RIM}"/>
     ${line('M184 32H146M156 22l-10 10 10 10M24 118V84M14 94l10-10 10 10', RIM, 4)}`,
+  // Rücken im Profil: blass das Hohlkreuz mit gekipptem Becken, davor die aufgerichtete Wirbelsäule.
+  lordosis: () => `<path d="M92 14C70 34 74 52 92 68C112 84 108 98 92 110" fill="none" stroke="#f3ead9" stroke-width="3" stroke-dasharray="4 6" opacity=".55"/>
+    ${shape('M76 8C62 28 62 52 70 72C76 90 62 104 62 122C62 138 72 146 78 150H136C140 132 138 116 134 100C130 82 140 62 138 44C136 28 128 14 116 8z', INK, rim)}
+    ${[18, 33, 48, 63, 78, 93].map((y, i) => `<rect x="${[86, 82, 81, 84, 89, 90][i]}" y="${y}" width="20" height="11" rx="4" fill="#f3ead9" ${rim}/>`).join('')}
+    ${shape('M80 110Q100 102 122 110Q128 126 112 134Q104 142 96 134Q78 130 80 110z', '#f3ead9', rim)}
+    ${line('M160 128V88M150 98l10-10 10 10M36 88v40M26 118l10 10 10-10', RIM, 4)}`,
   star: () => `<circle cx="100" cy="75" r="62" fill="none" stroke="#f3ead9" stroke-width="1.6" opacity=".4" stroke-dasharray="4 7"/>
     ${shape('M100 22L115 58 154 61 124 86 134 124 100 103 66 124 76 86 46 61 85 58z', INK, rim)}
     ${shape('M100 46L108 66 130 68 113 82 118 104 100 92 82 104 87 82 70 68 92 66z', RIM)}`,
 };
 
-const EXTRA = { star: '#a8520f', omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', feet: '#2b6fc4', water: '#1f8fb8', balance: '#4553c4', posture: '#8c8a1e', creatine: '#c8641a', legs: '#12a594' };
+const EXTRA = { star: '#a8520f', omega: '#c47a10', d3: '#b89a1c', b12: '#b02a44', iron: '#43627d', endurance: '#07909c', mobility: '#c2417a', meditate: '#6a4fc4', read: '#3f8f4f', yoga: '#8a3fb0', steps: '#2f9e6a', feet: '#2b6fc4', water: '#1f8fb8', balance: '#4553c4', posture: '#8c8a1e', lordosis: '#b5473a', creatine: '#c8641a', legs: '#12a594' };
 const YOGA = /yoga/i;
 const TRACTUS = /tractus|läuferknie/i;
 const FEET = /plattfu(ß|ss)|fu(ß|ss)gewölbe|fu(ß|ss)training/i;
 const STRETCH = /mobil|dehn|stretch/i;
 const BALANCE = /balance|gleichgewicht/i;
 const POSTURE = /(?<!\p{L})(kopf|körper|sitz)?haltung|nackentraining/iu; // nicht "Buchhaltung"
+const LORDOSIS = /hohlkreuz|beckenkipp/i;
 /** Für welche Quests gibt es eine Trainingsauswahl? */
 export const trainingOf = (q) => (YOGA.test(q.name) ? 'yoga' : TRACTUS.test(q.name) ? 'tractus' : FEET.test(q.name) ? 'feet'
-  : BALANCE.test(q.name) ? 'balance' : POSTURE.test(q.name) ? 'posture' : STRETCH.test(q.name) ? 'mobility' : null);
+  : BALANCE.test(q.name) ? 'balance' : POSTURE.test(q.name) ? 'posture' : LORDOSIS.test(q.name) ? 'lordosis' : STRETCH.test(q.name) ? 'mobility' : null);
 const kindOf = (q) => (q.art ? q.art : YOGA.test(q.name) ? 'yoga'
   : TRACTUS.test(q.name) ? 'legs' // Laufschuh, sonst hinge das Bild an der ID
   : FEET.test(q.name) ? 'feet'
   : BALANCE.test(q.name) ? 'balance'
   : POSTURE.test(q.name) ? 'posture'
+  : LORDOSIS.test(q.name) ? 'lordosis'
   : /schritt/i.test(q.name) || q.unit?.trim().toLowerCase() === 'schritte' ? 'steps'
   : STRETCH.test(q.name) ? 'mobility'
   : /medit|achtsam/i.test(q.name) ? 'meditate'

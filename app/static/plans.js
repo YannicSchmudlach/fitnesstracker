@@ -42,7 +42,7 @@ export const go = async (next) => { showPlansPage(next); await render(); scrollT
 
 const PLACES = { gym: 'Gym', home: 'Zuhause', office: 'Büro', any: 'Überall' };
 const WHO = { all: 'Für alle', m: 'Für ihn', f: 'Für sie', duo: 'Duo' };
-export const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße', balance: 'Balance', posture: 'Haltung' };
+export const TYPES = { fullbody: 'Ganzkörper', push: 'Push', pull: 'Pull', legs: 'Beine', split: 'Split', core: 'Bauch', mobility: 'Mobility', yoga: 'Yoga', roller: 'Faszienrolle', feet: 'Füße', balance: 'Balance', posture: 'Haltung', lordosis: 'Hohlkreuz' };
 const planOf = (key) => P.plans.find((p) => p.key === key);
 const badges = (plan) => h('span', { class: 'row tags' },
   [plan.own ? 'Dein Plan' : TYPES[plan.type], PLACES[plan.place], WHO[plan.for], plan.days_per_week && `${plan.days_per_week}× pro Woche`, P.schedule.some((s) => s.plan === plan.key) ? '✓ In deiner Woche' : P.active === plan.key && '✓ Aktiv']

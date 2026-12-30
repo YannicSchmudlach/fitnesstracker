@@ -26,7 +26,7 @@ BUILTIN_TEMPLATES = [
 
 PLANS = json.loads(Path(__file__).with_name("plans.json").read_text("utf-8"))
 CATALOG = PLANS["exercises"]
-GENTLE = {"mobility", "yoga", "roller", "feet", "balance", "posture"}  # Bereiche und Plantypen ohne Bewertung und Einstiegsphase
+GENTLE = {"mobility", "yoga", "roller", "feet", "balance", "posture", "lordosis"}  # Bereiche und Plantypen ohne Bewertung und Einstiegsphase
 # Weder Rekord noch Verlauf: Unterstützungsgewicht (mehr ist leichter) und die sanften Bereiche.
 UNRANKED = {e["name"].casefold() for e in CATALOG.values() if e.get("assisted") or e["group"] in GENTLE}
 BUILTIN_PLANS = {p["key"]: p for p in PLANS["plans"]}
@@ -94,6 +94,7 @@ TRACTUS = _check("Tractus-Training", "week")  # nur für "m"
 FEET = _check("Plattfuß-Training", "week")
 BALANCE = _check("Balance-Training", "week")
 POSTURE = _check("Haltungs-Training", "week")
+LORDOSIS = _check("Hohlkreuz-Training", "week")
 STEPS = {"name": "Schritte", "kind": "amount", "target": 10000, "unit": "Schritte", "steps": [1000, 5000], "period": "day"}
 SUPPLEMENT_NAMES = {"kreatin", "omega 3", "vitamin d3", "vitamin b12", "eisen"}  # für Backups ohne das Merkmal
 # Jedes neue Konto startet damit.
@@ -108,6 +109,7 @@ DEFAULT_QUESTS = [
     FEET,
     BALANCE,
     POSTURE,
+    LORDOSIS,
     STEPS,
     _check("Lesen"),
 ]
@@ -653,7 +655,7 @@ class BackupPlan(PlanData):
 
 class Backup(Model):
     app: Literal["iron-arc"]
-    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    version: Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     weights: list[WeightData] | None = Field(None, max_length=40_000)  # fehlt vor Version 4
     plans: list[BackupPlan] = Field(default_factory=list, max_length=50)
     active_plan: Key | None = None

@@ -42,7 +42,7 @@ def test_migration_10_to_11(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 14
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 15
     assert con.execute("SELECT fitness FROM users").fetchone() == (None,)
     rows = dict(con.execute("SELECT name, CAST(julianday(created_on) - julianday(date('now', '+2 hours')) AS INT) "
                             "FROM quests WHERE name IN ('neu', 'alt', 'weg', 'km')"))
@@ -120,7 +120,7 @@ def test_private_and_separate(api):
 def test_backup(api):
     quiz(api)
     backup = api.get("/api/export").json()
-    assert backup["version"] == 11 and backup["fitness"] == {"date": T, "start": dict.fromkeys(logic.AXES, 50)}
+    assert backup["version"] == 12 and backup["fitness"] == {"date": T, "start": dict.fromkeys(logic.AXES, 50)}
     restore = lambda data: api.post("/api/import", params={"today": T}, json=data)
     for bad in ({"date": "2026-12-29"}, {"date": "2026-13-01"}, {"start": backup["fitness"]["start"] | {"body": 101}},
                 {"start": {"body": 1}}):
@@ -194,9 +194,9 @@ def test_migration_11_to_12(tmp_path, monkeypatch):
     db.init()
     db.init()
     con = sqlite3.connect(path)
-    assert con.execute("PRAGMA user_version").fetchone()[0] == 14
+    assert con.execute("PRAGMA user_version").fetchone()[0] == 15
     after = con.execute("SELECT * FROM quests ORDER BY id").fetchall()
-    assert [row[:len(before[0])] for row in after[:len(before)]] == before and len(after) == len(before) + 5  # dazu Balance und Haltung
+    assert [row[:len(before[0])] for row in after[:len(before)]] == before and len(after) == len(before) + 7  # dazu Balance, Haltung und Hohlkreuz
     assert con.execute("SELECT user_id, name, period, target, created_on FROM quests WHERE name = 'Plattfuß-Training'").fetchall() == [(
         1, "Plattfuß-Training", "week", 1, "2000-01-01")]
 

@@ -26,6 +26,10 @@
   "posture": {
    "title": "So trainierst du deine Haltung",
    "text": "Üb langsam und mit wenig Kraft, es darf im Nacken ziehen, aber nicht stark schmerzen. In Studien mit meist zwei bis drei Trainings pro Woche richtete sich der Kopf nach einigen Wochen messbar auf, im Schnitt um etwa 3 Grad. Einmal ist ein Anfang, öfter ist besser. Ein Winkel aus einem Foto ist keine Diagnose, und ein vorgeschobener Kopf muss keine Beschwerden machen. Stell den Bildschirm auf Augenhöhe und wechsle oft die Position. Geh bald zum Arzt bei neuen Kopfschmerzen, Schwindel oder Sehstörungen, zunehmendem Kribbeln, Taubheit oder Schwäche in den Armen, unsicherem Gang oder nach einem Unfall."
+  },
+  "lordosis": {
+   "title": "So trainierst du gegen das Hohlkreuz",
+   "text": "Ein leichtes Hohlkreuz ist normal: In einer Untersuchung mit gesunden jungen Erwachsenen war das Becken bei 8 von 10 nach vorn gekippt. Du musst es also nicht wegdrücken, sondern lernst, dein Becken zu steuern. Die Studien sind sich nicht einig, wie stark sich die Haltung ändern lässt. In einer half Rumpftraining zweimal pro Woche nach sechs Wochen. Kippst du das Becken nach hinten, wirkt der Bauch flacher, Fett baut das Training dort aber nicht gezielt ab. Lauf nicht den ganzen Tag mit angespanntem Bauch herum. Tut eine Übung im Rücken weh, lass sie weg. Geh zum Arzt, wenn Rückenschmerzen stark sind oder zunehmen. Ruf den Notarzt bei Taubheit im Genitalbereich, neuen Problemen mit Blase oder Darm oder Schwäche in beiden Beinen."
   }
  },
  "exercises": {
@@ -11022,6 +11026,79 @@
     "Halte 2 Sekunden und senk den Arm langsam ab."
    ],
    "mistake": "Der Ellbogen sinkt ab und nur die Hand geht hoch."
+  },
+  "beckenkippen-wand": {
+   "name": "Beckenkippen an der Wand",
+   "group": "posture",
+   "muscles": [
+    "Bauch",
+    "Lendenwirbelsäule",
+    "Po"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Wand",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Lehn dich mit Po und Schultern an die Wand, die Füße eine Fußlänge davor, die Knie locker gebeugt.",
+    "Kipp das Becken nach hinten, als zögest du den Hosenbund zum Bauchnabel. Der untere Rücken drückt sich flach an die Wand.",
+    "Bauch und Po leicht anspannen, etwa 5 Sekunden halten und weiteratmen, dann lockerlassen."
+   ],
+   "mistake": "Du ziehst nur den Bauch ein oder rundest die Schultern, statt das Becken zu bewegen."
+  },
+  "beckenkippen-sitzen": {
+   "name": "Beckenkippen im Sitzen",
+   "group": "posture",
+   "muscles": [
+    "Bauch",
+    "Lendenwirbelsäule"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Stuhl",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": false,
+   "load_hint": "",
+   "steps": [
+    "Setz dich vorn auf einen festen Stuhl, beide Füße stehen am Boden.",
+    "Roll das Becken langsam nach hinten, bis der untere Rücken rund wird.",
+    "Roll es wieder nach vorn, bis ein kleines Hohlkreuz entsteht. Such danach die Mitte, dort sitzt du aufrecht."
+   ],
+   "mistake": "Du wippst mit dem ganzen Oberkörper vor und zurück."
+  },
+  "fersenschieben": {
+   "name": "Fersenschieben in Rückenlage",
+   "group": "posture",
+   "muscles": [
+    "Tiefe Bauchmuskeln",
+    "Hüftbeuger"
+   ],
+   "places": [
+    "gym",
+    "home",
+    "office"
+   ],
+   "equipment": "Matte, Socken auf glattem Boden",
+   "load": "bodyweight",
+   "unit": "reps",
+   "per_side": true,
+   "load_hint": "",
+   "steps": [
+    "Leg dich auf den Rücken, beide Füße aufgestellt. Kipp das Becken, bis der untere Rücken flach liegt.",
+    "Schieb eine Ferse langsam am Boden entlang nach vorn, nur so weit, wie der Rücken flach bleibt.",
+    "Zieh die Ferse zurück und wechsle das Bein."
+   ],
+   "mistake": "Der untere Rücken hebt ab, sobald das Bein länger wird."
   }
  },
  "plans": [
@@ -23881,6 +23958,271 @@
        ],
        "rest": 0,
        "hint": "Zum Schluss einmal weit aufmachen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-lordosis-einstieg",
+   "name": "Hohlkreuz: Einstieg",
+   "for": "all",
+   "place": "home",
+   "type": "lordosis",
+   "days_per_week": 2,
+   "summary": "Lern, dein Becken aufzurichten, und kräftige Bauch und Po dafür. Du brauchst eine Matte und eine Wand.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Becken aufrichten",
+     "minutes": 16,
+     "exercises": [
+      {
+       "exercise": "beckenkippen",
+       "sets": 2,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 20,
+       "hint": "Unteren Rücken flach machen und 5 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "fersenschieben",
+       "sets": 2,
+       "reps": [
+        5,
+        8
+       ],
+       "rest": 30,
+       "hint": "Der Rücken bleibt flach, lieber kürzer schieben.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "glute-bridge",
+       "sets": 2,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "Erst das Becken kippen, dann abheben. Oben kein Hohlkreuz.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftbeuger-dehnung",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 10,
+       "hint": "Po anspannen und Becken aufrichten, erst dann nach vorn.",
+       "optional": false,
+       "alternative": "quad-dehnung"
+      },
+      {
+       "exercise": "beckenkippen-wand",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 20,
+       "hint": "Jedes Mal etwa 5 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-home-lordosis-aufbau",
+   "name": "Hohlkreuz: Aufbau",
+   "for": "all",
+   "place": "home",
+   "type": "lordosis",
+   "days_per_week": 2,
+   "summary": "Mehr Kraft für Bauch und Po, zwei Trainings im Wechsel. Gut, wenn der Rücken im Einstieg sicher flach bleibt. Du brauchst eine Matte.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Bauch & Po",
+     "minutes": 17,
+     "exercises": [
+      {
+       "exercise": "dead-bug",
+       "sets": 3,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "Nur so tief, wie der untere Rücken am Boden bleibt.",
+       "optional": false,
+       "alternative": "fersenschieben"
+      },
+      {
+       "exercise": "einbeinige-glute-bridge",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "Erst das Becken kippen, dann abheben.",
+       "optional": false,
+       "alternative": "glute-bridge"
+      },
+      {
+       "exercise": "plank",
+       "sets": 3,
+       "reps": [
+        15,
+        30
+       ],
+       "rest": 45,
+       "hint": "Po anspannen und das Becken leicht nach hinten kippen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "hueftbeuger-dehnung",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 10,
+       "hint": "Po anspannen, kein Hohlkreuz.",
+       "optional": false,
+       "alternative": "quad-dehnung"
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "name": "Rumpf stabil",
+     "minutes": 18,
+     "exercises": [
+      {
+       "exercise": "bird-dog",
+       "sets": 2,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 45,
+       "hint": "Das Bein nur bis auf Rückenhöhe heben.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "reverse-crunches",
+       "sets": 3,
+       "reps": [
+        8,
+        12
+       ],
+       "rest": 45,
+       "hint": "Das Becken langsam rollen, ohne Schwung.",
+       "optional": false,
+       "alternative": "beckenkippen"
+      },
+      {
+       "exercise": "glute-bridge",
+       "sets": 3,
+       "reps": [
+        12,
+        15
+       ],
+       "rest": 45,
+       "hint": "Oben 2 Sekunden halten, der Po arbeitet.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "quad-dehnung",
+       "sets": 2,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 10,
+       "hint": "Becken aufrichten, das Knie zeigt zum Boden.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beckenkippen-wand",
+       "sets": 1,
+       "reps": [
+        6,
+        10
+       ],
+       "rest": 10,
+       "hint": "Zum Schluss: so darf sich aufrechtes Stehen anfühlen.",
+       "optional": false,
+       "alternative": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "alle-ueberall-lordosis-alltag",
+   "name": "Hohlkreuz: Alltag",
+   "for": "all",
+   "place": "any",
+   "type": "lordosis",
+   "days_per_week": 5,
+   "summary": "Ein paar Minuten für zwischendurch, auch im Büro und ohne Umziehen. Du brauchst einen Stuhl und eine Wand.",
+   "days": [
+    {
+     "key": "a",
+     "name": "Becken lockern",
+     "minutes": 6,
+     "exercises": [
+      {
+       "exercise": "beckenkippen-sitzen",
+       "sets": 1,
+       "reps": [
+        8,
+        10
+       ],
+       "rest": 10,
+       "hint": "Langsam, zum Schluss die Mitte suchen.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "beckenkippen-wand",
+       "sets": 2,
+       "reps": [
+        6,
+        8
+       ],
+       "rest": 10,
+       "hint": "Jedes Mal etwa 5 Sekunden halten.",
+       "optional": false,
+       "alternative": null
+      },
+      {
+       "exercise": "quad-dehnung",
+       "sets": 1,
+       "reps": [
+        20,
+        30
+       ],
+       "rest": 10,
+       "hint": "Mit einer Hand an der Wand festhalten.",
        "optional": false,
        "alternative": null
       }

@@ -1,6 +1,6 @@
 // Haltung: Nacken (Kinn-Rückzug, Druckübungen) und oberer Rücken (Schulterblätter, Y/T/W).
 import {
-  INK, MID, SKIN, RIM, CREAM, NECK, lerp, polar, bar, box, mat, plane, wall, inward, feet, fk, n1, vec, to, path,
+  INK, MID, SKIN, RIM, CREAM, NECK, lerp, polar, bar, box, mat, plane, chair, wall, inward, feet, fk, n1, vec, to, path,
   shoulderOf, ON_MAT, seatedFront, seatedSide, seatFront,
 } from './figure-kit.js';
 import { zoom } from './poses-fuesse.js';
@@ -42,6 +42,19 @@ const headLift = (u) => (t) => {
     ...t.skin(put('M-28 0C-28 12 -20 17 -13 16L-10 7L-2 4L4 -14C-2 -17 -8 -17 -12 -16C-22 -15 -28 -8 -28 0Z'), '#4d2b1d'),
     t.line(put('M-6 12L-1 11'), INK, 1.6),
     t.line('M29 31L29 17M25 21L29 17L33 21M-35 -14L-35 2M-39 -2L-35 2L-31 -2', CREAM, 2.2),
+  ];
+};
+
+// Lupe für das Beckenkippen, Blick wie bei der Figur nach rechts: vom Hohlkreuz (u=0) zum flachen Rücken an der Wand
+// oder zum runden Rücken im Sitzen (u=1).
+const tiltLens = (u, back) => (t) => {
+  const r = (lerp(-24, back ? 6 : 16, u) * Math.PI) / 180, bow = lerp(13, back ? 1 : -7, u);
+  const put = (d) => d.replace(/(-?\d+) (-?\d+)/g, (_, x, y) => `${n1(x * Math.cos(r) - y * Math.sin(r))} ${n1(x * Math.sin(r) + y * Math.cos(r) - 20)}`);
+  return [
+    ...(back ? [t.line('M-22 -44L-22 44', '#7a4a30', 5)] : []),
+    ...t.skin(put('M-13 9C-4 5 6 5 15 9C19 -1 13 -9 7 -10C3 -16 -4 -16 -7 -10C-15 -7 -17 1 -13 9Z'), CREAM),
+    ...[0, 1, 2, 3, 4, 5].map((i) => t.dot([bow * Math.sin((Math.PI * (i + 0.6)) / 6) - 4, -6 + i * 9.4], 5, CREAM)),
+    t.line('M29 -32L29 -14M25 -18L29 -14L33 -18', RIM, 2.4), // vorn hoch: so kippt das Becken nach hinten
   ];
 };
 
@@ -90,4 +103,19 @@ export default {
   'y-heben-vierfuessler': { slow: 2, hot: 'back shoulders', tip: 'hand', pose: raise([0.75, 0.15, 0.65], [0.75, 0.15, 0.65], [[31, 32]]) },
   't-heben-vierfuessler': { slow: 2, hot: 'back shoulders', tip: 'hand', pose: raise([0, 0.05, 1], [0, 0.05, 1], [[40, 4]]) },
   'w-heben-vierfuessler': { slow: 2, hot: 'back shoulders', tip: 'hand', pose: raise([-0.35, -0.1, 0.95], [0.95, 0.3, 0.1], [[27, -6], [35, 20]]) },
+  'beckenkippen-wand': { slow: 2, hot: 'abs glutes', tip: 'hip', pose: (u) => ({
+    hip: lerp([92, 78], [90, 77], u), a: lerp(76, 91, u), b: lerp(104, 89, u), n: 90, leg: feet(112, 5, [1, 0.3, 0]), arm: fk(-92, -86), back: wall(50, 74, 176),
+    gear: () => zoom([172, 118], [94, 84], tiltLens(u, true)),
+  }) },
+  'beckenkippen-sitzen': { slow: 2, hot: 'abs back', tip: 'hip', pose: (u) => seatedSide({
+    a: lerp(76, 104, u), b: lerp(100, 80, u), n: 90, arm: to(140, 50, [-0.6, -0.6, 0.3], 12), back: chair(84, 124, 37),
+    gear: () => zoom([182, 126], [106, 52], tiltLens(u)),
+  }) },
+  fersenschieben: { alternate: true, slow: 2, hot: 'abs', tip: 'foot', pose: (u, side = 0) => {
+    const slide = feet(lerp(182, 210, u)), bent = feet(182);
+    return {
+      hip: [134, 12], a: 180, n: 180, leg: side ? [bent, slide] : [slide, bent], arm: fk(-4, 0), rest: ON_MAT, tipFar: !!side,
+      back: [mat(32, 224)], front: [inward([112, 52], [112, 34])],
+    };
+  } },
 };

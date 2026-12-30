@@ -215,7 +215,7 @@ Annahmen (von Claude, änderbar):
 - Eine Spielwertung, keine medizinische Messung. Privat, in Export (Version 9) und Import; ältere Backups lassen das
   Profil stehen.
 - Die Auswahl gibt es bei Wochen-Quests mit „yoga“, „mobil“/„dehn“/„stretch“ „tractus“/„läuferknie“, „plattfuß“/„fußgewölbe“/„fußtraining“ (auch mit „ss“), „balance“/„gleichgewicht“
-  oder „haltung“ (allein oder als Kopf-, Körper-, Sitzhaltung)/„nackentraining“ im Namen. Das
+  oder „haltung“ (allein oder als Kopf-, Körper-, Sitzhaltung)/„nackentraining“ oder „hohlkreuz“/„beckenkipp“ im Namen. Das
   Training startet für heute; Speichern hakt die Quest für das Datum des Trainings ab. Von Hand geht weiterhin.
 - „Plattfuß-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Backups vor Version 9 bekommen sie beim Import dazu.
 - Konten, deren Schritte-Quest erst später begonnen hätte, bekommen sie ab dem Tag des Updates.
@@ -308,6 +308,18 @@ Annahmen (von Claude, änderbar):
 - Studien nutzten meist 2–3 Trainings pro Woche, das steht im Hinweistext. Der Kopfwinkel aus einem Foto ist keine
   Diagnose, die App misst nichts.
 - Backups vor Version 11 bekommen beide Quests beim Import dazu.
+
+## Umfang Version 16: Hohlkreuz
+Vom Nutzer festgelegt:
+- Eine wöchentliche Aufgabe, die das Hohlkreuz etwas wegtrainiert.
+
+Annahmen (von Claude, änderbar):
+- „Hohlkreuz-Training“ bekommen alle Konten, 1× pro Woche, löschbar. Auswahl am Namen erkannt.
+- Eigener sanfter Plantyp `lordosis` mit 3 Plänen, damit Auswahl und Hinweistext getrennt von der Haltung sind. Die 3 neuen
+  Übungen stehen im Bereich `posture`, einen Übungsbereich `lordosis` gibt es nicht. Kräftigung von Bauch und Po kommt aus
+  dem vorhandenen Katalog.
+- Der Hinweistext sagt offen: Ein leichtes Hohlkreuz ist normal, die Studienlage ist gemischt, Bauchfett verschwindet dadurch nicht.
+- Backups vor Version 12 bekommen die Quest beim Import dazu.
 
 ## Spielregeln
 - XP wird immer aus den Einträgen **berechnet**, nie gespeichert. So gibt es keine doppelten XP durch An- und Abhaken.

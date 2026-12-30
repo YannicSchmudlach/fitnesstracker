@@ -86,7 +86,7 @@ def test_import_roundtrip_and_rollback(api, monkeypatch):
 
     orphan = backup | {"entries": [{"quest_id": 99, "date": T, "value": 1}]}
     assert post(orphan).status_code == 422
-    assert post(backup | {"version": 12}).status_code == 422
+    assert post(backup | {"version": 13}).status_code == 422
 
     real = db.insert
 
@@ -190,7 +190,7 @@ def test_first_account_takes_over_old_data(tmp_path, monkeypatch, version):
     for _ in range(2):  # zweiter Start: nichts zu tun
         with client() as api:
             pass
-    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 14
+    assert sqlite3.connect(path).execute("PRAGMA user_version").fetchone()[0] == 15
     assert api.get("/api/session").json() == {"user": None, "unclaimed": True}
     second = client()
     with ThreadPoolExecutor(2) as pool:  # gleichzeitig: nur eines darf die Daten bekommen

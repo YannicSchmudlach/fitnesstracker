@@ -66,6 +66,7 @@ const PICKS = {
   feet: ['Plattfuß-Training', (p) => p.type === 'feet'],
   balance: ['Balance-Training', (p) => p.type === 'balance'],
   posture: ['Haltungs-Training', (p) => p.type === 'posture'],
+  lordosis: ['Hohlkreuz-Training', (p) => p.type === 'lordosis'],
 };
 
 /** Von „Heute“ aus ein fertiges Training zur Quest wählen und sofort starten. */
@@ -100,7 +101,7 @@ export const pickTraining = once(async (quest, edit) => {
       ],
       plans.map((plan) => [
         h('h3', { class: 'label' }, plan.name),
-        ['tractus', 'feet', 'balance', 'posture'].includes(kind) && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
+        ['tractus', 'feet', 'balance', 'posture', 'lordosis'].includes(kind) && h('p', { class: 'hint' }, plan.summary), // Warnhinweise, Einstieg, Zubehör
         h('ul', { class: 'links' }, plan.days.map((d) => h('li', {}, button(plan, d, {},
           h('strong', {}, d.name), h('span', { class: 'push' }, `${d.minutes} Min.`))))),
       ]),
